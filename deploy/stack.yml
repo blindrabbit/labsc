@@ -2,15 +2,15 @@
 # Deploy/atualização da infraestrutura:
 #   docker stack deploy -c /home/renancs/labsc/deploy/stack.yml labsc
 #
-# Conteúdo: o serviço `sync` compila o site com Hugo a cada minuto.
-#   - Hoje: lê a cópia local /home/renancs/labsc.
-#   - Com GitHub: defina REPO_URL (ex.: https://github.com/ORG/labsc.git) e refaça o deploy.
+# Conteúdo: o serviço `sync` compila o site com Hugo a cada minuto
+# a partir da branch `main` de https://github.com/blindrabbit/labsc
+# (com REPO_URL vazio, usaria a cópia local /home/renancs/labsc).
 services:
   sync:
     image: hugomods/hugo:exts-0.140.2
     entrypoint: ["/bin/sh", "/deploy/sync.sh"]
     environment:
-      REPO_URL: ""
+      REPO_URL: "https://github.com/blindrabbit/labsc.git"
       BRANCH: main
       INTERVAL: "60"
     volumes:
