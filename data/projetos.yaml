@@ -1,0 +1,41 @@
+# Projetos de pesquisa (ordem = ordem de exibição).
+# Fonte: docs/INFORMACOES_PARA_O_SITE_LABSC.md (12/11/2026).
+# Campos: titulo, periodo (ex.: "2025 – atual"), financiador, coordenador, integrantes (lista, opcional),
+#         resumo
+- titulo: Laboratório Integrado de Simulação Computacional e Realidade Virtual Aplicado à Modelagem e Otimização de Sistemas Mecânicos com Inteligência Artificial
+  periodo: 2025 – atual
+  financiador: CNPq (Chamada Universal 44/2024)
+  coordenador: Prof. Dr. Rafael Marin Ferro
+  integrantes: [Prof. Dr. Ivanor Martins da Silva, Prof. Dr. Josimar Antônio Cusini Grippa, Renan Campagnaro Soprani]
+  resumo: >-
+    Implantação de infraestrutura integrada de simulação computacional (MEF e otimização topológica), modelagem
+    paramétrica automatizada conduzida por inteligência artificial e visualização imersiva em realidade virtual,
+    aplicada ao ensino e à pesquisa em Engenharia Mecânica no Ifes Campus Aracruz.
+
+- titulo: NAMA-Vibra — Núcleo Avançado de Manufatura Aditiva Metálica e Análise de Vibração
+  periodo: 2025 – atual
+  financiador: FAPES / SECTI-ES / MCI / Ifes
+  coordenador: Prof. Dr. Rafael Marin Ferro
+  resumo: >-
+    Desenvolvimento de soluções em manufatura aditiva metálica, projeto generativo via otimização topológica 3D e
+    análise experimental e numérica de vibrações para demandas industriais do Espírito Santo.
+
+- titulo: Otimização Topológica Multidisciplinar de Estruturas e Materiais
+  periodo: 2025 – atual
+  financiador: Ifes / FAPES (suporte técnico consultivo ESSS / Ansys)
+  coordenador: Prof. Dr. Rafael Marin Ferro
+  integrantes: [Marcos Guilherme Ucelli Araújo, Lenise Amorim Medani]
+  resumo: >-
+    Metamateriais projetados por otimização topológica multiescala para absorção de vibrações e otimização baseada em
+    confiabilidade (RBTO) de suportes estruturais, comparando ligas metálicas e compósitos com Ansys, PyAnsys,
+    optiSLang e FEniCSx.
+
+- titulo: Metodologia para Geração Automática de Projetos Mecânicos Paramétricos em 3D com IA Generativa Integrada a Ferramentas CAD/CAE
+  periodo: 2025 – atual
+  financiador: Ifes / FAPES
+  coordenador: Prof. Dr. Rafael Marin Ferro
+  integrantes: [Letícia Fanchiotti da Silva]
+  resumo: >-
+    Integração de modelos de linguagem (LLMs) a softwares abertos (FreeCAD via MCP, Gmsh e FEniCSx) para gerar
+    automaticamente scripts de modelagem paramétrica 3D e validar as peças por elementos finitos a partir de
+    descrições em linguagem natural.

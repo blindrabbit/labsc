@@ -1,0 +1,62 @@
+# Informações institucionais do grupo.
+# Fontes: Diretório dos Grupos de Pesquisa do CNPq (espelho 6140038379168358) e
+#         docs/INFORMACOES_PARA_O_SITE_LABSC.md (pacote de conteúdo, 12/11/2026).
+nome: Métodos Computacionais em Mecânica dos Sólidos
+sigla: LabSC
+sigla_extenso: Laboratório de Simulação Computacional
+instituicao: Instituto Federal do Espírito Santo
+campus: Campus Aracruz
+ano_formacao: 2022
+area: Engenharias · Engenharia Mecânica
+lider: Prof. Dr. Rafael Marin Ferro
+email: rafael.ferro@ifes.edu.br
+endereco:
+  - Ifes Campus Aracruz
+  - Av. Morobá, 248 — Morobá
+  - Aracruz/ES · CEP 29192-733
+site_campus: https://aracruz.ifes.edu.br
+espelho_cnpq: http://dgp.cnpq.br/dgp/espelhogrupo/6140038379168358
+
+# Programa de pós-graduação ao qual o grupo é integrado
+pos_graduacao:
+  nome: Programa de Pós-Graduação em Engenharia Metalúrgica e de Materiais
+  sigla: PROPEMM
+  local: Ifes Campus Vitória
+  url: https://propemm.vitoria.ifes.edu.br/docentes
+
+# Núcleo de P&D associado
+nucleo:
+  sigla: NAMA-Vibra
+  nome: Núcleo Avançado de Manufatura Aditiva Metálica e Análise de Vibração
+
+fomento: [CNPq, FAPES, CAPES]
+
+parceiros:
+  - nome: Laboratório de Otimização Topológica e Análise Multifísica — UNICAMP
+    sigla: LTM/UNICAMP
+    url: https://www.ltm.fem.unicamp.br
+  - nome: Programa de Pós-Graduação em Engenharia Metalúrgica e de Materiais — Ifes Vitória
+    sigla: PROPEMM/Ifes
+    url: https://propemm.vitoria.ifes.edu.br/docentes
+
+softwares:
+  - nome: FEniCS / FEniCSx
+    descricao: Plataforma aberta para solução de EDPs por elementos finitos, em Python; usada com Dolfin-Adjoint e Ipopt na otimização topológica.
+  - nome: Gmsh
+    descricao: Geração de malhas 3D, inclusive de sistemas multicomponentes.
+  - nome: Python / Taichi / CuPy
+    descricao: Códigos próprios de simulação e otimização topológica executados em GPU.
+  - nome: PyTorch
+    descricao: Modelos de aprendizado profundo (3D U-Net com Flow Matching) para gerar topologias.
+  - nome: Ansys Mechanical, Workbench e optiSLang
+    descricao: Simulação estrutural, modal e harmônica, estruturas lattice e otimização baseada em confiabilidade.
+  - nome: Ansys Rocky
+    descricao: Método dos Elementos Discretos (DEM) para estimar desgaste em equipamentos.
+  - nome: Autodesk Inventor e Inventor Nastran
+    descricao: Modelagem paramétrica 3D e análise por elementos finitos integrada ao CAD.
+  - nome: FreeCAD (MCP)
+    descricao: CAD paramétrico aberto, integrado a modelos de linguagem para gerar peças automaticamente.
+  - nome: PrusaSlicer
+    descricao: Preparação de peças para impressão 3D (manufatura aditiva).
+  - nome: Meta Quest 3
+    descricao: Realidade virtual para ensino e visualização espacial em engenharia.

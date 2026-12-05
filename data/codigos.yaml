@@ -1,0 +1,54 @@
+# Códigos abertos e dados compartilhados pelo grupo.
+# Fonte: docs/INFORMACOES_PARA_O_SITE_LABSC.md (12/11/2026).
+# Campos: id, nome, ano, licenca, linguagem, autores (lista), descricao,
+#         links (lista de {rotulo, url}), publicacoes (opcional: ids de data/publicacoes.yaml)
+- id: tof3d-gpu
+  nome: TOF3D — otimização topológica 3D em GPU com Python/Taichi
+  ano: 2026
+  licenca: MIT
+  linguagem: Python · Taichi · NumPy · SciPy
+  autores: [Rafael Marin Ferro, Equipe LabSC]
+  descricao: >-
+    Código aberto em Python (~2.000 linhas em 6 módulos) para otimização topológica 3D baseada em densidade, em
+    precisão simples, executada em uma única GPU de consumo. Implementa operador de elementos finitos livre de matriz
+    em kernels Taichi, pré-condicionador multigrid (MGCG), filtro de densidade via FFT, otimizador MMA em GPU e quatro
+    problemas clássicos — compliance mínima, restrição de tensão P-norm, mecanismos complacentes e preenchimento poroso
+    (infill) — validados contra o Ansys MAPDL.
+  links:
+    - rotulo: Código no Zenodo
+      url: https://doi.org/10.5281/zenodo.24050327
+    - rotulo: Preprint no arXiv
+      url: https://arxiv.org/html/2611.12027v1
+  publicacoes: [ferro2026arxiv_gpu]
+
+- id: fenics-multicomponent-topopt
+  nome: Otimização topológica 3D estática e dinâmica de sistemas multicomponentes (FEniCS)
+  ano: 2023–2026
+  licenca: CC BY 4.0
+  linguagem: Python · Gmsh · Meshio · FEniCS · Dolfin-Adjoint · Ipopt · ParaView
+  autores: [Rafael Marin Ferro, Renato Pavanello]
+  descricao: >-
+    Metodologia e rotinas em Python que usam apenas pacotes livres: malhas 3D multicomponentes com subdomínios de
+    conexão congelados (Gmsh/Meshio), solução elástica estática e elastodinâmica no domínio da frequência (FEniCS),
+    sensibilidades por diferenciação automática adjunta (Dolfin-Adjoint) e otimização não linear de grande porte
+    (Ipopt).
+  links:
+    - rotulo: Artigo CMES (2023)
+      url: https://doi.org/10.32604/cmes.2023.026043
+    - rotulo: Artigo LAJSS (2023)
+      url: https://doi.org/10.1590/1679-78257576
+    - rotulo: Artigo LAJSS (2026)
+      url: https://doi.org/10.1590/1679-7825/e8637
+  publicacoes: [ferro2023cmes, ferro2023lajss, ferro2026lajss]
+
+- id: fe2-process-zone-condensation
+  nome: Condensação da zona de processo — modelo de célula reduzido para análise FE² de compósitos
+  ano: 2026
+  licenca: Código aberto
+  linguagem: Python · FE²
+  autores: [Leonilson Toffoli Pedrini, Rafael Marin Ferro]
+  descricao: >-
+    Código e conjunto de dados abertos para análise multiescala FE² de compósitos com descolamento fibra-matriz e
+    plasticidade da matriz, via condensação exata (na discretização) da zona de processo.
+  links: []
+  publicacoes: [pedrini2026preprint_fe2]

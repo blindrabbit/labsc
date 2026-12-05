@@ -1,0 +1,87 @@
+# Linhas de pesquisa (ordem = ordem de exibição).
+# Fonte: docs/INFORMACOES_PARA_O_SITE_LABSC.md (textos revisados a partir do espelho do CNPq).
+# Campos:
+#   id (único, sem espaços), titulo, resumo (1 frase), descricao (opcional, parágrafo),
+#   icone (mesh | cube | spark | flame | wave | gear | code),
+#   imagem (opcional, ex.: /imagens/pesquisa/arquivo.png), imagem_alt (obrigatório se houver imagem),
+#   ferramentas (opcional, lista), membros (opcional: nomes iguais aos de pessoas.yaml),
+#   publicacoes (opcional: lista de ids de data/publicacoes.yaml; se omitido, usa as que têm "linha" igual ao id)
+- id: otimizacao-topologica
+  titulo: Otimização Topológica Estrutural, Multicomponente e Baseada em Confiabilidade (RBTO)
+  resumo: Formulações e algoritmos para distribuir material de forma ótima em sistemas 3D multicomponentes, dinâmicos, multimateriais e sob incertezas.
+  descricao: >-
+    Investigação de metodologias de otimização topológica (SIMP, filtros de Helmholtz, projeção de Heaviside e
+    restrições de tensão/conectividade) aplicadas a estruturas tridimensionais e sistemas multicomponentes submetidos
+    a carregamentos estáticos e harmônicos (minimização de compliance dinâmica e controle de autovalores). Inclui
+    formulações de Otimização Topológica Baseada em Confiabilidade (RBTO) via Performance Measure Approach (PMA) e
+    metamodelos (MOP/optiSLang) para ligas metálicas e compósitos anisotrópicos (CFRP/GFRP), bem como códigos abertos
+    de alto desempenho em GPU (Python/Taichi e FEniCS/Dolfin-Adjoint/Ipopt) e modelos substitutos neurais generativos
+    (3D U-Net com Flow Matching).
+  icone: mesh
+  imagem: /imagens/pesquisa/artigo1_lajss2026_graphical_abstract_cantilever_3d.jpg
+  imagem_alt: "Topologias 3D otimizadas de uma viga em balanço multicomponente sob carga estática e sob excitações de 25,5 Hz e 35,5 Hz."
+  ferramentas: ["FEniCS / FEniCSx", "Dolfin-Adjoint", "Ipopt", "Gmsh", "Python / Taichi / CuPy (GPU)", "Ansys Mechanical & optiSLang", "Autodesk Inventor Nastran"]
+  publicacoes: [ferro2026lajss, ferro2026arxiv_gpu, medani2026mecsol, pedrini2026mecsol, araujo2026mecsol, ucelli2025cobem, ferro2024mecsol, ferro2023cmes, ferro2023lajss]
+
+- id: manufatura-aditiva-metamateriais
+  titulo: Manufatura Aditiva, Estruturas Lattice e Metamateriais Mecânicos
+  resumo: Projeto multiescala, simulação não linear e validação experimental de estruturas celulares e metamateriais impressos em 3D para absorver vibrações e reduzir massa.
+  descricao: >-
+    Integração entre otimização topológica multiescala e manufatura aditiva (FDM e manufatura aditiva metálica) para
+    concepção de componentes leves com células unitárias periódicas (estruturas lattice tipo Diamante/Octet e Cúbica) e
+    metamateriais hierárquicos. Abrange atenuação passiva de vibrações em perfis estruturais metálicos (vigas I com alma
+    celular), modelagem constitutiva elasto-plástica, análise da anisotropia induzida pelo processo de impressão 3D,
+    condensação de zona de processo em análise multiescala FE² de compósitos e validação experimental em ensaios
+    mecânicos e vibracionais.
+  icone: cube
+  imagem: /imagens/pesquisa/artigo10_mecsol2026_vigai_lattice_fig4_comparacao_uniforme_vs_otimizada.png
+  imagem_alt: "Alma de viga I preenchida com estrutura lattice: arranjo uniforme (acima) e arranjo otimizado com bielas diagonais (abaixo)."
+  ferramentas: ["Ansys Workbench & Mechanical", "FEniCSx (FE²)", "Autodesk Inventor", "PrusaSlicer", "Máquina Universal de Ensaios EMIC"]
+  publicacoes: [araujo2026mecsol, bastos2025cilamce, pedrini2026preprint_fe2]
+
+- id: ia-cad-cae-realidade-virtual
+  titulo: Inteligência Artificial Generativa, Deep Learning, Automação CAD/CAE 3D e Realidade Virtual
+  resumo: Modelos neurais generativos 3D, geração automática de projetos mecânicos paramétricos guiada por LLMs, realidade virtual e transformação digital.
+  descricao: >-
+    Desenvolvimento de arquiteturas de aprendizado profundo (como 3D Conditional U-Net treinada via Flow Matching
+    condicionada por campos físicos de elementos finitos para triagem ultrarrápida de topologias 3D em GPU) e fluxos
+    automatizados que integram Modelos de Linguagem de Grande Escala (LLMs) a softwares open-source de modelagem
+    paramétrica e malha (FreeCAD via protocolo MCP, Gmsh e FEniCSx). Engloba ainda ambientes imersivos em Realidade
+    Virtual (Meta Quest 3) para ensino e visualização espacial em engenharia e modelos de gestão digital de projetos
+    (CAD/CAE/CAM/PLM) na indústria metalmecânica.
+  icone: spark
+  imagem: /imagens/pesquisa/artigo9_mecsol2026_deeplearning_fig1_arquitetura_3d_unet_flow_matching.png
+  imagem_alt: "Diagrama da arquitetura da rede neural 3D U-Net condicionada por campos de elementos finitos."
+  ferramentas: ["PyTorch / 3D U-Net / Flow Matching", "Taichi / CuPy", "FreeCAD (MCP)", "Gmsh", "Meta Quest 3 (VR)", "Autodesk Inventor"]
+  publicacoes: [pedrini2026mecsol, ferro2026conem_ia, fanchiotti2025cobem]
+
+- id: mef-integridade-materiais
+  titulo: Análise Numérica via Método dos Elementos Finitos (MEF) e Engenharia de Materiais
+  resumo: Modelagem termomecânica, cinética de transformação de fases assistida por IA, desgaste tribológico, soldagem, corrosão e visão computacional.
+  descricao: >-
+    Aplicação do Método dos Elementos Finitos (MEF), Método dos Elementos Discretos (DEM) e modelagem computacional em
+    Python à caracterização e previsão de desempenho de materiais metálicos e estruturas. Inclui simulação da cinética
+    de precipitação e dissolução de carbonetos (equação de Avrami e parâmetro de Hollomon-Jaffe) em ciclos de
+    revenimento rápido de aços ferramenta (AISI D2), análise tribológica microabrasiva, simulação termomecânica de
+    sequências de soldagem, calibração DEM de desgaste em chutes de transferência, vedação metálica em manifolds
+    submarinos e monitoramento de ensaios mecânicos por visão computacional.
+  icone: flame
+  imagem: /imagens/pesquisa/artigo7_cobem2025_aisid2_fig7b_simulacao_python_avrami_evolucao.png
+  imagem_alt: "Simulação em Python da nucleação e dissolução de carbonetos durante o revenimento do aço AISI D2."
+  ferramentas: ["Python (NumPy, Matplotlib)", "Ansys Mechanical / Rocky", "FEniCSx", "MEV-FEG / DRX / Dilatometria"]
+  publicacoes: [conci2026conem, conci2025cobem, lemos2025enmc, dehetemany2025cilamce_alg, dehetemany2025cilamce_hier]
+
+- id: dinamica-estrutural-estruturas-metalicas
+  titulo: Dinâmica Estrutural, Vibrações Mecânicas e Construção Metálica
+  resumo: Análise modal e harmônica, controle passivo de vibrações, monitoramento de condição de máquinas e dimensionamento de estruturas de aço.
+  descricao: >-
+    Estudo do comportamento dinâmico e vibracional de estruturas metálicas de suporte de máquinas rotativas, vigas I
+    industriais, conjuntos moto-bomba e sistemas dos setores de óleo e gás, mineração e siderurgia. Engloba análise
+    modal e resposta harmônica (FRF), monitoramento de condição de máquina (MCM), análise comparativa entre sistemas
+    treliçados e vigas de alma cheia e ensino aplicado de construção metálica com ferramentas computacionais e
+    metodologia BIM.
+  icone: wave
+  imagem: /imagens/pesquisa/artigo10_mecsol2026_vigai_lattice_fig5_comparacao_frf_mitigacao_vibracao.png
+  imagem_alt: "Gráfico de funções de resposta em frequência mostrando o pico de ressonância deslocado de 585 Hz para 676 Hz após a otimização."
+  ferramentas: ["Ansys Mechanical (Modal & Harmonic)", "FEniCS", "Strap / mCalc3D", "Sensores de Vibração / MCM"]
+  publicacoes: [araujo2026mecsol, ferro2014gjre, ferro2014simmec, ferro2014construmetal]

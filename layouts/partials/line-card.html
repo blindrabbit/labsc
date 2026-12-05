@@ -1,0 +1,9 @@
+<article class="line{{ with .l.imagem }} line--img{{ end }}">
+  {{ with .l.imagem }}<div class="line__media"><img src="{{ . }}" alt="" loading="lazy"></div>{{ end }}
+  <div class="line__head">
+    <div class="line__icon">{{ partial "icon.html" .l.icone }}</div>
+    <span class="line__num">{{ printf "%02d" .n }}</span>
+  </div>
+  <h3><a class="stretched" href="/pesquisa/#{{ .l.id }}">{{ .l.titulo }}</a></h3>
+  <p>{{ .l.resumo }}</p>
+</article>

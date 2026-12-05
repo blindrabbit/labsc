@@ -1,0 +1,137 @@
+{{ define "main" }}
+{{ $g := site.Data.grupo }}{{ $p := site.Data.pessoas }}
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">{{ $g.sigla }} — {{ $g.sigla_extenso }} · grupo CNPq desde {{ $g.ano_formacao }}</p>
+      <h1>{{ .Title }}</h1>
+      <p class="lead">{{ .Params.lead }}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="/pesquisa/">Conheça nossa pesquisa</a>
+        <a class="btn btn--ghost" href="/oportunidades/">Quero participar</a>
+      </div>
+    </div>
+    <figure class="hero__fig">
+      <svg id="mesh" viewBox="-14 0 508 300" role="img" aria-label="Malha de elementos finitos de uma placa com furo, colorida pela concentração de tensão"></svg>
+      <figcaption>
+        <span>Placa tracionada com furo central — concentração de tensão (Kirsch)</span>
+        <span class="scale" aria-hidden="true"><i>baixa</i><b></b><i>alta</i></span>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    {{ $dr := where $p.pesquisadores "titulacao" "Doutorado" }}
+    <dl class="stats">
+      <div><dt>pesquisadores</dt><dd>{{ len $p.pesquisadores }}</dd></div>
+      <div><dt>doutores</dt><dd>{{ len $dr }}</dd></div>
+      <div><dt>estudantes</dt><dd>{{ len $p.estudantes }}</dd></div>
+      <div><dt>publicações</dt><dd>{{ len site.Data.publicacoes }}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="grupo" class="section">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">O grupo</p>
+      <h2>Ciência computacional a serviço da engenharia capixaba</h2>
+      {{ with site.Data.projetos }}<p class="muted side-note"><a href="/projetos/">{{ len . }} projetos em andamento →</a></p>{{ end }}
+    </div>
+    <div class="prose">
+      {{ .Content }}
+      <ul class="facts">
+        <li><span>Área predominante</span>{{ $g.area }}</li>
+        <li><span>Liderança</span>{{ $g.lider }}</li>
+        {{ with $g.pos_graduacao }}<li><span>Pós-graduação</span><a href="{{ .url }}" rel="noopener" target="_blank">{{ .sigla }} — {{ .local }} ↗</a></li>{{ end }}
+        {{ with $g.nucleo }}<li><span>Núcleo de P&amp;D</span>{{ .sigla }} — {{ .nome }}</li>{{ end }}
+        <li><span>Cooperação</span><div>{{ range $i, $x := $g.parceiros }}{{ if $i }}, {{ end }}<a href="{{ $x.url }}" rel="noopener" target="_blank">{{ $x.sigla }} ↗</a>{{ end }}</div></li>
+        {{ with $g.fomento }}<li><span>Fomento</span>{{ delimit . ", " }}</li>{{ end }}
+        <li><span>Espelho no CNPq</span><a href="{{ $g.espelho_cnpq }}" rel="noopener" target="_blank">Diretório dos Grupos de Pesquisa ↗</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="wrap">
+    <header class="section__head section__head--row">
+      <div><p class="eyebrow">Linhas de pesquisa</p><h2>O que investigamos</h2></div>
+      <a class="more" href="/pesquisa/">Ver todas →</a>
+    </header>
+    <div class="lines">
+      {{ range $i, $l := site.Data.linhas }}{{ partial "line-card.html" (dict "l" $l "n" (add $i 1)) }}{{ end }}
+    </div>
+  </div>
+</section>
+
+{{ $destaques := first 3 (where (sort site.Data.publicacoes "ano" "desc") "imagem" "!=" nil) }}
+{{ with $destaques }}
+<section class="section">
+  <div class="wrap">
+    <header class="section__head section__head--row">
+      <div><p class="eyebrow">Resultados</p><h2>Pesquisa recente</h2></div>
+      <a class="more" href="/publicacoes/">Todas as publicações →</a>
+    </header>
+    <div class="results">
+      {{ range . }}
+      <article class="result">
+        <img src="{{ .imagem }}" alt="" loading="lazy">
+        <div class="result__body">
+          <p class="result__venue">{{ .ano }} · {{ index (split .veiculo "(") 0 }}</p>
+          <h3><a class="stretched" href="/publicacoes/#{{ .id }}">{{ .titulo }}</a></h3>
+          <p class="result__authors">{{ delimit .autores ", " }}</p>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ $news := first 3 (where site.RegularPages "Section" "noticias") }}
+{{ with $news }}
+<section class="section section--tint">
+  <div class="wrap">
+    <header class="section__head section__head--row">
+      <div><p class="eyebrow">Notícias</p><h2>Acontece no grupo</h2></div>
+      <a class="more" href="/noticias/">Todas as notícias →</a>
+    </header>
+    <div class="newsgrid">{{ range . }}{{ partial "news-card.html" . }}{{ end }}</div>
+  </div>
+</section>
+{{ end }}
+
+<section class="section">
+  <div class="wrap">
+    <header class="section__head section__head--row">
+      <div><p class="eyebrow">Pessoas</p><h2>Pesquisadores</h2></div>
+      <a class="more" href="/pessoas/">Equipe completa →</a>
+    </header>
+    <ul class="people">{{ range $p.pesquisadores }}{{ partial "person.html" . }}{{ end }}</ul>
+  </div>
+</section>
+
+<section class="section section--tint" id="oportunidades">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <p class="eyebrow eyebrow--light">Oportunidades</p>
+        <h2>Venha pesquisar com a gente</h2>
+        <p>Há vagas para iniciação científica (PIBIC/PIBITI/FAPES), TCC em Engenharia Mecânica e mestrado/doutorado no PROPEMM, em otimização topológica, manufatura aditiva, inteligência artificial e simulação por elementos finitos.</p>
+      </div>
+      <a class="btn btn--light" href="/oportunidades/">Saiba como participar</a>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="section">
+  <div class="wrap two">
+    <div><p class="eyebrow">Contato</p><h2>Fale com o grupo</h2></div>
+    <address class="contact">
+      <div><span>E-mail</span><a href="mailto:{{ $g.email }}">{{ $g.email }}</a></div>
+      <div><span>Endereço</span>{{ delimit $g.endereco "<br>" | safeHTML }}</div>
+      <div><span>Campus</span><a href="{{ $g.site_campus }}" rel="noopener" target="_blank">{{ replace $g.site_campus "https://" "" }} ↗</a></div>
+    </address>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,6 @@
+<article class="news">
+  {{ with .Params.imagem }}<img class="news__img" src="{{ . }}" alt="" loading="lazy">{{ end }}
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "news-date.html" . }}</time>
+  <h3><a class="stretched" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <p>{{ or .Params.resumo .Summary | plainify | truncate 180 }}</p>
+</article>

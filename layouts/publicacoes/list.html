@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+{{ $tipos := partial "pub-tipos.html" . }}
+{{ $pubs := sort site.Data.publicacoes "ano" "desc" }}
+<section class="section section--top">
+  <div class="wrap">
+    {{ with .Content }}<div class="prose prose--page">{{ . }}</div>{{ end }}
+    {{ if $pubs }}
+    {{ $usados := slice }}{{ range $pubs }}{{ $usados = $usados | append .tipo }}{{ end }}{{ $usados = uniq $usados }}
+    <div class="filters" role="group" aria-label="Filtrar por tipo">
+      <button type="button" class="filter" aria-pressed="true" data-tipo="">Todas <span>{{ len $pubs }}</span></button>
+      {{ range $usados }}{{ $t := . }}<button type="button" class="filter" aria-pressed="false" data-tipo="{{ . }}">{{ index $tipos . | default . }} <span>{{ len (where $pubs "tipo" $t) }}</span></button>{{ end }}
+    </div>
+    <p class="filter-linha" hidden>Mostrando a linha <strong></strong> · <a href="/publicacoes/">ver todas as linhas</a></p>
+    <script type="application/json" id="linhas-json">{{ $m := dict }}{{ range site.Data.linhas }}{{ $m = merge $m (dict .id .titulo) }}{{ end }}{{ $m | jsonify | safeJS }}</script>
+    {{ $anos := slice }}{{ range $pubs }}{{ $anos = $anos | append .ano }}{{ end }}
+    {{ range uniq $anos }}
+      {{ $ano := . }}
+      <section class="pubyear" data-ano="{{ $ano }}">
+        <h2 class="pubyear__h">{{ $ano }}</h2>
+        <ol class="pubs">
+        {{ range where $pubs "ano" $ano }}{{ partial "pub.html" (dict "p" . "full" true) }}{{ end }}
+        </ol>
+      </section>
+    {{ end }}
+    {{ else }}
+    <p class="empty">As publicações do grupo serão listadas aqui em breve. Enquanto isso, consulte os currículos Lattes na página <a href="/pessoas/">Pessoas</a>.</p>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

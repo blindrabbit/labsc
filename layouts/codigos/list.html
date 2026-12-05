@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+{{ $pubs := site.Data.publicacoes }}
+<section class="section section--top">
+  <div class="wrap">
+    {{ with .Content }}<div class="prose prose--page">{{ . }}</div>{{ end }}
+    {{ with site.Data.codigos }}
+    <ol class="cards">
+      {{ range . }}
+      <li class="card" id="{{ .id }}">
+        <p class="card__kicker"><span>{{ .ano }}</span>{{ with .licenca }}<span>Licença {{ . }}</span>{{ end }}</p>
+        <h2 class="card__title">{{ .nome }}</h2>
+        <p class="card__text">{{ .descricao }}</p>
+        <dl class="card__meta">
+          {{ with .linguagem }}<div><dt>Tecnologias</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{ with .autores }}<div><dt>Autores</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
+          {{ with .publicacoes }}<div><dt>Artigos</dt><dd>{{ range $i, $id := . }}{{ range first 1 (where $pubs "id" $id) }}{{ if $i }}; {{ end }}<a href="/publicacoes/#{{ .id }}">{{ .titulo }}</a> ({{ .ano }}){{ end }}{{ end }}</dd></div>{{ end }}
+        </dl>
+        {{ with .links }}<p class="card__links">{{ range . }}<a class="btn btn--ghost btn--sm" href="{{ .url }}" target="_blank" rel="noopener">{{ .rotulo }} ↗</a>{{ end }}</p>{{ end }}
+      </li>
+      {{ end }}
+    </ol>
+    {{ else }}
+    <p class="empty">Os códigos abertos do grupo serão listados aqui em breve.</p>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,12 @@
+name: Verificar site
+on:
+  push:
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: hugomods/hugo:exts-0.140.2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar com Hugo
+        run: hugo --minify --panicOnWarning

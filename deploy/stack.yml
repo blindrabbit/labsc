@@ -1,0 +1,57 @@
+# Site do grupo LabSC — https://labsc.aracruz.ifes.edu.br
+# Deploy/atualização da infraestrutura:
+#   docker stack deploy -c /home/renancs/labsc/deploy/stack.yml labsc
+#
+# Conteúdo: o serviço `sync` compila o site com Hugo a cada minuto.
+#   - Hoje: lê a cópia local /home/renancs/labsc.
+#   - Com GitHub: defina REPO_URL (ex.: https://github.com/ORG/labsc.git) e refaça o deploy.
+services:
+  sync:
+    image: hugomods/hugo:exts-0.140.2
+    entrypoint: ["/bin/sh", "/deploy/sync.sh"]
+    environment:
+      REPO_URL: ""
+      BRANCH: main
+      INTERVAL: "60"
+    volumes:
+      - /home/renancs/labsc:/src:ro
+      - /home/renancs/labsc/deploy:/deploy:ro
+      - site:/public
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+        delay: 10s
+      resources:
+        limits:
+          memory: 256M
+
+  web:
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    volumes:
+      - site:/srv/site:ro
+      - /home/renancs/labsc/deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - traefik_public
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+      resources:
+        limits:
+          memory: 64M
+      labels:
+        - traefik.enable=true
+        - traefik.swarm.network=traefik_public
+        - traefik.http.routers.labsc.rule=Host(`labsc.aracruz.ifes.edu.br`)
+        - traefik.http.routers.labsc.entrypoints=websecure
+        - traefik.http.routers.labsc.tls=true
+        - traefik.http.routers.labsc.tls.certresolver=myresolver
+        - traefik.http.services.labsc.loadbalancer.server.port=8080
+
+volumes:
+  site:
+
+networks:
+  traefik_public:
+    external: true

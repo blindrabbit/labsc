@@ -1,0 +1,7 @@
+{{- $g := site.Data.grupo }}
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p><strong>{{ $g.sigla }}</strong> · {{ $g.sigla_extenso }}<br>Grupo de Pesquisa {{ $g.nome }}<br>{{ $g.instituicao }} — {{ $g.campus }}{{ with $g.pos_graduacao }} · <a href="{{ .url }}" rel="noopener" target="_blank">{{ .sigla }}</a>{{ end }}</p>
+    <p class="muted"><a href="{{ $g.espelho_cnpq }}" rel="noopener" target="_blank">Espelho no CNPq ↗</a> · <a href="/codigos/">Códigos abertos</a> · <a href="/index.xml">RSS</a></p>
+  </div>
+</footer>

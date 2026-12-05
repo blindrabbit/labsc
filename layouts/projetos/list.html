@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<section class="section section--top">
+  <div class="wrap">
+    {{ with .Content }}<div class="prose prose--page">{{ . }}</div>{{ end }}
+    {{ with site.Data.projetos }}
+    <ol class="cards">
+      {{ range . }}
+      <li class="card">
+        <p class="card__kicker"><span>{{ .periodo }}</span>{{ with .financiador }}<span>{{ . }}</span>{{ end }}</p>
+        <h2 class="card__title">{{ .titulo }}</h2>
+        <p class="card__text">{{ .resumo }}</p>
+        <dl class="card__meta">
+          {{ with .coordenador }}<div><dt>Coordenação</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{ with .integrantes }}<div><dt>Equipe</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
+        </dl>
+      </li>
+      {{ end }}
+    </ol>
+    {{ else }}
+    <p class="empty">Os projetos do grupo serão listados aqui em breve.</p>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

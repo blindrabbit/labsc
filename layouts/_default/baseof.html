@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- $title := cond .IsHome (printf "%s · %s — Ifes Aracruz" site.Data.grupo.sigla site.Data.grupo.nome) (printf "%s · %s" .Title site.Data.grupo.sigla) }}
+  <title>{{ $title }}</title>
+  {{- $desc := or .Description .Params.resumo site.Params.description }}
+  <meta name="description" content="{{ $desc }}">
+  <meta name="theme-color" content="#1f6f3a">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{- with .Params.imagem }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  {{- with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css?v={{ now.Unix }}">
+  {{- if .IsHome }}
+  <script type="application/ld+json">
+  {{ dict "@context" "https://schema.org" "@type" "ResearchOrganization" "name" site.Data.grupo.nome "alternateName" site.Data.grupo.sigla "url" site.BaseURL "email" site.Data.grupo.email "foundingDate" (string site.Data.grupo.ano_formacao) "parentOrganization" (dict "@type" "EducationalOrganization" "name" (printf "%s - %s" site.Data.grupo.instituicao site.Data.grupo.campus)) | jsonify | safeJS }}
+  </script>
+  {{- end }}
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  {{ partial "header.html" . }}
+  <main id="conteudo">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  <script src="/assets/site.js?v={{ now.Unix }}" defer></script>
+</body>
+</html>

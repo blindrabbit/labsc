@@ -1,0 +1,357 @@
+# Produção do grupo. Uma entrada por item; a página ordena por ano (mais recente primeiro).
+# Fonte inicial: docs/INFORMACOES_PARA_O_SITE_LABSC.md (12/11/2026).
+#
+# Campos:
+#   id (obrigatório, único, ex.: ferro2026lajss — usado em data/linhas.yaml)
+#   tipo (obrigatório): artigo | congresso | preprint | capitulo | livro | dissertacao | tese | tcc | software | patente
+#   ano (obrigatório), titulo (obrigatório), autores (obrigatório, lista na ordem da publicação)
+#   veiculo (revista, evento, editora ou instituição), volume, paginas
+#   doi (só o identificador, ex.: 10.1590/1679-7825/e8637), url (página do artigo), codigo (URL do código/dados)
+#   linha (id de data/linhas.yaml), palavras_chave (lista), resumo (1 parágrafo)
+#   imagem (figura de capa, ex.: /imagens/pesquisa/arquivo.png)
+#   galeria (lista de figuras: - arquivo: /imagens/pesquisa/x.png  /  legenda: "Figura 1 — ...")
+
+- id: ferro2026lajss
+  tipo: artigo
+  ano: 2026
+  titulo: Minimization of structural dynamic compliance in 3d multi-component systems through topology optimization
+  autores: [Rafael Marin Ferro, Renato Pavanello]
+  veiculo: Latin American Journal of Solids and Structures (LAJSS)
+  volume: 23(1)
+  paginas: e8637 (1–18)
+  doi: 10.1590/1679-7825/e8637
+  url: https://lajss.org/LAJSS/article/view/8637
+  linha: otimizacao-topologica
+  palavras_chave: [Topology Optimization, Multi-component Structures, Dynamic Compliance, Structural Connectivity, FEniCS]
+  resumo: Desenvolve um método de otimização topológica 3D para estruturas multicomponentes visando minimizar a compliance dinâmica sob cargas harmônicas no domínio da frequência. Utiliza uma cadeia de ferramentas 100% open-source (Gmsh, Meshio, FEniCS, Dolfin-Adjoint, Ipopt e ParaView) com interpolação SIMP, filtro de Helmholtz e projeção de Heaviside, analisando vigas em balanço simples, dupla e multicomponente com fixação por pinos e evidenciando o desafio da perda de conectividade estrutural em excitações acima da primeira ressonância.
+  imagem: /imagens/pesquisa/artigo1_lajss2026_graphical_abstract_cantilever_3d.jpg
+  galeria:
+    - arquivo: /imagens/pesquisa/artigo1_lajss2026_graphical_abstract_cantilever_3d.jpg
+      legenda: Graphical Abstract — Otimização topológica 3D da viga multicomponente sob carga estática, 25,5 Hz e 35,5 Hz.
+    - arquivo: /imagens/pesquisa/artigo1_lajss2026_fig2_geometrias_vigas_3d.jpg
+      legenda: 'Figura 2 — Geometrias analisadas: (a) Viga simples contínua, (b) Viga dupla com offset, (c) Viga multicomponente conectada por pinos.'
+    - arquivo: /imagens/pesquisa/artigo1_lajss2026_fig3_conexao_nos_malha_multicomponente.jpg
+      legenda: Figura 3 — Acoplamento cinemático por compartilhamento de nós na interface da malha tetraédrica entre componentes e conectores.
+    - arquivo: /imagens/pesquisa/artigo1_lajss2026_fig6_modos_vibracao_multicomponent_beam.jpg
+      legenda: Figura 6 — Primeiros quatro modos de vibração da viga em balanço multicomponente (Modo 4 de referência em 30,56 Hz).
+    - arquivo: /imagens/pesquisa/artigo1_lajss2026_fig9_rotina_implementacao_numerica_fenics.jpg
+      legenda: Figura 9 — Fluxograma completo da rotina de implementação numérica open-source (Gmsh, Meshio, FEniCS, Dolfin-Adjoint, Ipopt e ParaView).
+    - arquivo: /imagens/pesquisa/artigo1_lajss2026_fig16_espectro_multicomponent_cantilever.jpg
+      legenda: Figura 16 — Espectro de compliance dinâmica em escala logarítmica antes e após a otimização (25,5 Hz e 35,5 Hz).
+    - arquivo: /imagens/pesquisa/artigo1_lajss2026_fig17_topologia_otimizada_multicomponent_cantilever.jpg
+      legenda: Figura 17 — Topologias 3D otimizadas para o sistema multicomponente.
+
+- id: ferro2026arxiv_gpu
+  tipo: preprint
+  ano: 2026
+  titulo: An open source Python code for three-dimensional topology optimization in single precision on a consumer GPU
+  autores: [Rafael Marin Ferro, Colaboradores LabSC]
+  veiculo: arXiv Preprint / Zenodo Open-Source Repository
+  doi: 10.48550/arXiv.2611.12027
+  url: https://arxiv.org/html/2611.12027v1
+  codigo: https://doi.org/10.5281/zenodo.24050327
+  linha: otimizacao-topologica
+  palavras_chave: [3D Topology Optimization, GPU Computing, Taichi, Multigrid Preconditioner, Open-Source Python]
+  resumo: Apresenta o código aberto em Python TOF3D (sob licença MIT) para otimização topológica 3D em precisão simples em uma única GPU de consumo utilizando kernels em Taichi, pré-condicionador multigrid geométrico conjugado (MGCG), filtragem por FFT e otimizador MMA, abrangendo problemas de compliance mínima, restrição de tensão P-norm, mecanismos complacentes e preenchimento poroso (infill).
+
+- id: pedrini2026preprint_fe2
+  tipo: preprint
+  ano: 2026
+  titulo: 'Process-zone condensation: a discretization-exact reduced cell model for FE² analysis of composites with fibre-matrix debonding and matrix plasticity'
+  autores: [Leonilson Toffoli Pedrini, Maycoln Depianti Conci, Rafael Marin Ferro]
+  veiculo: Preprint & Repositório de Código/Dados
+  linha: manufatura-aditiva-metamateriais
+  resumo: Modelo reduzido exato na discretização por condensação da zona de processo para análise multiescala FE² de materiais compósitos considerando descolamento fibra-matriz e plasticidade da matriz, acompanhado de código e dados abertos.
+
+- id: ferro2023cmes
+  tipo: artigo
+  ano: 2023
+  titulo: 'A Simple and Efficient Structural Topology Optimization Implementation Using Open-Source Software for All Steps of the Algorithm: Modeling, Sensitivity Analysis and Optimization'
+  autores: [Rafael Marin Ferro, Renato Pavanello]
+  veiculo: CMES – Computer Modeling in Engineering & Sciences
+  volume: 136(2)
+  paginas: 1371–1397
+  doi: 10.32604/cmes.2023.026043
+  linha: otimizacao-topologica
+  palavras_chave: [Topology Optimization, Open-Source Software, FEniCS, Dolfin-Adjoint, Ipopt, Gmsh]
+  resumo: 'Implementação simples, completa e eficiente de otimização topológica estrutural utilizando exclusivamente softwares livres e de código aberto em todas as etapas do algoritmo: geração de malha (Gmsh), modelagem de elementos finitos (FEniCS), análise de sensibilidade adjunta automatizada (Dolfin-Adjoint) e otimização não linear em larga escala (Ipopt).'
+
+- id: ferro2023lajss
+  tipo: artigo
+  ano: 2023
+  titulo: Sequential method of topological optimization in multi-component systems
+  autores: [Rafael Marin Ferro, Renato Pavanello]
+  veiculo: Latin American Journal of Solids and Structures (LAJSS)
+  volume: 20(6)
+  paginas: 1–18 (e501)
+  doi: 10.1590/1679-78257576
+  url: https://www.scielo.br/j/lajss/a/cxZSxqxTJGJpQkrsMCqkwvx/?lang=en
+  linha: otimizacao-topologica
+  palavras_chave: [Sequential Topology Optimization, Multi-component Systems, 3D Finite Element Method, Open-Source]
+  resumo: Propõe um método sequencial inovador para otimização topológica de sistemas estruturais multicomponentes 3D com ferramentas open-source, no qual cada componente é otimizado sequencialmente incorporando a resposta estrutural atualizada dos subdomínios adjacentes e elementos de conexão.
+
+- id: ferro2014gjre
+  tipo: artigo
+  ano: 2014
+  titulo: Dynamic Analysis of Support Frame Structures of Rotating Machinery
+  autores: [Rafael Marin Ferro, Walnório Graça Ferreira, Adenilcia Fernanda Grobério Calenzani]
+  veiculo: Global Journal of Researches in Engineering
+  volume: '14'
+  paginas: 29–33
+  linha: dinamica-estrutural-estruturas-metalicas
+  resumo: Análise dinâmica e vibracional de pórticos estruturais de aço utilizados como suporte de máquinas rotativas sob excitação harmônica.
+
+- id: pedrini2026mecsol
+  tipo: congresso
+  ano: 2026
+  titulo: 'Accelerating 3D Topology Optimization: A Deep Learning Approach for Rapid Candidate Generation'
+  autores: [Leonilson Toffoli Pedrini, Rodolfo Giacomim Mendes de Andrade, Gustavo L. X. da Costa, Rafael Marin Ferro]
+  veiculo: Proceedings of the 10th International Symposium on Solid Mechanics (MECSOL 2026), São José dos Campos – SP (Artigo MSL-2026-0001)
+  linha: ia-cad-cae-realidade-virtual
+  palavras_chave: [Topology Optimization, Deep Learning, Flow Matching, 3D U-Net, Surrogate Models]
+  resumo: Avalia um modelo substituto neural 3D fisicamente condicionado (3D Conditional U-Net com 55,95 milhões de parâmetros treinada via Flow Matching sobre 1,69 milhão de exemplos) para geração rápida de candidatos em otimização topológica tridimensional. O modelo recebe mapas de condição de contorno de Dirichlet, forças aplicadas e campos físicos iniciais de elementos finitos (energia de deformação e tensão equivalente de von Mises calculados em Taichi/CUDA) em um domínio cúbico em balanço 32×32×32 para seis frações de volume (0,10 a 0,30). A inferência neural com integração de Heun em 10 passos requer cerca de 0,38 s por caso em GPU, frente a 22–25 s do solver SIMP de referência em GPU (PyTopo3D/CuPy), alcançando aceleração nominal de 58–63× e alta correlação geométrica (0,900 a 0,938) para triagem inicial seguida de verificação por MEF.
+  imagem: /imagens/pesquisa/artigo9_mecsol2026_deeplearning_fig1_arquitetura_3d_unet_flow_matching.png
+  galeria:
+    - arquivo: /imagens/pesquisa/artigo9_mecsol2026_deeplearning_fig1_arquitetura_3d_unet_flow_matching.png
+      legenda: Figura 1 — Arquitetura da 3D Conditional U-Net treinada por Flow Matching condicionada por mapas de contorno, carga, energia de deformação, tensão de von Mises e escalares globais.
+    - arquivo: /imagens/pesquisa/artigo9_mecsol2026_deeplearning_fig2_comparacao_baixa_fracao_volume.png
+      legenda: Figura 2 — Comparação qualitativa entre a referência SIMP em GPU (PyTopo3D) e a amostra gerada pelo modelo neural para baixas frações de volume (V* = 0,10, 0,15 e 0,18).
+    - arquivo: /imagens/pesquisa/artigo9_mecsol2026_deeplearning_fig3_comparacao_alta_fracao_volume.png
+      legenda: Figura 3 — Comparação qualitativa entre a referência SIMP em GPU (PyTopo3D) e a amostra gerada pelo modelo neural para frações de volume intermediárias e altas (V* = 0,20, 0,25 e 0,30).
+
+- id: araujo2026mecsol
+  tipo: congresso
+  ano: 2026
+  titulo: Vibration Mitigation in Steel I-Beams via Web Domain Topology Optimization Using Lattice Structures
+  autores: [Marcos Guilherme Ucelli Araújo, Rafael Marin Ferro]
+  veiculo: Proceedings of the 10th International Symposium on Solid Mechanics (MECSOL 2026), São José dos Campos – SP (Artigo MSL-2026-0138)
+  linha: manufatura-aditiva-metamateriais
+  palavras_chave: [Structural Dynamics, Topology Optimization, Lattice Structures, Mechanical Metamaterials]
+  resumo: Investiga a aplicação de otimização topológica multiescala multiobjetivo restrita ao domínio da alma de vigas metálicas de perfil I (seção W250×44,8 em escala 0,5 com massa concentrada de 2 kg simulando máquina rotativa acoplada) para mitigação passiva de vibrações no ANSYS Workbench. O meio contínuo da alma é substituído por estruturas celulares periódicas de célula unitária cúbica (10 mm) com densidade graduada (0,1 a 0,9) sob restrição de 50% de fração de volume, buscando simultaneamente maximizar a primeira frequência natural de flexão vertical e minimizar a compliance estática. Em relação ao arranjo celular uniforme de mesma massa, a topologia multiescala otimizada formou diagonais tracionadas/comprimidas que reduziram a compliance estática em 57,24% (de 9,135×10⁻³ mJ para 3,907×10⁻³ mJ), elevaram a frequência natural fundamental em 15,61% (de 584,77 Hz para 676,03 Hz) e atenuaram em 32,72% a amplitude de deslocamento no pico de ressonância da Função de Resposta em Frequência (FRF).
+  imagem: /imagens/pesquisa/artigo10_mecsol2026_vigai_lattice_fig4_comparacao_uniforme_vs_otimizada.png
+  galeria:
+    - arquivo: /imagens/pesquisa/artigo10_mecsol2026_vigai_lattice_fig1_workflow_ansys_workbench.png
+      legenda: Figura 1 — Fluxos de trabalho no ANSYS Workbench acoplando análise modal, estrutural estática, otimização de estrutura lattice e validação harmônica.
+    - arquivo: /imagens/pesquisa/artigo10_mecsol2026_vigai_lattice_fig2_condicoes_contorno_massa_concentrada.png
+      legenda: Figura 2 — Condições de contorno do modelo de elementos finitos da viga I biapoiada com massa concentrada no centro da mesa superior.
+    - arquivo: /imagens/pesquisa/artigo10_mecsol2026_vigai_lattice_fig3_celula_unitaria_cubica_alma.png
+      legenda: Figura 3 — Topologia da célula unitária cúbica periódica (10 mm) empregada para preenchimento do domínio da alma preservando as mesas sólidas.
+    - arquivo: /imagens/pesquisa/artigo10_mecsol2026_vigai_lattice_fig4_comparacao_uniforme_vs_otimizada.png
+      legenda: Figura 4 — Comparação entre o arranjo celular uniforme (superior) e a estrutura lattice funcionalmente graduada otimizada (inferior) com formação de bielas diagonais.
+    - arquivo: /imagens/pesquisa/artigo10_mecsol2026_vigai_lattice_fig5_comparacao_frf_mitigacao_vibracao.png
+      legenda: Figura 5 — Funções de Resposta em Frequência (FRFs) demonstrando o deslocamento da ressonância de 585 Hz para 676 Hz (+15,61%) e redução de 32,72% na amplitude de vibração.
+
+- id: medani2026mecsol
+  tipo: congresso
+  ano: 2026
+  titulo: 'Reliability-Based Topology Optimization of High-Performance Supports: Comparative Analysis of Metallic and Anisotropic Composite Materials'
+  autores: [Lenise Amorim Medani, Rafael Marin Ferro]
+  veiculo: Proceedings of the 10th International Symposium on Solid Mechanics (MECSOL 2026), São José dos Campos – SP (Artigo MEC26-0143)
+  linha: otimizacao-topologica
+  palavras_chave: [Reliability-Based Topology Optimization (RBTO), Ansys optiSLang, Metamodel of Optimal Prognosis (MOP), Structural Support, Composite Materials]
+  resumo: Estrutura automatizada de Otimização Topológica Baseada em Confiabilidade (RBTO) acoplando o solver Ansys MAPDL ao ambiente estocástico optiSLang via Metamodelo de Prognóstico Ótimo (MOP, CoP > 91%) e Performance Measure Approach (PMA, índice de confiabilidade alvo β = 3,0). Compara ligas metálicas isotrópicas (ASTM A36 e AISI 4340) com compósitos anisotrópicos reforçados por fibras (CFRP e GFRP), alcançando redução de massa de até 80,0% com CFRP e demonstrando o espessamento adaptativo de membros estruturais para absorver incertezas de orientação de fibras e cargas multidirecionais.
+  imagem: /imagens/pesquisa/artigo3_mecsol2026_rbto_fig4_densidade_topologica_aco_vs_compositos.png
+  galeria:
+    - arquivo: /imagens/pesquisa/artigo3_mecsol2026_rbto_fig1_dominio_cantilever_3d.jpg
+      legenda: Figura 1 — Domínio de projeto 3D (10 x 20 x 100 mm) engastado e submetido a força de tração axial com incertezas.
+    - arquivo: /imagens/pesquisa/artigo3_mecsol2026_rbto_fig2_superficie_resposta_mop_optislang.jpg
+      legenda: 'Figura 2 — Validação estocástica no Ansys optiSLang: (a) superfície de resposta 3D MOP (CoP = 100%), (b) amostragem LHS e (c) histograma gaussiano de deslocamento.'
+    - arquivo: /imagens/pesquisa/artigo3_mecsol2026_rbto_fig3_deformacao_aco_vs_compositos.png
+      legenda: Figura 3 — Distribuição de deformação total nos suportes otimizados em aço ASTM A36, aço AISI 4340, compósito CFRP e compósito GFRP.
+    - arquivo: /imagens/pesquisa/artigo3_mecsol2026_rbto_fig4_densidade_topologica_aco_vs_compositos.png
+      legenda: Figura 4 — Comparação da distribuição final de densidade topológica sob restrições probabilísticas RBTO (β = 3,0).
+
+- id: conci2026conem
+  tipo: congresso
+  ano: 2026
+  titulo: Efeitos de Rotas Alternativas de Tratamentos Térmicos no Desempenho Tribológico do Aço Ferramenta AISI D2
+  autores: [Maycoln Depianti Conci, Arthur Barbosa Bezerra, Rafael Marin Ferro, Letícia Fanchiotti da Silva, Adonias Ribeiro Franco Jr, Júlio Cesar Araujo Toqueiro, Paula Fernanda da Silva Farina]
+  veiculo: Proceedings of the XIII Congresso Nacional de Engenharia Mecânica (CONEM 2026), São Luís – MA (Artigo CONEM2026-1257)
+  linha: mef-integridade-materiais
+  palavras_chave: [Aço Ferramenta AISI D2, Revenimento Rápido, Parâmetro de Hollomon-Jaffe, Desgaste Microabrasivo]
+  resumo: Avalia o efeito de ciclos de duplo revenimento de curta duração (10 s e 60 s em banho de sal entre 500 °C e 750 °C) comparados ao revenimento convencional (2 h) sobre a dureza Vickers, evolução microestrutural (MEV-FEG) e resistência ao desgaste microabrasivo por esfera livre (equação de Archard) do aço ferramenta AISI D2. Demonstra que revenimentos rápidos entre 500 °C e 600 °C atingem o pico de endurecimento secundário (até 779 HV) e proporcionam resistência ao desgaste equivalente ou superior ao tratamento convencional, validando a previsibilidade pelo parâmetro de Hollomon-Jaffe.
+  imagem: /imagens/pesquisa/artigo8_conem2026_tribologia_fig3_mosaico_mev_tempos_curtos.jpg
+  galeria:
+    - arquivo: /imagens/pesquisa/artigo8_conem2026_tribologia_fig1_microestrutura_st_aust1040.jpg
+      legenda: Figura 1 — Microestruturas do aço AISI D2 (a) recozido (ST, 282 HV) e (b) temperado a 1040 °C (AUST-1040, 829 HV).
+    - arquivo: /imagens/pesquisa/artigo8_conem2026_tribologia_fig2_microestrutura_duplo_revenido.jpg
+      legenda: Figura 2 — Microestrutura após duplo revenimento de 2 h a (a) 500 °C (704 HV) e (b) 700 °C.
+    - arquivo: /imagens/pesquisa/artigo8_conem2026_tribologia_fig3_mosaico_mev_tempos_curtos.jpg
+      legenda: Figura 3 — Mosaico MEV-FEG das microestruturas de duplo revenido em tempos curtos (10 s e 1 min) a 500 °C, 600 °C e 700 °C.
+    - arquivo: /imagens/pesquisa/artigo8_conem2026_tribologia_fig4_dureza_amostras.jpg
+      legenda: Figura 4 — Perfil de dureza Vickers (HV) das condições de tratamento térmico estudadas.
+    - arquivo: /imagens/pesquisa/artigo8_conem2026_tribologia_fig5_coeficiente_desgaste.png
+      legenda: Figura 5 — Coeficiente específico de desgaste microabrasivo (m²/N) para cada rota de revenimento.
+    - arquivo: /imagens/pesquisa/artigo8_conem2026_tribologia_fig6_desgaste_vs_dureza.png
+      legenda: Figura 6 — Correlação inversa entre o coeficiente específico de desgaste (κ) e a dureza Vickers.
+    - arquivo: /imagens/pesquisa/artigo8_conem2026_tribologia_fig7_volume_desgastado_vs_dureza.png
+      legenda: Figura 7 — Volume desgastado (mm³) versus dureza para diferentes temperaturas e tempos de revenimento.
+
+- id: ferro2026conem_ia
+  tipo: congresso
+  ano: 2026
+  titulo: 'Metodologia para Geração Automática de Componentes Mecânicos 3D: Uma Abordagem Integrando IA e Ferramentas Open-Source'
+  autores: [Rafael Marin Ferro, Letícia Fanchiotti da Silva]
+  veiculo: Proceedings of the XIII Congresso Nacional de Engenharia Mecânica (CONEM 2026)
+  linha: ia-cad-cae-realidade-virtual
+  resumo: Proposta de fluxo automatizado para geração de modelos mecânicos paramétricos 3D a partir de especificações em linguagem natural utilizando modelos de Inteligência Artificial Generativa (LLMs) integrados a ferramentas open-source de CAD e malha (FreeCAD e Gmsh).
+
+- id: bastos2025cilamce
+  tipo: congresso
+  ano: 2025
+  titulo: 'Development and validation of optimized multiscale structures in 3d-printed polymers: an integrated simulation and experimental approach'
+  autores: [Jailson Moraes Bastos Junior, Júlia Lopes da Costa Abreu, Rodolfo Giacomim Mendes de Andrade, Rafael Marin Ferro]
+  veiculo: Proceedings of the XLVI Ibero-Latin-American Congress on Computational Methods in Engineering (CILAMCE 2025), Vitória – ES
+  linha: manufatura-aditiva-metamateriais
+  palavras_chave: [Topology Optimization, Additive Manufacturing, Lattice Structures, Fused Deposition Modeling, Polylactic Acid, Finite Element Analysis]
+  resumo: Fluxo integrado numérico-experimental combinando otimização topológica SIMP, estruturas lattice multiescala com célula unitária tipo Diamante (Octet 1, densidade graduada de 30% a 90%), simulação estática não linear (Large Deflection e plasticidade multilinear no Ansys 2025 R1) e fabricação por impressão 3D FDM em PLA. A validação experimental em flexão de três pontos (ASTM D790) demonstrou redução de 30% de massa, erro inferior a 10% no regime elástico (até 11 mm de deflexão) e caracterização da transição dúctil-frágil induzida pela concentração de tensões nas hastes do lattice.
+  imagem: /imagens/pesquisa/artigo4_cilamce2025_fig5b_deslocamento_total_lattice.jpg
+  galeria:
+    - arquivo: /imagens/pesquisa/artigo4_cilamce2025_fig1_condicoes_contorno_ansys.jpg
+      legenda: Figura 1 — Condições de contorno do ensaio de flexão em três pontos modeladas no Ansys 2025 R1.
+    - arquivo: /imagens/pesquisa/artigo4_cilamce2025_fig2_viga_otimizada_lattice_diamante.jpg
+      legenda: Figura 2 — Viga otimizada multiescala com estrutura lattice tipo Diamante (redução de 30% de massa).
+    - arquivo: /imagens/pesquisa/artigo4_cilamce2025_fig3b_fatiamento_prusaslicer_lattice.png
+      legenda: Figura 3b — Visualização do fatiamento para impressão 3D FDM no PrusaSlicer 2.9.2.
+    - arquivo: /imagens/pesquisa/artigo4_cilamce2025_fig4b_ensaio_flexao_viga_otimizada_lattice.jpg
+      legenda: Figura 4b — Ensaio experimental de flexão em três pontos (ASTM D790) da viga otimizada em máquina universal EMIC.
+    - arquivo: /imagens/pesquisa/artigo4_cilamce2025_fig5b_deslocamento_total_lattice.jpg
+      legenda: Figura 5b — Campo de deslocamento total simulado na viga otimizada com estrutura lattice.
+    - arquivo: /imagens/pesquisa/artigo4_cilamce2025_fig6_curva_forca_deslocamento.png
+      legenda: Figura 6 — Curvas Força vs. Deslocamento experimentais e numéricas para as vigas sólida e otimizada.
+    - arquivo: /imagens/pesquisa/artigo4_cilamce2025_fig7b_tensao_von_mises_lattice.jpg
+      legenda: Figura 7b — Distribuição de tensões equivalentes de von Mises (MPa) obtida na simulação não linear.
+    - arquivo: /imagens/pesquisa/artigo4_cilamce2025_fig8_curva_tensao_deformacao.png
+      legenda: Figura 8 — Curvas Tensão de von Mises vs. Deformação comparando os modelos não otimizado e otimizado.
+
+- id: ucelli2025cobem
+  tipo: congresso
+  ano: 2025
+  titulo: Topology Optimization of a Mounting Device for Suspension
+  autores: [Marcos Guilherme Ucelli Araújo, Rafael Marin Ferro]
+  veiculo: Proceedings of the 28th ABCM International Congress of Mechanical Engineering (COBEM 2025), Curitiba – PR (Artigo COB-2025-0757)
+  linha: otimizacao-topologica
+  palavras_chave: [Topology Optimization, Sustainability, Structural Efficiency, Finite Element Analysis, SIMP]
+  resumo: Aplica a otimização topológica pelo método SIMP (Autodesk Inventor Nastran) a um dispositivo de fixação de suspensão veicular em duas configurações geométricas (dois braços e três braços), impondo restrição de fração volumétrica de 50% e preservação de regiões de conexão parafusadas. O modelo de dois braços teve massa reduzida de 52,70 g para 26,35 g, enquanto a configuração de três braços (reduzida de 73,35 g para 36,68 g) proporcionou redistribuição mais eficiente dos caminhos de carga e maior rigidez global.
+  imagem: /imagens/pesquisa/artigo5_cobem2025_suspensao_fig7_painel_completo_3_bracos.png
+  galeria:
+    - arquivo: /imagens/pesquisa/artigo5_cobem2025_suspensao_fig1a_modelo_2_bracos.png
+      legenda: Figura 1a — Geometria inicial e cotas do modelo de suporte de suspensão com dois braços.
+    - arquivo: /imagens/pesquisa/artigo5_cobem2025_suspensao_fig1b_modelo_3_bracos.png
+      legenda: Figura 1b — Geometria inicial e cotas do modelo de suporte de suspensão com três braços.
+    - arquivo: /imagens/pesquisa/artigo5_cobem2025_suspensao_fig3b_condicoes_contorno_3_bracos.png
+      legenda: 'Figura 3b — Condições de contorno: regiões fixas (F), aplicação de carga (L) e zonas não otimizáveis (N).'
+    - arquivo: /imagens/pesquisa/artigo5_cobem2025_suspensao_fig6_painel_completo_2_bracos.png
+      legenda: Figura 6 — Campo de densidade SIMP e geometria final otimizada do suporte de dois braços (-50% de massa).
+    - arquivo: /imagens/pesquisa/artigo5_cobem2025_suspensao_fig7_painel_completo_3_bracos.png
+      legenda: Figura 7 — Campo de densidade SIMP e geometria final otimizada do suporte de três braços (-50% de massa).
+    - arquivo: /imagens/pesquisa/artigo5_cobem2025_suspensao_fig9_convergencia_3_bracos.png
+      legenda: Figura 9 — Histórico de convergência da compliance e fração de volume ao longo das iterações.
+
+- id: fanchiotti2025cobem
+  tipo: congresso
+  ano: 2025
+  titulo: 'Adoption of Digital Technologies in Mechanical Project Management: A Case Study in a Brazilian Metalworking Company'
+  autores: [Letícia Fanchiotti da Silva, Rafael Marin Ferro]
+  veiculo: Proceedings of the 28th ABCM International Congress of Mechanical Engineering (COBEM 2025), Curitiba – PR (Artigo COB-2025-1826)
+  linha: ia-cad-cae-realidade-virtual
+  palavras_chave: [Mechanical Project Management, Innovation, Digital Transformation, CAD, CAE, CAM, PLM]
+  resumo: Estudo de caso aplicado em empresa do setor metalmecânico do Sudeste brasileiro estruturado via Design Thinking e metodologia 5W2H para transição de processos tradicionais (AutoCAD 2D e planilhas isoladas) para um modelo de gestão digital integrando modelagem paramétrica 3D (Autodesk Inventor), simulação CAE, automação assistida por Inteligência Artificial e controle de versão em nuvem, projetando redução de até 33% no lead time de desenvolvimento, 30% no tempo de detalhamento e 40% em erros de documentação.
+  imagem: /imagens/pesquisa/artigo6_cobem2025_gestao_fig1_fluxograma_tradicional_vs_digital.png
+  galeria:
+    - arquivo: /imagens/pesquisa/artigo6_cobem2025_gestao_fig1_fluxograma_tradicional_vs_digital.png
+      legenda: Figura 1 — Fluxograma comparativo entre o método tradicional de projeto mecânico e o modelo avançado digital (CAD 3D paramétrico, CAE automatizado, IA e nuvem).
+
+- id: conci2025cobem
+  tipo: congresso
+  ano: 2025
+  titulo: Prediction of the Microstructural Development of AISI D2 Tool Steel During Tempering with Artificial Intelligence Support
+  autores: [Maycoln Depianti Conci, Rafael Marin Ferro, Júlio Cesar Araujo Toqueiro, Paula Fernanda da Silva Farina]
+  veiculo: Proceedings of the 28th ABCM International Congress of Mechanical Engineering (COBEM 2025), Curitiba – PR (Artigo COB-2025-0090)
+  linha: mef-integridade-materiais
+  palavras_chave: [AISI D2 Tool Steel, Short Tempering, Hollomon-Jaffe Parameter, Avrami Equation, Artificial Intelligence]
+  resumo: Investiga a evolução microestrutural do aço ferramenta AISI D2 submetido a têmpera a 1040 °C e duplo revenimento convencional (2 h) e ultrarrápido (10 s e 1 min) entre 500 °C e 750 °C via dilatometria, difração de raios X (DRX), MEV-FEG e microdureza Vickers. Implementa uma abordagem computacional em Python assistida por IA para simular bidimensionalmente a cinética de nucleação, crescimento difusional (equação de Johnson-Mehl-Avrami-Kolmogorov) e dissolução parcial de bordas de carbonetos eutéticos e secundários durante o revenimento.
+  imagem: /imagens/pesquisa/artigo7_cobem2025_aisid2_fig7b_simulacao_python_avrami_evolucao.png
+  galeria:
+    - arquivo: /imagens/pesquisa/artigo7_cobem2025_aisid2_fig1_microestrutura_recozido_temperado.jpg
+      legenda: Figura 1 — Microestruturas do aço AISI D2 (a) recozido (matriz ferrítica) e (b) temperado (matriz martensítica com carbonetos eutéticos e secundários).
+    - arquivo: /imagens/pesquisa/artigo7_cobem2025_aisid2_fig2_curva_dilatometrica.png
+      legenda: Figura 2 — Curva dilatométrica e derivada identificando as temperaturas críticas Ac1 (830 °C), Ac3 (905 °C) e Ms (230 °C).
+    - arquivo: /imagens/pesquisa/artigo7_cobem2025_aisid2_fig5_mev_feg_carbonetos_700C.jpg
+      legenda: Figura 5 — Detalhes em MEV-FEG (50.000x e 100.000x) da dissolução parcial de bordas de carbonetos a 700 °C por 1 min (ST700-1min).
+    - arquivo: /imagens/pesquisa/artigo7_cobem2025_aisid2_fig6_difratogramas_drx.jpg
+      legenda: Figura 6 — Difratogramas de raios X (DRX) evidenciando a evolução da austenita retida e ferritização da matriz no super-revenimento.
+    - arquivo: /imagens/pesquisa/artigo7_cobem2025_aisid2_fig7a_simulacao_python_avrami_inicial.png
+      legenda: Figura 7a — Estágio inicial da simulação computacional em Python (equação de Avrami) da precipitação de carbonetos.
+    - arquivo: /imagens/pesquisa/artigo7_cobem2025_aisid2_fig7b_simulacao_python_avrami_evolucao.png
+      legenda: Figura 7b — Evolução simulada da nucleação de carbonetos secundários finos e dissolução parcial dos carbonetos preexistentes.
+
+- id: lemos2025enmc
+  tipo: congresso
+  ano: 2025
+  titulo: 'Influência da armadura de aço na transferência de calor em vigas de concreto armado em situação de incêndio: uma abordagem via MEF'
+  autores: [B. R. Lemos, Rodolfo Giacomim Mendes de Andrade, Rafael Marin Ferro]
+  veiculo: Proceedings of the XXVIII Encontro Nacional de Modelagem Computacional (ENMC 2025), Montes Claros – MG
+  linha: mef-integridade-materiais
+
+- id: dehetemany2025cilamce_alg
+  tipo: congresso
+  ano: 2025
+  titulo: Proposed Algorithm for Detecting Displacement of Points of Interest in SAE1020 Steel Element Under Tension
+  autores: [Gabriel Delboni Dehete-Many, E. M. Nascimento, Rafael Marin Ferro, Rodolfo Giacomim Mendes de Andrade]
+  veiculo: Proceedings of the XLVI Ibero-Latin-American Congress on Computational Methods in Engineering (CILAMCE 2025), Vitória – ES
+  linha: mef-integridade-materiais
+
+- id: dehetemany2025cilamce_hier
+  tipo: congresso
+  ano: 2025
+  titulo: Hierarquia de Modelos Numéricos para Ensaio de Elemento de Aço SAE 1020 Submetido à Tração
+  autores: [Gabriel Delboni Dehete-Many, G. E. Sousa, C. Patrocinio Junior, Rafael Marin Ferro, Rodolfo Giacomim Mendes de Andrade]
+  veiculo: Proceedings of the XLVI Ibero-Latin-American Congress on Computational Methods in Engineering (CILAMCE 2025), Vitória – ES
+  linha: mef-integridade-materiais
+
+- id: ferro2024mecsol
+  tipo: congresso
+  ano: 2024
+  titulo: 'Minimization of Structural Dynamic Compliance in 3D Multicomponent Systems: A Topological Optimization Approach'
+  autores: [Rafael Marin Ferro, Renato Pavanello]
+  veiculo: Proceedings of the 9th International Symposium on Solid Mechanics (MECSOL 2024), Florianópolis – SC
+  doi: 10.26678/ABCM.MECSOL2024.MSL24-0035
+  linha: otimizacao-topologica
+  resumo: Apresenta a formulação variacional elastodinâmica no domínio da frequência e a implementação open-source (Gmsh, Meshio, FEniCS, Dolfin-Adjoint, Ipopt e ParaView) para minimização de compliance dinâmica em uma viga em balanço multicomponente 3D conectada por pinos (18.771 elementos tetraédricos), comparando excitações abaixo (25,5 Hz) e acima (35,5 Hz) da primeira frequência natural de flexão no plano da carga (30,56 Hz).
+  imagem: /imagens/pesquisa/artigo2_mecsol2024_fig6_topologia_otimizada_3d_alta_res.png
+  galeria:
+    - arquivo: /imagens/pesquisa/artigo2_mecsol2024_fig1_estrutura_multicomponente.png
+      legenda: Figura 1 — Exemplo conceitual de estrutura multicomponente submetida a carregamento dinâmico.
+    - arquivo: /imagens/pesquisa/artigo2_mecsol2024_fig2_geometria_viga_pinos.png
+      legenda: Figura 2 — Geometria e condições de contorno da viga em balanço multicomponente com fixação por pinos (2 domínios).
+    - arquivo: /imagens/pesquisa/artigo2_mecsol2024_fig3_modos_vibracao.png
+      legenda: Figura 3 — Modos de vibração obtidos no FEniCS e validados contra o Ansys (desvio < 10%).
+    - arquivo: /imagens/pesquisa/artigo2_mecsol2024_fig5_espectro_otimizado.png
+      legenda: Figura 5 — Deslocamento da frequência de ressonância para 116 Hz (otimizada em 25,5 Hz) e 122 Hz (otimizada em 35,5 Hz).
+    - arquivo: /imagens/pesquisa/artigo2_mecsol2024_fig6_topologia_otimizada_3d_alta_res.png
+      legenda: Figura 6 — Resultados 3D e vistas laterais da otimização topológica sob carga estática, 25,5 Hz e 35,5 Hz.
+
+- id: ferro2022mecsol
+  tipo: congresso
+  ano: 2022
+  titulo: Structural Topology Optimization in 3D Multi-Component Elements Using FEniCS
+  autores: [Rafael Marin Ferro, Renato Pavanello]
+  veiculo: Proceedings of the 8th International Symposium on Solid Mechanics (MECSOL 2022), Campinas – SP
+  linha: otimizacao-topologica
+
+- id: ferro2014simmec
+  tipo: congresso
+  ano: 2014
+  titulo: 'Estado da Arte: Análise Dinâmica de Estruturas de Aço Suportes de Máquinas Rotativas'
+  autores: [Rafael Marin Ferro, Walnório Graça Ferreira, Adenilcia Fernanda Grobério Calenzani]
+  veiculo: Anais do XI Simpósio de Mecânica Computacional (SIMMEC) / II Encontro Mineiro de Modelagem Computacional (EMMCOMP 2014), Juiz de Fora – MG
+  linha: dinamica-estrutural-estruturas-metalicas
+
+- id: ferro2014construmetal
+  tipo: congresso
+  ano: 2014
+  titulo: Análise Dinâmica de Estruturas Metálicas Suportes de Máquinas Rotativas
+  autores: [Rafael Marin Ferro, Walnório Graça Ferreira, Adenilcia Fernanda Grobério Calenzani]
+  veiculo: Anais do VI Congresso Latino-Americano da Construção Metálica (CONSTRUMETAL 2014), São Paulo – SP
+  linha: dinamica-estrutural-estruturas-metalicas

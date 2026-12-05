@@ -1,0 +1,16 @@
+<header class="topbar" id="topo">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="/" aria-label="{{ site.Data.grupo.sigla }} — início">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26 L16 4 L28 26 Z M10 15 L22 15 M16 4 L10 26 M16 4 L22 26 M4 26 L22 15 M28 26 L10 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span class="brand__text"><strong>{{ site.Data.grupo.sigla }}</strong><small>Ifes · {{ site.Data.grupo.campus }}</small></span>
+    </a>
+    <button class="navtoggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    <nav id="menu" class="nav" aria-label="Principal">
+      {{- $cur := .RelPermalink }}
+      {{- range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if hasPrefix $cur .URL }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+      <a href="/#contato" class="nav__cta">Contato</a>
+    </nav>
+  </div>
+</header>

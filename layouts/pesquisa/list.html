@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+{{ $pubs := site.Data.publicacoes }}
+<section class="section section--top">
+  <div class="wrap">
+    {{ with .Content }}<div class="prose prose--page">{{ . }}</div>{{ end }}
+    <nav class="jump" aria-label="Linhas de pesquisa">
+      {{ range $i, $l := site.Data.linhas }}<a href="#{{ $l.id }}"><span>{{ printf "%02d" (add $i 1) }}</span> {{ index (split $l.titulo ",") 0 }}</a>{{ end }}
+    </nav>
+    <div class="lines-detail">
+      {{ range $i, $l := site.Data.linhas }}
+      {{ $lp := slice }}
+      {{ with $l.publicacoes }}{{ range $id := . }}{{ range first 1 (where $pubs "id" $id) }}{{ $lp = $lp | append . }}{{ end }}{{ end }}{{ else }}{{ $lp = where $pubs "linha" $l.id }}{{ end }}
+      {{ $lp = sort $lp "ano" "desc" }}
+      <article class="ldetail" id="{{ $l.id }}">
+        <div class="line__icon">{{ partial "icon.html" $l.icone }}</div>
+        <div class="ldetail__body">
+          <span class="line__num line__num--inline">{{ printf "%02d" (add $i 1) }}</span>
+          <h2>{{ $l.titulo }}</h2>
+          <p class="lead lead--sm">{{ $l.resumo }}</p>
+          <div class="ldetail__grid{{ if not $l.imagem }} ldetail__grid--noimg{{ end }}">
+            <div>
+              {{ with $l.descricao }}<div class="prose">{{ . | markdownify }}</div>{{ end }}
+              {{ with $l.ferramentas }}<p class="tags" aria-label="Ferramentas">{{ range . }}<span>{{ . }}</span>{{ end }}</p>{{ end }}
+              {{ with $l.membros }}<p class="person__meta"><strong>Equipe:</strong> {{ delimit . ", " }}</p>{{ end }}
+            </div>
+            {{ with $l.imagem }}<figure class="ldetail__fig"><img src="{{ . }}" alt="{{ $l.imagem_alt }}" loading="lazy"></figure>{{ end }}
+          </div>
+          {{ with $lp }}
+          <details class="ldetail__pubs">
+            <summary>{{ len . }} {{ cond (eq (len .) 1) "publicação" "publicações" }} nesta linha</summary>
+            <ol class="pubs pubs--compact">{{ range . }}{{ partial "pub.html" (dict "p" . "full" false) }}{{ end }}</ol>
+            <p class="person__meta"><a href="/publicacoes/?linha={{ $l.id }}">Ver com resumos e figuras →</a></p>
+          </details>
+          {{ end }}
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+<section class="section section--tint">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Infraestrutura</p>
+      <h2>Ferramentas computacionais</h2>
+      <p class="muted">Softwares e equipamentos usados nas atividades de pesquisa e desenvolvimento do grupo. Sempre que possível, preferimos ferramentas abertas — veja nossos <a href="/codigos/">códigos abertos</a>.</p>
+    </div>
+    <ul class="tools">
+      {{ range site.Data.grupo.softwares }}<li><strong>{{ .nome }}</strong><span>{{ .descricao }}</span></li>{{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}

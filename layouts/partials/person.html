@@ -1,0 +1,21 @@
+{{- $p := . }}
+{{- $pre := "" }}{{ if eq $p.titulacao "Doutorado" }}{{ $pre = "Dr. " }}{{ else if in (string $p.titulacao) "Mestrado" }}{{ $pre = "Me. " }}{{ end }}
+{{- $meta := slice }}{{ with $p.titulacao }}{{ $meta = $meta | append . }}{{ end }}{{ with $p.desde }}{{ $meta = $meta | append (printf "no grupo desde %v" .) }}{{ end }}
+<li class="person{{ if hasPrefix (string $p.papel) "Líder" }} person--lead{{ end }}">
+  <div class="avatar" aria-hidden="true">{{ with $p.foto }}<img src="{{ . }}" alt="" loading="lazy">{{ else }}{{ partial "initials.html" $p.nome }}{{ end }}</div>
+  <div class="person__body">
+    <h3>{{ $pre }}{{ $p.nome }}</h3>
+    {{ with $p.papel }}<p class="person__role">{{ . }}</p>{{ end }}
+    {{ with $p.instituicao }}<p class="person__meta">{{ . }}</p>{{ end }}
+    {{ with $meta }}<p class="person__meta">{{ delimit . " · " }}</p>{{ end }}
+    {{ with $p.bio }}<p class="person__bio">{{ . }}</p>{{ end }}
+    {{ if or $p.lattes $p.orcid $p.email $p.site }}
+    <div class="person__links">
+      {{ with $p.lattes }}<a class="chip" href="{{ . }}" target="_blank" rel="noopener" aria-label="Currículo Lattes de {{ $p.nome }}">Lattes ↗</a>{{ end }}
+      {{ with $p.orcid }}<a class="chip" href="{{ . }}" target="_blank" rel="noopener" aria-label="ORCID de {{ $p.nome }}">ORCID ↗</a>{{ end }}
+      {{ with $p.site }}<a class="chip" href="{{ . }}" target="_blank" rel="noopener" aria-label="Site de {{ $p.nome }}">Site ↗</a>{{ end }}
+      {{ with $p.email }}<a class="chip" href="mailto:{{ . }}" aria-label="E-mail de {{ $p.nome }}">E-mail</a>{{ end }}
+    </div>
+    {{ end }}
+  </div>
+</li>

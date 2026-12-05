@@ -1,0 +1,35 @@
+{{- /* Uma publicação. Contexto: dict "p" (item de publicacoes.yaml) "full" (bool: mostra resumo e galeria) */ -}}
+{{- $p := .p }}{{ $tipos := partial "pub-tipos.html" . }}
+{{- $ls := slice $p.linha }}{{ range site.Data.linhas }}{{ if in .publicacoes $p.id }}{{ $ls = $ls | append .id }}{{ end }}{{ end }}
+{{- $href := "" }}{{ if $p.doi }}{{ $href = printf "https://doi.org/%s" $p.doi }}{{ else if $p.url }}{{ $href = $p.url }}{{ end }}
+<li class="pub{{ if and .full $p.imagem }} pub--img{{ end }}"{{ if .full }} id="{{ $p.id }}"{{ end }} data-tipo="{{ $p.tipo }}" data-linhas="{{ delimit (uniq $ls) " " }}">
+  {{ if and .full $p.imagem }}<img class="pub__thumb" src="{{ $p.imagem }}" alt="" loading="lazy">{{ end }}
+  <div class="pub__body">
+    <span class="pub__tipo">{{ index $tipos $p.tipo | default $p.tipo }}{{ if not .full }} · {{ $p.ano }}{{ end }}</span>
+    <p class="pub__title">{{ with $href }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $p.titulo }}</a>{{ else }}{{ $p.titulo }}{{ end }}</p>
+    <p class="pub__authors">{{ delimit $p.autores "; " }}</p>
+    <p class="pub__venue">{{ with $p.veiculo }}<em>{{ . }}</em>{{ end }}{{ with $p.volume }}, v. {{ . }}{{ end }}{{ with $p.paginas }}, p. {{ . }}{{ end }}{{ with $p.doi }} · DOI <a href="https://doi.org/{{ . }}" target="_blank" rel="noopener">{{ . }}</a>{{ end }}</p>
+    {{ if .full }}
+    {{ if or (and $p.url $p.doi) $p.codigo }}
+    <p class="pub__links">
+      {{ if and $p.url $p.doi }}<a class="chip" href="{{ $p.url }}" target="_blank" rel="noopener">Página do artigo ↗</a>{{ end }}
+      {{ with $p.codigo }}<a class="chip" href="{{ . }}" target="_blank" rel="noopener">Código ↗</a>{{ end }}
+    </p>
+    {{ end }}
+    {{ if or $p.resumo $p.galeria }}
+    <details class="pub__more">
+      <summary>{{ if $p.resumo }}Resumo{{ end }}{{ if and $p.resumo $p.galeria }} e {{ end }}{{ with $p.galeria }}{{ len . }} {{ cond (eq (len .) 1) "figura" "figuras" }}{{ end }}</summary>
+      {{ with $p.resumo }}<p class="pub__abstract">{{ . }}</p>{{ end }}
+      {{ with $p.palavras_chave }}<p class="pub__kw">{{ range . }}<span>{{ . }}</span>{{ end }}</p>{{ end }}
+      {{ with $p.galeria }}
+      <div class="gallery">
+        {{ range . }}
+        <figure><a href="{{ .arquivo }}" target="_blank" rel="noopener"><img src="{{ .arquivo }}" alt="{{ .legenda }}" loading="lazy"></a><figcaption>{{ .legenda }}</figcaption></figure>
+        {{ end }}
+      </div>
+      {{ end }}
+    </details>
+    {{ end }}
+    {{ end }}
+  </div>
+</li>
