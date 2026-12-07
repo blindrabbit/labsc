@@ -1,0 +1,10 @@
+{{- $p := . -}}
+{{- $tipo := index (dict "artigo" "article" "congresso" "inproceedings") $p.tipo | default "misc" -}}
+{{- $campo := index (dict "article" "journal" "inproceedings" "booktitle") $tipo | default "howpublished" -}}
+{{- $l := slice (printf "@%s{%s," $tipo $p.id) (printf "  title = {%s}," $p.titulo) (printf "  author = {%s}," (delimit $p.autores " and ")) (printf "  %s = {%s}," $campo ($p.veiculo | default "")) (printf "  year = {%v}," $p.ano) -}}
+{{- with $p.volume }}{{ $l = $l | append (printf "  volume = {%v}," .) }}{{ end -}}
+{{- with $p.paginas }}{{ $l = $l | append (printf "  pages = {%v}," .) }}{{ end -}}
+{{- with $p.doi }}{{ $l = $l | append (printf "  doi = {%s}," .) }}{{ end -}}
+{{- with $p.url }}{{ $l = $l | append (printf "  url = {%s}," .) }}{{ end -}}
+{{- $l = $l | append "}" -}}
+{{- return (delimit $l "\n") -}}

@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{- $d := site.Data.destaques -}}
+{{ partial "pagehead.html" . }}
+<section class="secao secao--top" id="ge"><div class="wrap"><header class="secao__head"><div><p class="eyebrow">{{ partial "t.html" "Destaque" }}</p><h2>{{ partial "t.html" "Desafio GE: compare requisitos e ligas" }}</h2></div></header>{{ partial "ge.html" . }}</div></section>
+<section class="secao secao--borda" id="fe2"><div class="wrap"><header class="secao__head"><div><p class="eyebrow">{{ partial "t.html" "Destaque" }}</p><h2>{{ partial "t.html" "Compósitos: condensação da zona de processo (FE²)" }}</h2></div></header>{{ partial "fe2.html" . }}</div></section>
+<section class="secao secao--borda" id="videos"><div class="wrap"><header class="secao__head"><div><p class="eyebrow">{{ partial "t.html" "Em vídeo" }}</p><h2>{{ partial "t.html" "Vídeos" }}</h2></div></header><div class="videos">{{ range $d.videos }}{{ partial "video.html" . }}{{ end }}</div></div></section>
+{{- $gal := $d.galeria -}}
+{{- range site.Data.publicacoes }}{{ $p := . }}{{ range first 1 (.galeria | default slice) }}{{ $gal = $gal | append (dict "imagem" (partial "img.html" .arquivo) "legenda" (.legenda | default $p.titulo) "categoria" (index $d.galeria_categoria_por_linha ($p.linha | default "") | default "outros")) }}{{ end }}{{ end -}}
+{{- $gal = $gal | append $d.galeria_fim }}
+<section class="secao secao--borda"><div class="wrap"><header class="secao__head"><div><p class="eyebrow">{{ partial "t.html" "Figuras" }}</p><h2>{{ partial "t.html" "Galeria" }}</h2></div></header>
+<div class="filtros gal__filtros" role="group" aria-label="{{ partial "t.html" "Filtrar galeria" }}">{{ range $d.galeria_filtros }}<button type="button" data-filtro-gal="{{ .id }}" aria-pressed="{{ eq .id "todos" }}">{{ partial "t.html" .rotulo }}</button>{{ end }}</div>
+<div class="gal">{{ range $gal }}{{ $leg := partial "t.html" .legenda }}<figure class="gal__item" data-cat="{{ .categoria }}"><button type="button" class="gal__btn" data-full="{{ .imagem }}" data-cap="{{ $leg }}"><img src="{{ .imagem }}" alt="{{ $leg }}" loading="lazy" decoding="async"></button><figcaption>{{ $leg }}</figcaption></figure>{{ end }}</div></div></section>
+{{ partial "lightbox.html" . }}
+{{ end }}

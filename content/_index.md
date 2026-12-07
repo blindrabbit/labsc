@@ -1,6 +1,7 @@
 ---
 title: "Métodos Computacionais em Mecânica dos Sólidos"
-lead: "Simulação numérica, otimização topológica e inteligência artificial para projetar estruturas mais leves, seguras e eficientes — do código aberto à peça impressa em 3D."
+titulo_aba: "LabSC · Laboratório de Simulação Computacional — Ifes Aracruz"
+description: "LabSC — Laboratório de Simulação Computacional do Ifes Campus Aracruz: otimização topológica 3D em GPU, elementos finitos, manufatura aditiva e inteligência artificial."
 ---
 O **Laboratório de Simulação Computacional (LabSC)** é a base física e computacional do grupo de pesquisa **Métodos Computacionais em Mecânica dos Sólidos** do Instituto Federal do Espírito Santo (Ifes) — Campus Aracruz. O grupo atua integrado ao [Programa de Pós-Graduação em Engenharia Metalúrgica e de Materiais (PROPEMM/Ifes)](https://propemm.vitoria.ifes.edu.br/docentes) e em cooperação científica com o [Laboratório de Otimização Topológica e Análise Multifísica (LTM/UNICAMP)](https://www.ltm.fem.unicamp.br).
 

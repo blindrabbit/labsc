@@ -1,5 +1,6 @@
 ---
 title: "Projetos"
-description: "Projetos de pesquisa em andamento no LabSC, com financiadores e equipe."
-lead: "Projetos em andamento, com fomento do CNPq, da FAPES e do Ifes."
+titulo: "Projetos de pesquisa"
+description: "Projetos de pesquisa em andamento, planos de iniciação científica e projetos concluídos do LabSC."
+lead: "Conheça o projeto em andamento, os planos de iniciação científica e os projetos concluídos."
 ---

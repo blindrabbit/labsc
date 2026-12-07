@@ -1,0 +1,6 @@
+{{- $img := partial "img.html" (.Params.imagem | default "") -}}
+{{- $tags := dict "publicacao" "publicação" -}}
+<article class="artigo" id="{{ .File.ContentBaseName }}">{{ if $img }}<div class="artigo__img"><img src="{{ $img }}" alt="{{ .Params.imagem_alt | default .Title }}" loading="lazy" decoding="async"></div>{{ else }}<div class="artigo__img artigo__img--marca" aria-hidden="true">{{ partial "logo.html" . }}</div>{{ end }}
+<div class="artigo__body"><p class="artigo__meta"><time datetime="{{ if .Params.data_exibicao }}{{ .Date.Format "2006-01" }}{{ else }}{{ .Date.Format "2006-01-02" }}{{ end }}">{{ partial "data-noticia.html" . }}</time>{{ with .Params.autor }} · {{ . }}{{ end }}</p>
+<h2>{{ if .IsPage }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ else }}{{ .Title }}{{ end }}</h2><div class="prosa">{{ .Content }}</div>
+<p class="tags">{{ range .Params.tags }}<span>{{ index $tags . | default . }}</span>{{ end }}</p></div></article>

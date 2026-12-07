@@ -1,28 +1,9 @@
 {{ define "main" }}
-{{ partial "page-head.html" . }}
-{{ $pubs := site.Data.publicacoes }}
-<section class="section section--top">
-  <div class="wrap">
-    {{ with .Content }}<div class="prose prose--page">{{ . }}</div>{{ end }}
-    {{ with site.Data.codigos }}
-    <ol class="cards">
-      {{ range . }}
-      <li class="card" id="{{ .id }}">
-        <p class="card__kicker"><span>{{ .ano }}</span>{{ with .licenca }}<span>Licença {{ . }}</span>{{ end }}</p>
-        <h2 class="card__title">{{ .nome }}</h2>
-        <p class="card__text">{{ .descricao }}</p>
-        <dl class="card__meta">
-          {{ with .linguagem }}<div><dt>Tecnologias</dt><dd>{{ . }}</dd></div>{{ end }}
-          {{ with .autores }}<div><dt>Autores</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
-          {{ with .publicacoes }}<div><dt>Artigos</dt><dd>{{ range $i, $id := . }}{{ range first 1 (where $pubs "id" $id) }}{{ if $i }}; {{ end }}<a href="/publicacoes/#{{ .id }}">{{ .titulo }}</a> ({{ .ano }}){{ end }}{{ end }}</dd></div>{{ end }}
-        </dl>
-        {{ with .links }}<p class="card__links">{{ range . }}<a class="btn btn--ghost btn--sm" href="{{ .url }}" target="_blank" rel="noopener">{{ .rotulo }} ↗</a>{{ end }}</p>{{ end }}
-      </li>
-      {{ end }}
-    </ol>
-    {{ else }}
-    <p class="empty">Os códigos abertos do grupo serão listados aqui em breve.</p>
-    {{ end }}
-  </div>
-</section>
+{{ partial "pagehead.html" . }}
+<section class="secao secao--top"><div class="wrap"><div class="codigos">{{ range $i, $c := site.Data.codigos }}{{ partial "codigo-card.html" (dict "c" $c "destaque" (eq $i 0)) }}{{ end }}</div></div></section>
+<section class="secao secao--borda"><div class="wrap"><header class="secao__head"><div><p class="eyebrow">{{ partial "t.html" "Código aberto" }}</p><h2>{{ partial "t.html" "Condensação da zona de processo (FE²)" }}</h2></div>
+<p class="secao__lado">{{ partial "t.html" "Python, NumPy e SciPy, licença MIT, com os modelos de referência do Ansys para conferência." }}</p></header>{{ partial "fe2.html" . }}</div></section>
+<section class="secao escuro"><div class="wrap dois dois--meio"><div><p class="eyebrow">{{ partial "t.html" "Em desenvolvimento" }}</p><h2>Simulator TOF3D</h2>
+<p class="lead">{{ partial "t.html" "O mesmo núcleo do TOF3D resolve peças com 33,5 milhões de elementos numa única GPU de 12 GB: no vídeo, seis desenhos do artigo, cada um com 300 iterações. No simulador, é possível definir cargas e restrições de fabricação, gerar um relatório em PDF e exportar a geometria em STL." }}</p></div>
+<div class="video__frame video__frame--solo"><video src="/video/simulator-tof3d-33m.mp4" poster="/img/tof3d-33m-poster.webp" preload="none" controls playsinline aria-label="{{ partial "t.html" "Seis peças otimizadas pelo TOF3D com 33,5 milhões de elementos, girando em 3D" }}"></video></div></div></section>
 {{ end }}

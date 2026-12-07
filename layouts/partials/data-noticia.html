@@ -1,0 +1,5 @@
+{{- $meses := slice "janeiro" "fevereiro" "março" "abril" "maio" "junho" "julho" "agosto" "setembro" "outubro" "novembro" "dezembro" -}}
+{{- $d := .Date -}}
+{{- $s := .Params.data_exibicao | default (printf "%d de %s de %d" $d.Day (index $meses (sub (int $d.Month) 1)) $d.Year) -}}
+{{- if eq site.Language.Lang "en" }}{{ $s = $d.Format (cond (isset .Params "data_exibicao") "January 2006" "2 January 2006") }}{{ end -}}
+{{- return $s -}}

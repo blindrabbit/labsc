@@ -1,0 +1,7 @@
+{{- /* Usa a versão WebP otimizada (static/img/site-<nome>.webp) de uma figura de static/imagens/ quando ela existe. */ -}}
+{{- $u := . -}}
+{{- if and $u (hasPrefix $u "/imagens/") -}}
+  {{- $w := printf "/img/site-%s.webp" (path.BaseName $u) -}}
+  {{- if fileExists (printf "static%s" $w) }}{{ $u = $w }}{{ end -}}
+{{- end -}}
+{{- return $u -}}

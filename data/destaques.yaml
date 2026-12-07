@@ -1,0 +1,204 @@
+# Conteúdo dos destaques visuais (página inicial, Resultados e Códigos).
+# ge: comparador do suporte de içamento (desafio GE); as imagens ficam em static/img/ge-<id>-persp.webp e -topo.webp.
+# fe2: abas do destaque de compósitos FE². videos: vídeos de resultados (static/video/).
+# capa_destaques: cartões "Resultados em destaque" da página inicial.
+# galeria: figuras da página Resultados; depois delas entra a primeira figura de cada publicação com galeria
+#          (categoria definida por galeria_categoria_por_linha) e, por fim, galeria_fim.
+ge:
+- id: original
+  rotulo: Peça original
+  sub: desafio GE · Ti-6Al-4V
+  volume: 100 %
+  massa: 2,05 kg
+  tempo: —
+  texto: 'Domínio de projeto: a peça maciça de referência do desafio (2,05 kg em titânio), discretizada numa grade de 120
+    × 80 × 48 elementos (h = 1,5 mm).'
+- id: ti-r2
+  rotulo: Requisito R2
+  sub: Ti-6Al-4V
+  volume: 31,1 %
+  massa: ≈ 0,64 kg
+  tempo: 10,2 min
+  texto: 300 iterações numa RTX 3060, quatro casos de carga, restrições de tensão e de deslocamento máximo (flecha).
+- id: ti-r4
+  rotulo: Requisito R4
+  sub: Ti-6Al-4V
+  volume: 16,7 %
+  massa: ≈ 0,34 kg
+  tempo: 12,1 min
+  texto: 'Entre os casos de titânio comparados, esta versão usa menos material: dois braços em V ligam as orelhas de içamento
+    às quatro fixações.'
+- id: al-r4
+  rotulo: Requisito R4
+  sub: Al 7075-T6
+  volume: 27,5 %
+  massa: ≈ 0,36 kg
+  tempo: 15,1 min
+  texto: Com alumínio, o otimizador precisa de mais volume de material para atender aos mesmos requisitos estruturais; como
+    o alumínio é bem menos denso, a massa estimada fica perto da versão em titânio.
+ge_inicial: ti-r4
+fe2:
+- id: celula
+  rotulo: A ideia
+  sub: zona de processo
+  imagem: /img/fe2-celula-2d.webp
+  texto: A célula de fibra e matriz é dividida em duas partes. A parte que permanece elástica é condensada uma única vez;
+    só a faixa em volta da interface, onde surgem descolamento e plasticidade, é resolvida a cada passo de carga.
+- id: erro
+  rotulo: Exatidão
+  sub: nove trajetórias
+  imagem: /img/fe2-erro.webp
+  texto: Em oito de nove trajetórias 2D, tensão e rigidez tangente coincidem com a célula completa até 10⁻¹¹. Na nona, a verificação
+    feita a cada passo avisa que a plasticidade saiu da zona, e a zona é ampliada.
+- id: inclusoes
+  rotulo: Várias fibras
+  sub: 1, 4 e 9 inclusões
+  imagem: /img/fe2-inclusoes.webp
+  texto: 'A mesma ideia vale para células com várias fibras, alinhadas ou desencontradas: a zona retida acompanha cada interface.'
+- id: placa
+  rotulo: Placa com furo
+  sub: FE² adaptativo
+  imagem: /img/fe2-placa.webp
+  texto: Na placa com furo, o descolamento começa junto à borda. Na malha de referência, a zona plástica alcança cerca de
+    13 µm a partir dessa borda; sua extensão varia com a malha e o carregamento. Os pontos que precisam de uma zona maior
+    são promovidos automaticamente.
+- id: ansys
+  rotulo: Contra o Ansys
+  sub: placa com 385 fibras
+  imagem: /img/fe2-ansys.webp
+  texto: Um modelo independente no Ansys, com 385 fibras resolvidas e 2,6 milhões de equações, concorda com o FE² reduzido
+    em cerca de 0,6 % na reação da placa.
+videos:
+- video: /video/ponte-taichi-vs-rede-tempo-real.mp4
+  poster: /img/ponte-tempo-real-poster.jpg
+  titulo: 'Ponte em tempo real: SIMP em Taichi contra a rede neural'
+  veiculo: MECSOL 2026 · inteligência artificial
+  texto: 'Mesmo caso e mesma GPU (RTX 3060): o método SIMP converge em 38,4 s após 919 iterações; a rede neural ajustada propõe
+    o candidato em 0,041 s (sobreposição IoU 0,855, razão de rigidez 0,96). O resultado ainda passa por verificação em elementos
+    finitos.'
+  duracao: 0:46
+  link: /publicacoes/#pedrini2026mecsol
+- video: /video/simulator-tof3d-33m.mp4
+  poster: /img/tof3d-33m-poster.webp
+  titulo: 'TOF3D em grande escala: seis peças com 33,5 milhões de elementos'
+  veiculo: TOF3D · código aberto
+  texto: Vigas em balanço (com e sem preenchimento poroso) e inversores de deslocamento, cada um numa grade de 512 × 256 ×
+    256 elementos, 300 iterações numa única RTX 3060 de 12 GB, entre 78 e 309 minutos por peça. A curva no canto mostra a
+    convergência de cada otimização.
+  duracao: 0:58
+  link: /codigos/#tof3d-gpu
+capa_destaques:
+- link: /resultados/#ge
+  imagem: /img/ge-ti-r4-persp.webp
+  alt: Suporte de içamento otimizado em titânio
+  chamada: Otimização topológica
+  titulo: Um suporte de motor a jato com um sexto do material
+  texto: No desafio de projeto da GE, a versão em titânio para o requisito R4 usa 16,7 % do volume da peça original.
+- link: /resultados/#fe2
+  imagem: /img/fe2-celula-3d.webp
+  alt: Célula periódica de fibra e matriz com a zona de processo em laranja
+  chamada: Compósitos FE²
+  titulo: Simular só a zona em volta da fibra
+  texto: O modelo reduzido dá a mesma resposta da célula completa e foi 3,3 vezes mais rápido nas trajetórias 2D estudadas.
+- link: /resultados/#videos
+  imagem: /img/ponte-tempo-real-poster.jpg
+  alt: Ponte otimizada pelo SIMP e pela rede neural, lado a lado
+  chamada: Inteligência artificial
+  titulo: Uma ponte proposta em 0,041 s
+  texto: Na mesma RTX 3060, o SIMP converge em 38,4 s; a rede neural ajustada propõe a peça em 0,041 s, depois verificada
+    por elementos finitos.
+galeria_filtros:
+- id: todos
+  rotulo: Todos
+- id: otimizacao
+  rotulo: Otimização topológica
+- id: aditiva
+  rotulo: Manufatura aditiva e lattices
+- id: compositos
+  rotulo: Compósitos e FE²
+- id: ia
+  rotulo: Inteligência artificial
+- id: outros
+  rotulo: Materiais e outros
+galeria:
+- imagem: /img/ge-original-persp.webp
+  legenda: 'Desafio GE: peça original maciça de referência (2,05 kg, Ti-6Al-4V)'
+  categoria: otimizacao
+- imagem: /img/ge-ti-r2-persp.webp
+  legenda: 'Desafio GE: requisito R2, 31,1 % do volume (massa estimada ≈ 0,64 kg)'
+  categoria: otimizacao
+- imagem: /img/ge-ti-r4-persp.webp
+  legenda: 'Desafio GE: requisito R4, 16,7 % do volume (massa estimada ≈ 0,34 kg)'
+  categoria: otimizacao
+- imagem: /img/ge-al-r4-persp.webp
+  legenda: 'Desafio GE: requisito R4 em Al 7075-T6, 27,5 % do volume (massa estimada ≈ 0,36 kg)'
+  categoria: otimizacao
+- imagem: /img/p_hero.webp
+  legenda: 'Simulator TOF3D: suporte de titânio com três casos de carga'
+  categoria: otimizacao
+- imagem: /img/img0.webp
+  legenda: 'TOF3D: viga com preenchimento poroso (infill) em GPU'
+  categoria: otimizacao
+- imagem: /img/tof3d-viga-figura-3.webp
+  legenda: 'TOF3D: viga em balanço com projeção única (azul) e formulação robusta (laranja). Figura 3 do preprint de Pedrini,
+    Andrade e Ferro (2026), CC BY 4.0.'
+  categoria: otimizacao
+- imagem: /img/ia-cantilever-simp-vs-rede.webp
+  legenda: 'Viga em balanço 3D (32³ elementos, 20 % do volume): referência SIMP em GPU e candidato gerado pela rede neural
+    em cerca de 0,38 s · MECSOL 2026'
+  categoria: ia
+- imagem: /img/ponte-tempo-real-poster.jpg
+  legenda: 'Ponte em tempo real: SIMP em Taichi e rede neural ajustada na mesma RTX 3060 · MECSOL 2026'
+  categoria: ia
+- imagem: /img/fe2-celula-3d.webp
+  legenda: 'FE²: célula periódica com a zona de processo retida em volta da fibra'
+  categoria: compositos
+- imagem: /img/fe2-celula-2d.webp
+  legenda: 'FE²: malha da célula, zona de processo e interface coesiva'
+  categoria: compositos
+- imagem: /img/fe2-inclusoes.webp
+  legenda: 'FE²: células com 1, 4 e 9 fibras e a zona retida em cada interface'
+  categoria: compositos
+- imagem: /img/fe2-placa.webp
+  legenda: 'FE²: dano e plasticidade junto ao furo da placa'
+  categoria: compositos
+- imagem: /img/fe2-ansys.webp
+  legenda: FE² reduzido contra placa com 385 fibras resolvidas no Ansys
+  categoria: compositos
+galeria_categoria_por_linha:
+  otimizacao-topologica: otimizacao
+  manufatura-aditiva-metamateriais: aditiva
+  ia-cad-cae-realidade-virtual: ia
+galeria_fim:
+- imagem: /img/laval-mach-fluent.webp
+  legenda: 'Bocal de Laval: o número de Mach mostra a velocidade do ar em relação à velocidade local do som. Corte longitudinal
+    da simulação axisimétrica em Ansys Fluent.'
+  categoria: outros
+# Abas do topo da página inicial: tipo video (arquivo em static/video/, com poster) ou img.
+capa:
+- tipo: video
+  arquivo: /video/capa-ge-giro.mp4
+  poster: /img/capa-ge-poster.jpg
+  titulo: Otimização 3D
+  sub: suporte GE em titânio
+  legenda: Suporte de içamento de motor a jato (desafio GE) otimizado com o TOF3D · Ti-6Al-4V, 16,7 % do volume original
+- tipo: img
+  arquivo: /img/site-artigo4_cilamce2025_fig4b_ensaio_flexao_viga_otimizada_lattice.webp
+  titulo: Impressão 3D
+  sub: viga lattice ensaiada
+  legenda: Viga com núcleo lattice otimizado, impressa em 3D e ensaiada em flexão · Bastos Junior, Abreu, Andrade e Ferro, CILAMCE 2025
+- tipo: video
+  arquivo: /video/ponte-taichi-vs-rede-tempo-real.mp4
+  poster: /img/ponte-tempo-real-poster.jpg
+  titulo: IA generativa
+  sub: ponte em 0,04 s
+  legenda: 'A mesma ponte, na mesma GPU, em tempo real: SIMP em Taichi converge em 38,4 s; a rede neural ajustada propõe a peça em 0,041 s · MECSOL 2026'
+- tipo: img
+  arquivo: /img/fe2-celula-capa.webp
+  titulo: Compósitos FE²
+  sub: multiescala
+  legenda: 'Compósitos FE²: só a zona em volta da fibra (laranja) é resolvida a cada passo; o resto da célula é condensado · Pedrini, Conci e Ferro, 2026'
+# Publicações em destaque na página inicial (ids de data/publicacoes.yaml)
+capa_publicacoes: [ferro2026arxiv_gpu, pedrini2026preprint_fe2, pedrini2026mecsol, ferro2026lajss]
+# Parceiros e fomento (faixa no fim da página inicial)
+parceiros: [Ifes Campus Aracruz, PROPEMM/Ifes, LTM/UNICAMP, CNPq, FAPES, CAPES, ESSS / Ansys]

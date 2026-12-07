@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{- $g := site.Data.grupo -}}
+{{ partial "pagehead.html" . }}
+<section class="secao secao--top"><div class="wrap dois"><div class="prosa">{{ .Content }}</div>
+<aside class="cartao-cta"><h3>Contato direto</h3>
+<p>Ao escrever, informe seu curso, o período em que está e o tema que gostaria de pesquisar. Anexe seu currículo Lattes e o histórico escolar.</p>
+<dl class="cta-dados">
+<div><dt>Coordenação</dt><dd>{{ $g.lider }}</dd></div>
+<div><dt>E-mail</dt><dd><a href="mailto:{{ $g.email }}">{{ $g.email }}</a></dd></div>
+<div><dt>Local</dt><dd>{{ range $i, $e := $g.endereco }}{{ if $i }}<br>{{ end }}{{ $e }}{{ end }}</dd></div>
+<div><dt>Pós-graduação</dt><dd><a href="https://propemm.vitoria.ifes.edu.br/editais/processos-seletivos-para-aluno-regular" target="_blank" rel="noopener">Editais de mestrado ↗</a> · <a href="https://propemm.vitoria.ifes.edu.br/editais/processos-seletivos-para-aluno-regular-2" target="_blank" rel="noopener">Editais de doutorado ↗</a></dd></div>
+</dl>
+<a class="btn btn--primario btn--bloco" href="mailto:{{ $g.email }}?subject=Interesse%20em%20participar%20do%20LabSC">Escrever para o grupo</a></aside></div></section>
+{{ end }}

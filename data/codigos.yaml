@@ -7,7 +7,7 @@
   ano: 2026
   licenca: MIT
   linguagem: Python · Taichi · NumPy · SciPy
-  autores: [Rafael Marin Ferro, Equipe LabSC]
+  autores: [Leonilson Toffoli Pedrini, Rodolfo Giacomim Mendes de Andrade, Rafael Marin Ferro]
   descricao: >-
     Código aberto em Python (~2.000 linhas em 6 módulos) para otimização topológica 3D baseada em densidade, em
     precisão simples, executada em uma única GPU de consumo. Implementa operador de elementos finitos livre de matriz
@@ -18,7 +18,7 @@
     - rotulo: Código no Zenodo
       url: https://doi.org/10.5281/zenodo.24050327
     - rotulo: Preprint no arXiv
-      url: https://arxiv.org/html/2611.12027v1
+      url: https://arxiv.org/abs/2611.12027
   publicacoes: [ferro2026arxiv_gpu]
 
 - id: fenics-multicomponent-topopt
@@ -44,11 +44,15 @@
 - id: fe2-process-zone-condensation
   nome: Condensação da zona de processo — modelo de célula reduzido para análise FE² de compósitos
   ano: 2026
-  licenca: Código aberto
+  licenca: "Código: MIT · Dados: CC BY 4.0"
   linguagem: Python · FE²
-  autores: [Leonilson Toffoli Pedrini, Rafael Marin Ferro]
+  autores: [Leonilson Toffoli Pedrini, Maycoln Depianti Conci, Rafael Marin Ferro]
   descricao: >-
     Código e conjunto de dados abertos para análise multiescala FE² de compósitos com descolamento fibra-matriz e
     plasticidade da matriz, via condensação exata (na discretização) da zona de processo.
-  links: []
+  links:
+    - rotulo: Código e dados no Zenodo
+      url: https://doi.org/10.5281/zenodo.23512947
+    - rotulo: Preprint no arXiv
+      url: https://arxiv.org/abs/2611.05065
   publicacoes: [pedrini2026preprint_fe2]

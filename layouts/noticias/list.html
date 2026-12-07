@@ -1,0 +1,5 @@
+{{ define "main" }}
+{{ partial "pagehead.html" . }}
+<section class="secao secao--top"><div class="wrap noticias-pag"><div class="artigos">{{ range .Pages.ByDate.Reverse }}{{ partial "artigo.html" . }}{{ end }}</div>
+<aside class="noticias-indice" aria-label="Índice das notícias"><p class="eyebrow">Nesta página</p><ol>{{ range .Pages.ByDate.Reverse }}<li><a href="#{{ .File.ContentBaseName }}"><time>{{ partial "data-noticia.html" . }}</time><span>{{ .Title }}</span></a></li>{{ end }}</ol><p><a class="mais" href="/index.xml">Assinar por RSS →</a></p></aside></div></section>
+{{ end }}

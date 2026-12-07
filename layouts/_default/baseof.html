@@ -1,38 +1,69 @@
+{{- $en := eq site.Language.Lang "en" -}}
+{{- $g := site.Data.grupo -}}
+{{- $sec := cond .IsHome "" .Section -}}
+{{- $titulo := cond (isset .Params "titulo_aba") (partial "t.html" .Params.titulo_aba) (printf "%s · %s" (partial "t.html" .Title) $g.sigla) -}}
+{{- if .IsHome }}{{ $titulo = partial "t.html" .Params.titulo_aba }}{{ end -}}
+{{- $desc := partial "t.html" (or .Description .Params.resumo site.Params.description) -}}
 <!doctype html>
-<html lang="pt-BR">
+<html lang="{{ cond $en "en" "pt-BR" }}">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  {{- $title := cond .IsHome (printf "%s · %s — Ifes Aracruz" site.Data.grupo.sigla site.Data.grupo.nome) (printf "%s · %s" .Title site.Data.grupo.sigla) }}
-  <title>{{ $title }}</title>
-  {{- $desc := or .Description .Params.resumo site.Params.description }}
-  <meta name="description" content="{{ $desc }}">
-  <meta name="theme-color" content="#1f6f3a">
-  <link rel="canonical" href="{{ .Permalink }}">
-  <meta property="og:title" content="{{ $title }}">
-  <meta property="og:description" content="{{ $desc }}">
-  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
-  <meta property="og:url" content="{{ .Permalink }}">
-  {{- with .Params.imagem }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  {{- with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css?v={{ now.Unix }}">
-  {{- if .IsHome }}
-  <script type="application/ld+json">
-  {{ dict "@context" "https://schema.org" "@type" "ResearchOrganization" "name" site.Data.grupo.nome "alternateName" site.Data.grupo.sigla "url" site.BaseURL "email" site.Data.grupo.email "foundingDate" (string site.Data.grupo.ano_formacao) "parentOrganization" (dict "@type" "EducationalOrganization" "name" (printf "%s - %s" site.Data.grupo.instituicao site.Data.grupo.campus)) | jsonify | safeJS }}
-  </script>
-  {{- end }}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{- if site.Params.previa }}
+<meta name="robots" content="noindex,nofollow,noarchive">{{ end }}
+<title>{{ $titulo }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="theme-color" content="#1f6f3a">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ $titulo }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ (partial "img.html" (.Params.imagem | default "/img/p_hero.webp")) | absURL }}">
+{{- if in site.Params.paginasEN $sec }}{{ if not .IsPage }}
+<link rel="alternate" hreflang="pt-BR" href="{{ (cond (eq $sec "") "/" (printf "/%s/" $sec)) | absURL }}">
+<link rel="alternate" hreflang="en" href="{{ (cond (eq $sec "") "/en/" (printf "/en/%s/" $sec)) | absURL }}">
+{{- end }}{{ end }}
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | absURL }}" title="LabSC · {{ partial "t.html" "Notícias" }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/estilo.css?v={{ now.Unix }}">
+<script>document.documentElement.dataset.tema=localStorage.getItem('tema')||'';</script>
+{{- if .IsHome }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "ResearchOrganization" "name" $g.nome "alternateName" $g.sigla "url" ("/" | absURL) "email" $g.email "foundingDate" (string $g.ano_formacao) "parentOrganization" (dict "@type" "EducationalOrganization" "name" (printf "%s — %s" $g.instituicao $g.campus) "url" $g.site_campus) | jsonify | safeJS }}</script>
+{{- end }}
 </head>
-<body>
-  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-  {{ partial "header.html" . }}
-  <main id="conteudo">
-    {{ block "main" . }}{{ end }}
-  </main>
-  {{ partial "footer.html" . }}
-  <script src="/assets/site.js?v={{ now.Unix }}" defer></script>
-</body>
-</html>
+<body class="{{ if .IsHome }}topo-escuro{{ end }}">
+<a class="skip" href="#conteudo">{{ partial "t.html" "Pular para o conteúdo" }}</a>
+<header class="topo"><div class="wrap topo__in">
+<a class="marca" href="{{ partial "link.html" "" }}" aria-label="{{ partial "t.html" "LabSC — página inicial" }}">{{ partial "logo.html" . }}<span><b>LabSC</b><small>Ifes · Campus Aracruz</small></span></a>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav"><svg class="menu-btn__ico" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>{{ partial "t.html" "Menu" }}</span></button>
+<nav id="nav" class="nav" aria-label="{{ partial "t.html" "Principal" }}">
+{{- range slice (slice "" "Início") (slice "pesquisa" "Pesquisa") (slice "resultados" "Resultados") (slice "publicacoes" "Publicações") (slice "codigos" "Códigos") (slice "projetos" "Projetos") (slice "pessoas" "Pessoas") (slice "noticias" "Notícias") }}
+<a href="{{ partial "link.html" (index . 0) }}"{{ if eq (index . 0) $sec }} aria-current="page"{{ end }}>{{ partial "t.html" (index . 1) }}</a>
+{{- end -}}
+<a class="nav__cta" href="{{ partial "link.html" "oportunidades" }}"{{ if eq $sec "oportunidades" }} aria-current="page"{{ end }}>{{ partial "t.html" "Participe" }}</a></nav>
+<div class="topo__tools">
+{{- $alvo := cond (and (in site.Params.paginasEN $sec) (not .IsPage)) (cond (eq $sec "") "/" (printf "/%s/" $sec)) "/" -}}
+{{- if $en }}<a class="idioma" href="{{ $alvo }}" hreflang="pt-BR" lang="pt-BR" aria-label="Versão em português">PT</a>
+{{- else }}<a class="idioma" href="/en{{ $alvo }}" hreflang="en" lang="en" aria-label="English version">EN</a>{{ end -}}
+<button type="button" class="tema-btn" aria-label="{{ partial "t.html" "Alternar tema claro e escuro" }}" title="{{ partial "t.html" "Alternar tema claro e escuro" }}">◐</button></div>
+</div></header>
+<main id="conteudo">
+{{ block "main" . }}{{ end }}
+</main>
+<footer class="rodape"><div class="wrap rodape__grid">
+<div><a class="marca" href="{{ partial "link.html" "" }}" aria-label="{{ partial "t.html" "LabSC — página inicial" }}">{{ partial "logo.html" . }}<span><b>LabSC</b><small>{{ partial "t.html" "Laboratório de Simulação Computacional" }}</small></span></a>
+<p>{{ partial "t.html" "Grupo de pesquisa" }} {{ partial "t.html" $g.nome }}<br>{{ partial "t.html" $g.instituicao }}<br>{{ range $i, $e := $g.endereco }}{{ if $i }}<br>{{ end }}{{ $e }}{{ end }}</p></div>
+<div><h4>{{ partial "t.html" "Contato" }}</h4><p><a href="mailto:{{ $g.email }}">{{ $g.email }}</a><br>{{ $g.lider }}<br><a href="{{ $g.site_campus }}" target="_blank" rel="noopener">{{ replaceRE `^https?://` "" $g.site_campus }} ↗</a></p>
+<h4>{{ partial "t.html" "Pós-graduação" }}</h4><p><a href="{{ $g.pos_graduacao.url }}" target="_blank" rel="noopener">{{ partial "t.html" "PROPEMM — Ifes Campus Vitória" }} ↗</a></p></div>
+<div><h4>{{ partial "t.html" "Cooperação e fomento" }}</h4><p><a href="https://www.ltm.fem.unicamp.br" target="_blank" rel="noopener">LTM/UNICAMP ↗</a><br>{{ delimit $g.fomento " · " }}</p>
+<h4>{{ partial "t.html" "Links" }}</h4><p><a href="{{ $g.espelho_cnpq }}" target="_blank" rel="noopener">{{ partial "t.html" "Espelho no CNPq" }} ↗</a><br><a href="{{ partial "link.html" "codigos" }}">{{ partial "t.html" "Códigos abertos" }}</a> · <a href="/index.xml">RSS</a></p></div>
+</div><div class="wrap rodape__fim"><span>© {{ now.Year }} LabSC · Ifes Campus Aracruz</span><span>{{ partial "t.html" "Consulte a licença de cada publicação, código ou conjunto de dados." }}</span></div></footer>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="/assets/site.js?v={{ now.Unix }}"></script>
+</body></html>

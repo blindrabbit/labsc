@@ -1,0 +1,19 @@
+{{- $d := site.Data.destaques -}}
+{{- $p := index (where site.Data.publicacoes "id" "pedrini2026preprint_fe2") 0 -}}
+{{- $dados := dict -}}
+{{- range $d.fe2 }}{{ $dados = merge $dados (dict .id (dict "id" .id "rot" (partial "t.html" .rotulo) "sub" (partial "t.html" .sub) "img" .imagem "txt" (partial "t.html" .texto))) }}{{ end -}}
+{{- $g := index $d.fe2 0 -}}
+<div class="fe2" data-fe2-dados="{{ $dados | jsonify }}">
+<div class="fe2__topo"><figure class="fe2__3d"><img src="/img/fe2-celula-3d.webp" alt="{{ partial "t.html" "Célula periódica de compósito com a zona de processo destacada" }}" width="1260" height="963" loading="lazy" decoding="async">
+<figcaption>{{ partial "t.html" "Célula periódica: fibra (cinza), zona de processo retida (laranja) e matriz condensada (transparente)" }}</figcaption></figure>
+<div class="fe2__info"><dl class="ge__num fe2__num">
+<div><dt>{{ partial "t.html" "igual à célula completa" }}</dt><dd>{{ partial "t.html" "até 10⁻¹¹" }}</dd></div><div><dt>{{ partial "t.html" "ganho nas trajetórias 2D, sem preparação e verificações" }}</dt><dd>{{ partial "num.html" "3,3×" }}</dd></div>
+<div><dt>{{ partial "t.html" "FE² vidro/polipropileno" }}</dt><dd>{{ partial "num.html" "1,51×" }}</dd></div><div><dt>{{ partial "t.html" "diferença para o Ansys" }}</dt><dd>{{ partial "num.html" "≈ 0,6 %" }}</dd></div></dl>
+<p class="ge__txt">{{ partial "t.html" "Sem treinamento e sem aproximação: enquanto a matriz fora da zona continua elástica, o modelo reduzido dá a mesma resposta da célula completa. O ganho depende do tamanho da zona; em vidro/epóxi o reduzido levou mais tempo no caso estudado." }}</p>
+<div class="acoes"><a class="btn btn--primario" href="{{ $p.url }}" target="_blank" rel="noopener">{{ partial "t.html" "Preprint no arXiv" }} ↗</a><a class="btn btn--ghost" href="{{ $p.codigo }}" target="_blank" rel="noopener">{{ partial "t.html" "Código e dados no Zenodo" }} ↗</a><button type="button" class="btn btn--ghost" data-bib="{{ partial "bibtex.html" $p }}">{{ partial "t.html" "Como citar" }}</button></div>
+<p class="autores">{{ delimit $p.autores ", " }}</p></div></div>
+<div class="ge__tabs fe2__tabs" role="tablist" aria-label="{{ partial "t.html" "Figuras do artigo FE²" }}">
+{{- range $i, $x := $d.fe2 }}<button type="button" role="tab" aria-selected="{{ eq $i 0 }}" tabindex="{{ cond (eq $i 0) 0 -1 }}" data-fe2="{{ .id }}"><b>{{ partial "t.html" .rotulo }}</b><span>{{ partial "t.html" .sub }}</span></button>{{ end -}}
+</div>
+<div class="fe2__fig"><figure class="fe2__papel"><img class="fe2-img" src="{{ $g.imagem }}" alt="{{ partial "t.html" $g.rotulo }} — {{ partial "t.html" $g.sub }}" loading="lazy" decoding="async"></figure><p class="ge__txt fe2-txt">{{ partial "t.html" $g.texto }}</p></div>
+</div>

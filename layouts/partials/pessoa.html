@@ -1,0 +1,13 @@
+{{- $p := . -}}
+{{- $tit := index (dict "Doutorado" "Dr. " "Mestrado" "Me. " "Mestrado Profissional" "Me. ") ($p.titulacao | default "") | default "" -}}
+{{- $meta := slice -}}{{ with $p.titulacao }}{{ $meta = $meta | append (partial "t.html" .) }}{{ end }}{{ with $p.desde }}{{ $meta = $meta | append (printf (partial "t.html" "no grupo desde %v") .) }}{{ end -}}
+<li class="pessoa{{ if hasPrefix ($p.papel | default "") "Líder" }} pessoa--lider{{ end }}" id="{{ partial "ancora-pessoa.html" $p.nome }}"><div class="pessoa__body">
+<h3>{{ $tit }}{{ $p.nome }}</h3><p class="pessoa__papel">{{ partial "t.html" ($p.papel | default "") }}</p>
+<p class="pessoa__inst">{{ partial "t.html" ($p.instituicao | default "") }}</p>{{ with $meta }}<p class="pessoa__meta">{{ delimit . " · " }}</p>{{ end }}
+{{- with $p.bio }}<details><summary>{{ partial "t.html" "Sobre" }}</summary><p>{{ partial "t.html" . }}</p></details>{{ end -}}
+<div class="pessoa__links">
+{{- with $p.lattes }}<a class="chip" href="{{ replace . "http://" "https://" }}" target="_blank" rel="noopener" aria-label="{{ printf (partial "t.html" "Currículo Lattes de %s") $p.nome }}">Lattes ↗</a>{{ end -}}
+{{- with $p.orcid }}<a class="chip" href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ printf (partial "t.html" "ORCID de %s") $p.nome }}">ORCID ↗</a>{{ end -}}
+{{- with $p.site }}<a class="chip" href="{{ . }}" target="_blank" rel="noopener" aria-label="{{ printf (partial "t.html" "Site de %s") $p.nome }}">{{ partial "t.html" "Site" }} ↗</a>{{ end -}}
+{{- with $p.email }}<a class="chip" href="mailto:{{ . }}" aria-label="{{ printf (partial "t.html" "E-mail de %s") $p.nome }}">E-mail</a>{{ end -}}
+</div></div></li>

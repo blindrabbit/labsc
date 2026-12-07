@@ -1,7 +1,8 @@
 ---
-title: "Oportunidades"
+title: "Participe"
+titulo: "Pesquise com a gente"
 description: "Como participar do LabSC: iniciação científica, TCC, mestrado e doutorado."
-lead: "Temos oportunidades para Iniciação Científica (PIBIC/PIBITI/FAPES), TCC em Engenharia Mecânica no Ifes Campus Aracruz e Mestrado/Doutorado no PROPEMM (Ifes Campus Vitória)."
+lead: "Veja como desenvolver iniciação científica ou TCC no Ifes Aracruz e onde consultar os processos seletivos do PROPEMM, no Ifes Vitória."
 ---
 ## Áreas de interesse
 
@@ -18,7 +19,7 @@ Não é preciso já dominar essas ferramentas: o grupo forma os estudantes ao lo
 2. Envie seu **currículo Lattes** e seu **histórico escolar** para **rafael.ferro@ifes.edu.br**, dizendo seu curso, período e área de interesse.
 3. Conversaremos sobre projetos e editais disponíveis.
 
-Para mestrado e doutorado, consulte também os editais do [PROPEMM/Ifes](https://propemm.vitoria.ifes.edu.br/docentes).
+Para mestrado e doutorado, consulte também os processos seletivos de [mestrado](https://propemm.vitoria.ifes.edu.br/editais/processos-seletivos-para-aluno-regular) e [doutorado](https://propemm.vitoria.ifes.edu.br/editais/processos-seletivos-para-aluno-regular-2) do PROPEMM.
 
 ## Vagas abertas
 

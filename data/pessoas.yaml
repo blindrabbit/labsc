@@ -5,7 +5,8 @@
 #   nome (obrigatório, sem "Prof."/"Dr." — o site acrescenta o título a partir de "titulacao"),
 #   titulacao (Doutorado | Mestrado | Mestrado Profissional | Especialização | Graduação | "" se não informado),
 #   papel, instituicao, desde (ano), lattes (URL), orcid (URL), email (institucional), site (URL),
-#   foto (ex.: /fotos/rafael.jpg em static/fotos/), bio (1–4 frases)
+#   foto (ex.: /fotos/rafael.jpg em static/fotos/), bio (1–4 frases),
+#   capa_local e capa_area (opcionais: quem tiver os dois aparece no diretório de docentes da página inicial)
 #   O primeiro da lista com papel começando por "Líder" aparece em destaque.
 # Estudantes — campos: nome, nivel (comece com "Doutorado" ou "Mestrado" para aparecer em Pós-graduação;
 #   demais níveis aparecem em Graduação), orientacao (texto livre), desde, tema, lattes, foto
@@ -15,8 +16,10 @@
 
 pesquisadores:
   - nome: Rafael Marin Ferro
+    capa_local: Ifes Aracruz · Coordenação do LabSC
+    capa_area: Otimização de estruturas e dinâmica dos sólidos
     titulacao: Doutorado
-    papel: Líder do grupo · Coordenador do LabSC e do NAMA-Vibra
+    papel: Líder do grupo · Coordenador do LabSC
     instituicao: Ifes Campus Aracruz & PROPEMM (Ifes Campus Vitória)
     desde: 2022
     lattes: http://lattes.cnpq.br/1421321717323203
@@ -31,6 +34,8 @@ pesquisadores:
       manufatura aditiva e inteligência artificial aplicada a sistemas mecânicos.
 
   - nome: Renato Pavanello
+    capa_local: Unicamp · Faculdade de Engenharia Mecânica
+    capa_area: Mecânica computacional e otimização de sistemas multifísicos
     titulacao: Doutorado
     papel: Pesquisador colaborador sênior · LTM/UNICAMP
     instituicao: Faculdade de Engenharia Mecânica — UNICAMP
@@ -45,6 +50,8 @@ pesquisadores:
       sólidos computacional, elementos finitos e otimização topológica de sistemas multifísicos e dinâmicos.
 
   - nome: Rodolfo Giacomim Mendes de Andrade
+    capa_local: Ifes Vitória · Construção Civil
+    capa_area: Elementos finitos e inteligência artificial aplicados a estruturas
     titulacao: Doutorado
     papel: Pesquisador colaborador · Ifes Vitória / PROPEMM
     instituicao: Ifes Campus Vitória
@@ -57,6 +64,8 @@ pesquisadores:
       situação de incêndio e monitoramento de ensaios mecânicos por visão computacional.
 
   - nome: Maycoln Depianti Conci
+    capa_local: Ifes Aracruz · Engenharia Mecânica
+    capa_area: Tratamentos térmicos e microestrutura dos aços
     titulacao: ""
     papel: Pesquisador
     instituicao: Ifes Campus Aracruz / UNICAMP
@@ -68,6 +77,8 @@ pesquisadores:
       com apoio de inteligência artificial.
 
   - nome: Ivanor Martins da Silva
+    capa_local: Ifes Aracruz · Engenharia Mecânica
+    capa_area: Laboratório Integrado de Simulação Computacional e Realidade Virtual
     titulacao: Doutorado
     papel: Pesquisador · Projeto CNPq Universal
     instituicao: Ifes Campus Aracruz
@@ -78,6 +89,8 @@ pesquisadores:
       Simulação Computacional e Realidade Virtual (CNPq Universal).
 
   - nome: Josimar Antônio Cusini Grippa
+    capa_local: Ifes Aracruz · Engenharia Mecânica
+    capa_area: Laboratório Integrado de Simulação Computacional e Realidade Virtual
     titulacao: Doutorado
     papel: Pesquisador · Projeto CNPq Universal
     instituicao: Ifes Campus Aracruz
@@ -87,19 +100,9 @@ pesquisadores:
       Docente do curso de Engenharia Mecânica do Ifes Campus Aracruz e pesquisador do Laboratório Integrado de
       Simulação Computacional e Realidade Virtual (CNPq Universal).
 
-  - nome: João Alberto Fioresi Altoé
-    titulacao: Doutorado
-    papel: Pesquisador
-    desde: 2024
-    lattes: ""
-
-  - nome: Josiana Laporti
-    titulacao: Doutorado
-    papel: Pesquisadora
-    desde: 2025
-    lattes: ""
-
   - nome: Ernandes Marcos Scopel
+    capa_local: Ifes Aracruz · Engenharia Mecânica
+    capa_area: Estruturas metálicas e modelagem da informação da construção (BIM)
     titulacao: Mestrado Profissional
     papel: Pesquisador colaborador · Coordenador do curso de Engenharia Mecânica
     instituicao: Ifes Campus Aracruz
@@ -122,18 +125,6 @@ pesquisadores:
       Aplicada (PPCOMP/Ifes), atua em infraestrutura computacional e desenvolvimento tecnológico de apoio às pesquisas
       de simulação e inteligência artificial do laboratório.
 
-  - nome: Diego José Welsing Nogueira
-    titulacao: Mestrado
-    papel: Pesquisador
-    desde: 2025
-    lattes: ""
-
-  - nome: Vinicius Silva da Cunha
-    titulacao: Mestrado Profissional
-    papel: Pesquisador
-    desde: 2024
-    lattes: ""
-
 estudantes:
   # --- Pós-graduação (PROPEMM / Ifes) ---
   - nome: Leonilson Toffoli Pedrini
@@ -153,12 +144,6 @@ estudantes:
     desde: 2026
     orientacao: Coorientação do Prof. Dr. Rafael Marin Ferro (orientado também no TCC)
     tema: Otimização topológica concorrente multiescala de estruturas poliméricas monomateriais para desempenho multifuncional em desgaste e impacto
-
-  - nome: Marco Aurélio dos Santos
-    nivel: Mestrado · PROPEMM/Ifes
-    desde: 2026
-    orientacao: Orientação do Prof. Dr. Rafael Marin Ferro
-    tema: Otimização numérica da sequência de soldagem em juntas metálicas visando à integridade estrutural e à mitigação de distorções
 
   - nome: Diego Arrivabene
     nivel: Mestrado · PROPEMM/Ifes

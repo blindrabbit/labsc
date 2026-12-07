@@ -19,7 +19,10 @@ Idioma do conteúdo: português do Brasil. Datas no formato `AAAA-MM-DD`.
 | Contato, parceiros, softwares    | `data/grupo.yaml`                       |
 | Texto "O grupo" da página inicial| `content/_index.md`                     |
 | Página de oportunidades/vagas    | `content/oportunidades/_index.md`       |
-| Fotos e imagens                  | `static/fotos/` (pessoas), `static/imagens/` (notícias) e `static/imagens/pesquisa/` (figuras de artigos) — referencie como `/fotos/nome.jpg` |
+| Destaques visuais (capa, comparador GE, FE², vídeos, galeria de Resultados) | `data/destaques.yaml` |
+| Docentes na página inicial       | `capa_local` e `capa_area` da pessoa em `data/pessoas.yaml` |
+| Textos da versão em inglês (`/en/`) | `data/en.yaml`                        |
+| Fotos e imagens                  | `static/fotos/` (pessoas), `static/imagens/` (notícias), `static/imagens/pesquisa/` (figuras de artigos), `static/img/` (imagens otimizadas em WebP) e `static/video/` — referencie como `/fotos/nome.jpg` |
 | Material-fonte do conteúdo atual | `docs/INFORMACOES_PARA_O_SITE_LABSC.md` |
 
 Não é preciso mexer em `layouts/`, `static/assets/` ou `deploy/` para atualizar conteúdo.
@@ -99,10 +102,26 @@ pós-graduação; ex.: `Mestrado · PROPEMM/Ifes`, `Iniciação Científica · F
 
 ## Projeto e código aberto — modelos
 
-`data/projetos.yaml`: `titulo`, `periodo` (`2025 – atual`), `financiador`, `coordenador`, `integrantes` (lista), `resumo`.
+`data/projetos.yaml`: em `projetos:`, cada item tem `titulo`, `situacao` (`andamento` ou `concluido`), `periodo` (`2025 – atual`),
+`financiador`, `coordenador`, `integrantes` (lista), `resumo`. Planos de iniciação científica ficam em `planos:`
+(`titulo`, `estudante`, `financiador`, `periodo`), sob o título `planos_titulo`.
 
 `data/codigos.yaml`: `id`, `nome`, `ano`, `licenca`, `linguagem`, `autores` (lista), `descricao`,
 `links` (lista de `rotulo` + `url`), `publicacoes` (ids de `data/publicacoes.yaml`).
+
+## Imagens otimizadas
+
+Uma figura de `static/imagens/pesquisa/arquivo.png` é mostrada automaticamente a partir de `static/img/site-arquivo.webp`
+quando esse arquivo existe (mais leve). Para gerar a versão WebP: `cwebp -q 82 -resize 1600 0 arquivo.png -o static/img/site-arquivo.webp`.
+Sem a versão WebP, o site usa o arquivo original. Publicações podem ter `miniatura:` para escolher a imagem do cartão.
+
+## Versão em inglês
+
+As páginas Início, Pesquisa, Resultados, Publicações, Códigos e Pessoas têm versão em inglês em `/en/`
+(lista `paginasEN` em `hugo.toml`). Os textos vêm de `data/en.yaml`: a chave é o texto em português exatamente como está
+nos dados ou nos modelos, e o valor é a tradução. Texto sem tradução aparece em português. Para conferir o que falta,
+compile com `HUGO_PARAMS_MARCARSEMTRADUCAO=true hugo` e procure `⟦` nas páginas de `public/en/`.
+Títulos de publicações, nomes de pessoas e veículos ficam no original. O texto "O grupo" em inglês fica em `content/_index.en.md`.
 
 ## Regras para LLMs
 

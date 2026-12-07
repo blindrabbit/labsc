@@ -45,11 +45,12 @@
   tipo: preprint
   ano: 2026
   titulo: An open source Python code for three-dimensional topology optimization in single precision on a consumer GPU
-  autores: [Rafael Marin Ferro, Colaboradores LabSC]
+  autores: [Leonilson Toffoli Pedrini, Rodolfo Giacomim Mendes de Andrade, Rafael Marin Ferro]
   veiculo: arXiv Preprint / Zenodo Open-Source Repository
   doi: 10.48550/arXiv.2611.12027
-  url: https://arxiv.org/html/2611.12027v1
+  url: https://arxiv.org/abs/2611.12027
   codigo: https://doi.org/10.5281/zenodo.24050327
+  miniatura: /img/img0.webp
   linha: otimizacao-topologica
   palavras_chave: [3D Topology Optimization, GPU Computing, Taichi, Multigrid Preconditioner, Open-Source Python]
   resumo: Apresenta o código aberto em Python TOF3D (sob licença MIT) para otimização topológica 3D em precisão simples em uma única GPU de consumo utilizando kernels em Taichi, pré-condicionador multigrid geométrico conjugado (MGCG), filtragem por FFT e otimizador MMA, abrangendo problemas de compliance mínima, restrição de tensão P-norm, mecanismos complacentes e preenchimento poroso (infill).
@@ -60,6 +61,9 @@
   titulo: 'Process-zone condensation: a discretization-exact reduced cell model for FE² analysis of composites with fibre-matrix debonding and matrix plasticity'
   autores: [Leonilson Toffoli Pedrini, Maycoln Depianti Conci, Rafael Marin Ferro]
   veiculo: Preprint & Repositório de Código/Dados
+  url: https://arxiv.org/abs/2611.05065
+  codigo: https://doi.org/10.5281/zenodo.23512947
+  miniatura: /img/fe2-celula-3d.webp
   linha: manufatura-aditiva-metamateriais
   resumo: Modelo reduzido exato na discretização por condensação da zona de processo para análise multiescala FE² de materiais compósitos considerando descolamento fibra-matriz e plasticidade da matriz, acompanhado de código e dados abertos.
 
@@ -105,6 +109,7 @@
   tipo: congresso
   ano: 2026
   titulo: 'Accelerating 3D Topology Optimization: A Deep Learning Approach for Rapid Candidate Generation'
+  miniatura: /img/ia-cantilever-simp-vs-rede.webp
   autores: [Leonilson Toffoli Pedrini, Rodolfo Giacomim Mendes de Andrade, Gustavo L. X. da Costa, Rafael Marin Ferro]
   veiculo: Proceedings of the 10th International Symposium on Solid Mechanics (MECSOL 2026), São José dos Campos – SP (Artigo MSL-2026-0001)
   linha: ia-cad-cae-realidade-virtual

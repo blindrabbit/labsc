@@ -1,15 +1,4 @@
 {{ define "main" }}
-<article class="article">
-  <div class="wrap wrap--narrow">
-    <p class="crumbs"><a href="{{ .Parent.RelPermalink }}">← {{ .Parent.Title }}</a></p>
-    <h1>{{ .Title }}</h1>
-    <p class="article__meta">
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "news-date.html" . }}</time>
-      {{ with .Params.autor }} · {{ . }}{{ end }}
-      {{ with .Params.tags }} · {{ delimit . ", " }}{{ end }}
-    </p>
-    {{ with .Params.imagem }}<img class="article__img" src="{{ . }}" alt="{{ $.Params.imagem_alt }}">{{ end }}
-    <div class="prose prose--page">{{ .Content }}</div>
-  </div>
-</article>
+{{ partial "pagehead.html" . }}
+<section class="secao secao--top"><div class="wrap"><div class="prosa">{{ .Content }}</div></div></section>
 {{ end }}

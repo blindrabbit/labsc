@@ -1,0 +1,13 @@
+{{- /* Tradução: na versão em inglês, troca o texto em português pelo de data/en.yaml (chave = texto em português).
+     Sem tradução, mantém o português. Com HUGO_PARAMS_MARCARSEMTRADUCAO=true, marca o texto com ⟦ ⟧ para revisão. */ -}}
+{{- $s := . -}}
+{{- $pt := index (split (string .) "|") 0 -}}
+{{- if and (eq site.Language.Lang "en") $s -}}
+  {{- $k := strings.TrimSpace (replaceRE `\s+` " " (string $s)) -}}
+  {{- with index site.Data.en $k -}}
+    {{- $s = . -}}
+  {{- else -}}
+    {{- $s = $pt }}{{ if and (findRE `[A-Za-zÀ-ÿ]` $k 1) site.Params.marcarSemTraducao }}{{ $s = printf "⟦%s⟧" $k }}{{ end -}}
+  {{- end -}}
+{{- else }}{{ $s = $pt }}{{- end -}}
+{{- return $s -}}

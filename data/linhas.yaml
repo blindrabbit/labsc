@@ -3,7 +3,7 @@
 # Campos:
 #   id (único, sem espaços), titulo, resumo (1 frase), descricao (opcional, parágrafo),
 #   icone (mesh | cube | spark | flame | wave | gear | code),
-#   imagem (opcional, ex.: /imagens/pesquisa/arquivo.png), imagem_alt (obrigatório se houver imagem),
+#   imagem (opcional, ex.: /imagens/pesquisa/arquivo.png ou /img/arquivo.webp), imagem_alt (obrigatório se houver imagem),
 #   ferramentas (opcional, lista), membros (opcional: nomes iguais aos de pessoas.yaml),
 #   publicacoes (opcional: lista de ids de data/publicacoes.yaml; se omitido, usa as que têm "linha" igual ao id)
 - id: otimizacao-topologica
@@ -18,8 +18,8 @@
     de alto desempenho em GPU (Python/Taichi e FEniCS/Dolfin-Adjoint/Ipopt) e modelos substitutos neurais generativos
     (3D U-Net com Flow Matching).
   icone: mesh
-  imagem: /imagens/pesquisa/artigo1_lajss2026_graphical_abstract_cantilever_3d.jpg
-  imagem_alt: "Topologias 3D otimizadas de uma viga em balanço multicomponente sob carga estática e sob excitações de 25,5 Hz e 35,5 Hz."
+  imagem: /img/img0.webp
+  imagem_alt: "Viga 3D otimizada com preenchimento poroso (infill) calculada em GPU pelo TOF3D."
   ferramentas: ["FEniCS / FEniCSx", "Dolfin-Adjoint", "Ipopt", "Gmsh", "Python / Taichi / CuPy (GPU)", "Ansys Mechanical & optiSLang", "Autodesk Inventor Nastran"]
   publicacoes: [ferro2026lajss, ferro2026arxiv_gpu, medani2026mecsol, pedrini2026mecsol, araujo2026mecsol, ucelli2025cobem, ferro2024mecsol, ferro2023cmes, ferro2023lajss]
 
@@ -50,8 +50,8 @@
     Virtual (Meta Quest 3) para ensino e visualização espacial em engenharia e modelos de gestão digital de projetos
     (CAD/CAE/CAM/PLM) na indústria metalmecânica.
   icone: spark
-  imagem: /imagens/pesquisa/artigo9_mecsol2026_deeplearning_fig1_arquitetura_3d_unet_flow_matching.png
-  imagem_alt: "Diagrama da arquitetura da rede neural 3D U-Net condicionada por campos de elementos finitos."
+  imagem: /img/ia-cantilever-simp-vs-rede.webp
+  imagem_alt: "Viga em balanço 3D com 20 % do volume: referência SIMP em GPU (à esquerda) e candidato gerado pela rede neural (à direita), do artigo do MECSOL 2026."
   ferramentas: ["PyTorch / 3D U-Net / Flow Matching", "Taichi / CuPy", "FreeCAD (MCP)", "Gmsh", "Meta Quest 3 (VR)", "Autodesk Inventor"]
   publicacoes: [pedrini2026mecsol, ferro2026conem_ia, fanchiotti2025cobem]
 
@@ -81,7 +81,7 @@
     treliçados e vigas de alma cheia e ensino aplicado de construção metálica com ferramentas computacionais e
     metodologia BIM.
   icone: wave
-  imagem: /imagens/pesquisa/artigo10_mecsol2026_vigai_lattice_fig5_comparacao_frf_mitigacao_vibracao.png
-  imagem_alt: "Gráfico de funções de resposta em frequência mostrando o pico de ressonância deslocado de 585 Hz para 676 Hz após a otimização."
+  imagem: /img/site-artigo1_lajss2026_graphical_abstract_cantilever_3d.webp
+  imagem_alt: "Topologias 3D otimizadas de uma viga em balanço multicomponente sob carga estática e excitações de 25,5 Hz e 35,5 Hz."
   ferramentas: ["Ansys Mechanical (Modal & Harmonic)", "FEniCS", "Strap / mCalc3D", "Sensores de Vibração / MCM"]
   publicacoes: [araujo2026mecsol, ferro2014gjre, ferro2014simmec, ferro2014construmetal]

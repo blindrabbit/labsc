@@ -1,31 +1,13 @@
 {{ define "main" }}
-{{ partial "page-head.html" . }}
-{{ $tipos := partial "pub-tipos.html" . }}
-{{ $pubs := sort site.Data.publicacoes "ano" "desc" }}
-<section class="section section--top">
-  <div class="wrap">
-    {{ with .Content }}<div class="prose prose--page">{{ . }}</div>{{ end }}
-    {{ if $pubs }}
-    {{ $usados := slice }}{{ range $pubs }}{{ $usados = $usados | append .tipo }}{{ end }}{{ $usados = uniq $usados }}
-    <div class="filters" role="group" aria-label="Filtrar por tipo">
-      <button type="button" class="filter" aria-pressed="true" data-tipo="">Todas <span>{{ len $pubs }}</span></button>
-      {{ range $usados }}{{ $t := . }}<button type="button" class="filter" aria-pressed="false" data-tipo="{{ . }}">{{ index $tipos . | default . }} <span>{{ len (where $pubs "tipo" $t) }}</span></button>{{ end }}
-    </div>
-    <p class="filter-linha" hidden>Mostrando a linha <strong></strong> · <a href="/publicacoes/">ver todas as linhas</a></p>
-    <script type="application/json" id="linhas-json">{{ $m := dict }}{{ range site.Data.linhas }}{{ $m = merge $m (dict .id .titulo) }}{{ end }}{{ $m | jsonify | safeJS }}</script>
-    {{ $anos := slice }}{{ range $pubs }}{{ $anos = $anos | append .ano }}{{ end }}
-    {{ range uniq $anos }}
-      {{ $ano := . }}
-      <section class="pubyear" data-ano="{{ $ano }}">
-        <h2 class="pubyear__h">{{ $ano }}</h2>
-        <ol class="pubs">
-        {{ range where $pubs "ano" $ano }}{{ partial "pub.html" (dict "p" . "full" true) }}{{ end }}
-        </ol>
-      </section>
-    {{ end }}
-    {{ else }}
-    <p class="empty">As publicações do grupo serão listadas aqui em breve. Enquanto isso, consulte os currículos Lattes na página <a href="/pessoas/">Pessoas</a>.</p>
-    {{ end }}
-  </div>
-</section>
+{{- $ps := site.Data.publicacoes -}}
+{{- $anos := slice }}{{ range $ps }}{{ if not (in $anos .ano) }}{{ $anos = $anos | append .ano }}{{ end }}{{ end }}{{ $anos = sort $anos "value" "desc" -}}
+<section class="pagehead"><div class="wrap"><p class="eyebrow">{{ partial "t.html" .Title }}</p><h1>{{ printf (partial "t.html" "%d publicações") (len $ps) }}</h1><p class="lead">{{ partial "t.html" .Params.lead }}</p></div></section>
+<section class="secao secao--top"><div class="wrap">
+<div class="ferramentas"><input type="search" id="busca-pub" placeholder="{{ partial "t.html" "Buscar por título, autor ou tema" }}" aria-label="{{ partial "t.html" "Buscar publicações" }}">
+<div class="filtros" role="group" aria-label="{{ partial "t.html" "Filtrar por tipo" }}"><button type="button" data-filtro-pub="todos" aria-pressed="true">{{ partial "t.html" "Todos" }}</button><button type="button" data-filtro-pub="artigo" aria-pressed="false">{{ partial "t.html" "Periódicos" }}</button><button type="button" data-filtro-pub="congresso" aria-pressed="false">{{ partial "t.html" "Congressos" }}</button><button type="button" data-filtro-pub="preprint" aria-pressed="false">{{ partial "t.html" "Preprints" }}</button></div>
+<select id="linha-pub" aria-label="{{ partial "t.html" "Filtrar por linha de pesquisa" }}"><option value="">{{ partial "t.html" "Todas as linhas" }}</option>{{ range site.Data.linhas }}<option value="{{ .id }}">{{ partial "t.html" (index (split .titulo ",") 0) }}</option>{{ end }}</select>
+<span id="conta-pub" class="conta" role="status" aria-live="polite"></span></div>
+<div id="pub-vazio" class="vazio" hidden><p>{{ partial "t.html" "Nenhuma publicação corresponde aos filtros escolhidos." }}</p><button type="button" class="btn btn--ghost" id="limpar-pub">{{ partial "t.html" "Limpar filtros" }}</button></div>
+{{ range $anos }}{{ $a := . }}<section class="pub-ano" data-ano="{{ $a }}"><h2>{{ $a }}</h2><ol class="pubs">{{ range where $ps "ano" $a }}{{ partial "pub.html" (dict "p" . "completo" true "ancora" true) }}{{ end }}</ol></section>{{ end }}
+</div></section>{{ partial "lightbox.html" . }}
 {{ end }}

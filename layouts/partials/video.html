@@ -1,0 +1,2 @@
+<article class="video"><div class="video__frame"><video src="{{ .video }}" poster="{{ .poster }}" preload="none" controls playsinline></video></div>
+<div class="video__body"><p class="eyebrow">{{ partial "t.html" .veiculo }} · {{ .duracao }}</p><h3>{{ partial "t.html" .titulo }}</h3><p>{{ partial "t.html" .texto }}</p><a class="mais" href="{{ partial "link.html" (index (split (trim .link "/") "/") 0) }}{{ with index (split .link "#") 1 }}#{{ . }}{{ end }}">{{ partial "t.html" "Saiba mais" }} →</a></div></article>

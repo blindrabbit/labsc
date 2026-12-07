@@ -1,48 +1,35 @@
 baseURL = "https://labsc.aracruz.ifes.edu.br/"
-languageCode = "pt-BR"
 defaultContentLanguage = "pt-br"
+defaultContentLanguageInSubdir = false
 title = "LabSC · Ifes Campus Aracruz"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
 
 [params]
   description = "LabSC — Laboratório de Simulação Computacional do Ifes Campus Aracruz: otimização topológica, elementos finitos, manufatura aditiva e inteligência artificial aplicada à mecânica dos sólidos."
+  # Seções que também têm versão em inglês (em /en/). Para traduzir outra seção, crie content/<seção>/_index.en.md,
+  # acrescente o nome aqui e inclua os textos dela em data/en.yaml. "" é a página inicial.
+  paginasEN = ["", "pesquisa", "resultados", "publicacoes", "codigos", "pessoas"]
+
+[languages]
+  [languages.pt-br]
+    languageCode = "pt-BR"
+    languageName = "Português"
+    weight = 1
+  [languages.en]
+    languageCode = "en"
+    languageName = "English"
+    title = "LabSC · Ifes Aracruz Campus"
+    weight = 2
+    [languages.en.params]
+      description = "LabSC — Computational Simulation Laboratory at Ifes Aracruz Campus: topology optimization, finite elements, additive manufacturing and artificial intelligence applied to solid mechanics."
 
 [pagination]
   pagerSize = 12
 
 [outputs]
   home = ["HTML", "RSS"]
-  section = ["HTML", "RSS"]
+  section = ["HTML"]
 
 [markup.goldmark.renderer]
   unsafe = false
-
-[[menus.main]]
-  name = "Pesquisa"
-  url = "/pesquisa/"
-  weight = 10
-[[menus.main]]
-  name = "Projetos"
-  url = "/projetos/"
-  weight = 20
-[[menus.main]]
-  name = "Pessoas"
-  url = "/pessoas/"
-  weight = 30
-[[menus.main]]
-  name = "Publicações"
-  url = "/publicacoes/"
-  weight = 40
-[[menus.main]]
-  name = "Códigos"
-  url = "/codigos/"
-  weight = 50
-[[menus.main]]
-  name = "Notícias"
-  url = "/noticias/"
-  weight = 60
-[[menus.main]]
-  name = "Oportunidades"
-  url = "/oportunidades/"
-  weight = 70

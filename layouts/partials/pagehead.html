@@ -1,0 +1,1 @@
+<section class="pagehead"><div class="wrap"><p class="eyebrow">{{ partial "t.html" .Title }}</p><h1>{{ partial "t.html" (.Params.titulo | default .Title) }}</h1>{{ with .Params.lead }}<p class="lead">{{ partial "t.html" . | safeHTML }}</p>{{ end }}</div></section>

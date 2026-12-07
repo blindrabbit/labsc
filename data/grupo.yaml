@@ -24,11 +24,6 @@ pos_graduacao:
   local: Ifes Campus Vitória
   url: https://propemm.vitoria.ifes.edu.br/docentes
 
-# Núcleo de P&D associado
-nucleo:
-  sigla: NAMA-Vibra
-  nome: Núcleo Avançado de Manufatura Aditiva Metálica e Análise de Vibração
-
 fomento: [CNPq, FAPES, CAPES]
 
 parceiros:
@@ -60,3 +55,6 @@ softwares:
     descricao: Preparação de peças para impressão 3D (manufatura aditiva).
   - nome: Meta Quest 3
     descricao: Realidade virtual para ensino e visualização espacial em engenharia.
+
+# Grafias de nomes de integrantes que aparecem assim nas publicações (o site destaca em negrito).
+grafias_alternativas: [Jailson Moraes Bastos Junior, Marcos Ucelli]

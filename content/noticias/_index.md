@@ -1,5 +1,5 @@
 ---
 title: "Notícias"
-description: "Novidades, eventos e resultados do LabSC."
-lead: "Novidades, defesas, eventos e resultados do grupo."
+description: "Novidades, publicações, eventos e comunicados do LabSC — Ifes Campus Aracruz."
+lead: "Acompanhe as publicações do laboratório e a participação da equipe em eventos científicos."
 ---

@@ -1,35 +1,29 @@
-{{- /* Uma publicação. Contexto: dict "p" (item de publicacoes.yaml) "full" (bool: mostra resumo e galeria) */ -}}
-{{- $p := .p }}{{ $tipos := partial "pub-tipos.html" . }}
-{{- $ls := slice $p.linha }}{{ range site.Data.linhas }}{{ if in .publicacoes $p.id }}{{ $ls = $ls | append .id }}{{ end }}{{ end }}
-{{- $href := "" }}{{ if $p.doi }}{{ $href = printf "https://doi.org/%s" $p.doi }}{{ else if $p.url }}{{ $href = $p.url }}{{ end }}
-<li class="pub{{ if and .full $p.imagem }} pub--img{{ end }}"{{ if .full }} id="{{ $p.id }}"{{ end }} data-tipo="{{ $p.tipo }}" data-linhas="{{ delimit (uniq $ls) " " }}">
-  {{ if and .full $p.imagem }}<img class="pub__thumb" src="{{ $p.imagem }}" alt="" loading="lazy">{{ end }}
-  <div class="pub__body">
-    <span class="pub__tipo">{{ index $tipos $p.tipo | default $p.tipo }}{{ if not .full }} · {{ $p.ano }}{{ end }}</span>
-    <p class="pub__title">{{ with $href }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $p.titulo }}</a>{{ else }}{{ $p.titulo }}{{ end }}</p>
-    <p class="pub__authors">{{ delimit $p.autores "; " }}</p>
-    <p class="pub__venue">{{ with $p.veiculo }}<em>{{ . }}</em>{{ end }}{{ with $p.volume }}, v. {{ . }}{{ end }}{{ with $p.paginas }}, p. {{ . }}{{ end }}{{ with $p.doi }} · DOI <a href="https://doi.org/{{ . }}" target="_blank" rel="noopener">{{ . }}</a>{{ end }}</p>
-    {{ if .full }}
-    {{ if or (and $p.url $p.doi) $p.codigo }}
-    <p class="pub__links">
-      {{ if and $p.url $p.doi }}<a class="chip" href="{{ $p.url }}" target="_blank" rel="noopener">Página do artigo ↗</a>{{ end }}
-      {{ with $p.codigo }}<a class="chip" href="{{ . }}" target="_blank" rel="noopener">Código ↗</a>{{ end }}
-    </p>
-    {{ end }}
-    {{ if or $p.resumo $p.galeria }}
-    <details class="pub__more">
-      <summary>{{ if $p.resumo }}Resumo{{ end }}{{ if and $p.resumo $p.galeria }} e {{ end }}{{ with $p.galeria }}{{ len . }} {{ cond (eq (len .) 1) "figura" "figuras" }}{{ end }}</summary>
-      {{ with $p.resumo }}<p class="pub__abstract">{{ . }}</p>{{ end }}
-      {{ with $p.palavras_chave }}<p class="pub__kw">{{ range . }}<span>{{ . }}</span>{{ end }}</p>{{ end }}
-      {{ with $p.galeria }}
-      <div class="gallery">
-        {{ range . }}
-        <figure><a href="{{ .arquivo }}" target="_blank" rel="noopener"><img src="{{ .arquivo }}" alt="{{ .legenda }}" loading="lazy"></a><figcaption>{{ .legenda }}</figcaption></figure>
-        {{ end }}
-      </div>
-      {{ end }}
-    </details>
-    {{ end }}
-    {{ end }}
-  </div>
-</li>
+{{- /* Item de publicação. Parâmetros: p (publicação), completo (resumo e figuras), ancora (id no <li>) */ -}}
+{{- $p := .p -}}
+{{- $tipos := dict "artigo" "Artigo em periódico" "congresso" "Trabalho em congresso" "preprint" "Preprint" "capitulo" "Capítulo de livro" "livro" "Livro" "dissertacao" "Dissertação" "tese" "Tese" "tcc" "TCC" "software" "Software" "patente" "Patente" -}}
+{{- $img := $p.miniatura | default (partial "img.html" ($p.imagem | default (index ($p.galeria | default (slice dict)) 0).arquivo)) -}}
+{{- $linhas := partial "linhas-da-pub.html" $p -}}
+{{- $busca := lower (delimit (slice $p.titulo (delimit $p.autores " ") ($p.veiculo | default "") (string $p.ano) (delimit ($p.palavras_chave | default slice) " ") ($p.resumo | default "")) " ") -}}
+{{- $veic := slice -}}{{ with $p.veiculo }}{{ $veic = $veic | append . }}{{ end }}{{ with $p.volume }}{{ $veic = $veic | append (printf "v. %v" .) }}{{ end }}{{ with $p.paginas }}{{ $veic = $veic | append (printf "p. %v" .) }}{{ end -}}
+<li class="pub"{{ if .ancora }} id="{{ $p.id }}"{{ end }} data-tipo="{{ $p.tipo }}" data-ano="{{ $p.ano }}" data-linhas="{{ delimit $linhas " " }}" data-busca="{{ $busca }}">
+<div class="pub__thumb">{{ if $img }}<img src="{{ $img }}" alt="" loading="lazy" decoding="async">{{ else }}<span class="pub__ph" aria-hidden="true">{{ upper (substr $p.tipo 0 3) }}</span>{{ end }}</div><div class="pub__body">
+<p class="pub__meta"><span>{{ partial "t.html" (index $tipos $p.tipo | default $p.tipo) }}</span><span>{{ $p.ano }}</span></p>
+<h3 class="pub__title">{{ $p.titulo }}</h3>
+<p class="pub__authors">{{ partial "autores.html" $p.autores }}</p>
+<p class="pub__venue">{{ partial "t.html" (delimit $veic ", ") }}</p>
+<div class="pub__links">
+{{- with $p.doi }}<a class="tag-link" href="https://doi.org/{{ . }}" target="_blank" rel="noopener">DOI ↗</a>{{ end -}}
+{{- with $p.url }}<a class="tag-link" href="{{ . }}" target="_blank" rel="noopener">{{ partial "t.html" "Página" }} ↗</a>{{ end -}}
+{{- with $p.codigo }}<a class="tag-link" href="{{ . }}" target="_blank" rel="noopener">{{ partial "t.html" "Código" }} ↗</a>{{ end -}}
+<button type="button" class="tag-link" data-bib="{{ partial "bibtex.html" $p }}">{{ partial "t.html" "Copiar BibTeX" }}</button></div>
+{{- if and .completo (or $p.resumo $p.galeria) -}}
+{{- $gal := $p.galeria | default slice -}}
+{{- $rot := slice -}}{{ if $p.resumo }}{{ $rot = $rot | append (partial "t.html" "Resumo") }}{{ end -}}
+{{- with $gal }}{{ $n := len . }}{{ $rot = $rot | append (printf "%d %s" $n (partial "t.html" (cond (eq $n 1) "figura" "figuras"))) }}{{ end -}}
+<details class="pub__more"><summary>{{ delimit $rot (printf " %s " (partial "t.html" "e")) }}</summary>
+{{- with $p.resumo }}<p class="pub__abstract">{{ partial "t.html" . }}</p>{{ end -}}
+{{- with $p.palavras_chave }}<ul class="pub__kw" aria-label="{{ partial "t.html" "Palavras-chave" }}">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end -}}
+{{- with $gal }}<div class="pub__gal">{{ range . }}{{ $f := partial "img.html" .arquivo }}{{ $leg := partial "t.html" (.legenda | default $p.titulo) }}<figure class="pub__fig"><button type="button" class="gal__btn" data-full="{{ $f }}" data-cap="{{ $leg }}"><img src="{{ $f }}" alt="{{ $leg }}" loading="lazy" decoding="async"></button><figcaption>{{ partial "t.html" (.legenda | default "") }}</figcaption></figure>{{ end }}</div>{{ end -}}
+</details>
+{{- end -}}
+</div></li>

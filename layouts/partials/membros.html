@@ -1,0 +1,6 @@
+{{- $m := slice -}}
+{{- range site.Data.pessoas.pesquisadores }}{{ $m = $m | append .nome }}{{ end -}}
+{{- range site.Data.pessoas.estudantes }}{{ $m = $m | append .nome }}{{ end -}}
+{{- range site.Data.pessoas.egressos }}{{ $m = $m | append .nome }}{{ end -}}
+{{- range site.Data.grupo.grafias_alternativas }}{{ $m = $m | append . }}{{ end -}}
+{{- return $m -}}

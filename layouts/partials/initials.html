@@ -1,2 +1,0 @@
-{{- $w := slice }}{{ range split . " " }}{{ if gt (len .) 2 }}{{ $w = $w | append . }}{{ end }}{{ end -}}
-{{- upper (printf "%s%s" (substr (index $w 0) 0 1) (substr (index $w (sub (len $w) 1)) 0 1)) -}}

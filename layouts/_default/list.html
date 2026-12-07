@@ -1,21 +1,4 @@
 {{ define "main" }}
-{{ partial "page-head.html" . }}
-<section class="section section--top">
-  <div class="wrap">
-    {{ with .Content }}<div class="prose prose--page">{{ . }}</div>{{ end }}
-    {{ $pag := .Paginate .Pages.ByDate.Reverse }}
-    {{ with $pag.Pages }}
-    <div class="newsgrid">{{ range . }}{{ partial "news-card.html" . }}{{ end }}</div>
-    {{ else }}
-      {{ if not $.Content }}<p class="empty">Nenhum item publicado ainda.</p>{{ end }}
-    {{ end }}
-    {{ if gt $pag.TotalPages 1 }}
-    <nav class="pager" aria-label="Paginação">
-      {{ with $pag.Prev }}<a href="{{ .URL }}">← Mais recentes</a>{{ end }}
-      <span>Página {{ $pag.PageNumber }} de {{ $pag.TotalPages }}</span>
-      {{ with $pag.Next }}<a href="{{ .URL }}">Mais antigas →</a>{{ end }}
-    </nav>
-    {{ end }}
-  </div>
-</section>
+{{ partial "pagehead.html" . }}
+<section class="secao secao--top"><div class="wrap"><div class="prosa">{{ .Content }}</div></div></section>
 {{ end }}

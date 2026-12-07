@@ -1,0 +1,20 @@
+{{- $d := site.Data.destaques -}}
+{{- $dados := dict -}}
+{{- $sel := dict -}}
+{{- range $d.ge }}{{ $x := dict "id" .id "rot" (partial "t.html" .rotulo) "sub" (partial "t.html" .sub) "vol" (partial "num.html" .volume) "massa" (partial "num.html" .massa) "tempo" (partial "num.html" .tempo) "txt" (partial "t.html" .texto) }}{{ $dados = merge $dados (dict .id $x) }}{{ if eq .id $d.ge_inicial }}{{ $sel = $x }}{{ end }}{{ end -}}
+<div class="ge" data-ge-dados="{{ $dados | jsonify }}">
+<div class="ge__vistas">
+<figure><img class="ge-img-persp" src="/img/ge-{{ $sel.id }}-persp.webp" alt="{{ printf (partial "t.html" "Suporte de içamento (%s, %s), vista em perspectiva") $sel.rot $sel.sub }}" width="1600" height="920" loading="lazy" decoding="async"><figcaption>{{ partial "t.html" "Vista em perspectiva" }}</figcaption></figure>
+<figure><img class="ge-img-topo" src="/img/ge-{{ $sel.id }}-topo.webp" alt="{{ printf (partial "t.html" "Suporte de içamento (%s, %s), vista superior oposta") $sel.rot $sel.sub }}" width="1600" height="920" loading="lazy" decoding="async"><figcaption>{{ partial "t.html" "Vista oposta" }}</figcaption></figure>
+</div>
+<div class="ge__painel"><div class="ge__tabs" role="tablist" aria-label="{{ partial "t.html" "Comparar versões do suporte" }}">
+{{- range $d.ge }}{{ $on := eq .id $d.ge_inicial }}<button type="button" role="tab" aria-selected="{{ $on }}" tabindex="{{ cond $on 0 -1 }}" data-ge="{{ .id }}"><b>{{ partial "t.html" .rotulo }}</b><span>{{ partial "t.html" .sub }}</span></button>{{ end -}}
+</div>
+<dl class="ge__num">
+<div><dt>{{ partial "t.html" "volume do domínio" }}</dt><dd class="ge-vol">{{ $sel.vol }}</dd></div>
+<div><dt>{{ partial "t.html" "massa estimada" }}</dt><dd class="ge-massa">{{ $sel.massa }}</dd></div>
+<div><dt>{{ partial "t.html" "tempo de cálculo" }}</dt><dd class="ge-tempo">{{ $sel.tempo }}</dd></div>
+</dl>
+<p class="ge__txt ge-txt">{{ $sel.txt }}</p>
+<p class="ge__nota">{{ partial "t.html" "As massas são estimativas, não medições: fração de volume × massa da peça maciça. A referência de 2,05 kg é a peça em titânio (Ti-6Al-4V, 4,43 g/cm³); para o Al 7075-T6 (2,81 g/cm³) a mesma peça maciça teria cerca de 1,30 kg, e 27,5 % disso dá ≈ 0,36 kg." }}</p>
+</div></div>

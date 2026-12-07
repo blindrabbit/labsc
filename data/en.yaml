@@ -1,0 +1,611 @@
+# Traduções para a versão em inglês do site (páginas listadas em paginasEN no hugo.toml).
+# Chave = texto em português exatamente como está nos arquivos de dados ou nos modelos; valor = texto em inglês.
+# Texto sem tradução aparece em português. Para listar o que falta: HUGO_PARAMS_MARCARSEMTRADUCAO=true hugo
+# e procure por ⟦ ⟧ nas páginas de public/en/.
+'%d publicações': '%d publications'
+1, 4 e 9 inclusões: 1, 4 and 9 inclusions
+10,2 min: 10.2 min
+12,1 min: 12.1 min
+15,1 min: 15.1 min
+22 publicações: 22 publications
+300 iterações numa RTX 3060, quatro casos de carga, restrições de tensão e de deslocamento máximo (flecha).: 300 iterations on an RTX 3060, four load cases, stress and maximum displacement (deflection) constraints.
+404 Page not found: 404 Page not found
+? A célula de fibra e matriz é dividida em duas partes. A parte que permanece elástica é condensada uma única vez; só a faixa em volta da interface, onde surgem descolamento e plasticidade, é resolvida a cada passo de carga.
+: The fibre-matrix cell is split into two parts. The part that remains elastic is condensed only once; only the band around the interface, where debonding and plasticity occur, is solved at each load step.
+A ideia: The idea
+'A mesma ideia vale para células com várias fibras, alinhadas ou desencontradas: a zona retida acompanha cada interface.': 'The same idea applies to cells with several fibres, aligned or staggered: the retained zone follows each interface.'
+? 'A mesma ponte, na mesma GPU, em tempo real: SIMP em Taichi converge em 38,4 s; a rede neural ajustada propõe a peça em 0,041 s · MECSOL 2026'
+: 'The same bridge, on the same GPU, in real time: SIMP in Taichi converges in 38.4 s; the fine-tuned neural network proposes the part in 0.041 s · MECSOL 2026'
+Al 7075-T6: Al 7075-T6
+? 'Alma de viga I preenchida com estrutura lattice: arranjo uniforme (acima) e arranjo otimizado com bielas diagonais (abaixo).'
+: 'I-beam web filled with a lattice structure: uniform arrangement (top) and optimized arrangement with diagonal struts (bottom).'
+'Alma de viga I preenchida com estrutura lattice: arranjo uniforme e arranjo otimizado com bielas diagonais.': 'I-beam web filled with a lattice structure: uniform arrangement and optimized arrangement with diagonal struts.'
+Alternar tema claro e escuro: Toggle light and dark theme
+Anais do VI Congresso Latino-Americano da Construção Metálica (CONSTRUMETAL 2014), São Paulo – SP: Anais do VI Congresso Latino-Americano da Construção Metálica (CONSTRUMETAL 2014), São Paulo – SP
+? Anais do XI Simpósio de Mecânica Computacional (SIMMEC) / II Encontro Mineiro de Modelagem Computacional (EMMCOMP 2014), Juiz de Fora – MG
+: Anais do XI Simpósio de Mecânica Computacional (SIMMEC) / II Encontro Mineiro de Modelagem Computacional (EMMCOMP 2014), Juiz de Fora – MG
+Ansys Mechanical & optiSLang: Ansys Mechanical & optiSLang
+Ansys Mechanical (Modal & Harmonic): Ansys Mechanical (Modal & Harmonic)
+Ansys Mechanical / Rocky: Ansys Mechanical / Rocky
+Ansys Mechanical, Workbench e optiSLang: Ansys Mechanical, Workbench and optiSLang
+Ansys Workbench & Mechanical: Ansys Workbench & Mechanical
+Análise Numérica via Método dos Elementos Finitos (MEF) e Engenharia de Materiais: Numerical Analysis via the Finite Element Method (FEM) and Materials Engineering
+Análise comparativa entre sistemas estruturais treliçados e com vigas de alma cheia: Comparative analysis of truss structural systems and solid-web beam systems
+Análise de vibração em suporte de conjunto moto-bomba com o software Ansys: Vibration analysis of a motor-pump assembly support using Ansys
+? Análise dinâmica e vibracional de pórticos estruturais de aço utilizados como suporte de máquinas rotativas sob excitação harmônica.
+: Dynamic and vibration analysis of steel structural frames used as supports for rotating machinery under harmonic excitation.
+? Análise modal e harmônica, controle passivo de vibrações, monitoramento de condição de máquinas e dimensionamento de estruturas de aço.
+: Modal and harmonic analysis, passive vibration control, machine condition monitoring and design of steel structures.
+? Aplica a otimização topológica pelo método SIMP (Autodesk Inventor Nastran) a um dispositivo de fixação de suspensão veicular em duas configurações geométricas (dois braços e três braços), impondo restrição de fração volumétrica de 50% e preservação de regiões de conexão parafusadas. O modelo de dois braços teve massa reduzida de 52,70 g para 26,35 g, enquanto a configuração de três braços (reduzida de 73,35 g para 36,68 g) proporcionou redistribuição mais eficiente dos caminhos de carga e maior rigidez global.
+: Applies SIMP topology optimization (Autodesk Inventor Nastran) to a vehicle suspension mounting device in two geometric configurations (two-arm and three-arm), imposing a 50% volume fraction constraint and preserving the bolted connection regions. The two-arm model was reduced from 52.70 g to 26.35 g, while the three-arm configuration (reduced from 73.35 g to 36.68 g) gave a more efficient redistribution of load paths and higher overall stiffness.
+? Aplicação do Método dos Elementos Finitos (MEF), Método dos Elementos Discretos (DEM) e modelagem computacional em Python à caracterização e previsão de desempenho de materiais metálicos e estruturas. Inclui simulação da cinética de precipitação e dissolução de carbonetos (equação de Avrami e parâmetro de Hollomon-Jaffe) em ciclos de revenimento rápido de aços ferramenta (AISI D2), análise tribológica microabrasiva, simulação termomecânica de sequências de soldagem, calibração DEM de desgaste em chutes de transferência, vedação metálica em manifolds submarinos e monitoramento de ensaios mecânicos por visão computacional.
+: Application of the finite element method (FEM), the discrete element method (DEM) and computational modeling in Python to characterize and predict the performance of metallic materials and structures. This includes simulation of carbide precipitation and dissolution kinetics (Avrami equation and Hollomon-Jaffe parameter) in rapid tempering cycles of tool steels (AISI D2), micro-abrasive tribological analysis, thermomechanical simulation of welding sequences, DEM wear calibration in transfer chutes, metal sealing in subsea manifolds, and computer-vision monitoring of mechanical tests.
+? Apresenta a formulação variacional elastodinâmica no domínio da frequência e a implementação open-source (Gmsh, Meshio, FEniCS, Dolfin-Adjoint, Ipopt e ParaView) para minimização de compliance dinâmica em uma viga em balanço multicomponente 3D conectada por pinos (18.771 elementos tetraédricos), comparando excitações abaixo (25,5 Hz) e acima (35,5 Hz) da primeira frequência natural de flexão no plano da carga (30,56 Hz).
+: Presents the frequency-domain elastodynamic variational formulation and an open-source implementation (Gmsh, Meshio, FEniCS, Dolfin-Adjoint, Ipopt and ParaView) for dynamic compliance minimization of a 3D multi-component pin-connected cantilever beam (18,771 tetrahedral elements), comparing excitations below (25.5 Hz) and above (35.5 Hz) the first in-plane bending natural frequency (30.56 Hz).
+? Apresenta o código aberto em Python TOF3D (sob licença MIT) para otimização topológica 3D em precisão simples em uma única GPU de consumo utilizando kernels em Taichi, pré-condicionador multigrid geométrico conjugado (MGCG), filtragem por FFT e otimizador MMA, abrangendo problemas de compliance mínima, restrição de tensão P-norm, mecanismos complacentes e preenchimento poroso (infill).
+: Presents TOF3D, an open-source Python code (MIT license) for single-precision 3D topology optimization on a single consumer GPU using Taichi kernels, a geometric multigrid preconditioned conjugate gradient (MGCG) solver, FFT-based filtering and the MMA optimizer, covering minimum compliance, P-norm stress constraints, compliant mechanisms and porous infill.
+Artigo: Paper
+Artigo CMES (2023): CMES paper (2023)
+Artigo LAJSS (2023): LAJSS paper (2023)
+Artigo LAJSS (2026): LAJSS paper (2026)
+Artigo em periódico: Journal article
+Artigos: Papers
+Artigos em periódicos, trabalhos em congressos e preprints publicados pelo LabSC.: Journal articles, conference papers and preprints published by LabSC.
+? 'As massas são estimativas, não medições: fração de volume × massa da peça maciça. A referência de 2,05 kg é a peça em titânio (Ti-6Al-4V, 4,43 g/cm³); para o Al 7075-T6 (2,81 g/cm³) a mesma peça maciça teria cerca de 1,30 kg, e 27,5 % disso dá ≈ 0,36 kg.'
+: 'Masses are estimates, not measurements: volume fraction × mass of the solid part. The 2.05 kg reference is the titanium part (Ti-6Al-4V, 4.43 g/cm³); in Al 7075-T6 (2.81 g/cm³) the same solid part would weigh about 1.30 kg, and 27.5% of that gives ≈ 0.36 kg.'
+Autodesk Inventor: Autodesk Inventor
+Autodesk Inventor Nastran: Autodesk Inventor Nastran
+Autodesk Inventor e Inventor Nastran: Autodesk Inventor and Inventor Nastran
+Automação da modelagem paramétrica 3D de componentes mecânicos com IA generativa, FreeCAD e Gmsh: Automated 3D parametric modeling of mechanical components with generative AI, FreeCAD and Gmsh
+? Avalia o efeito de ciclos de duplo revenimento de curta duração (10 s e 60 s em banho de sal entre 500 °C e 750 °C) comparados ao revenimento convencional (2 h) sobre a dureza Vickers, evolução microestrutural (MEV-FEG) e resistência ao desgaste microabrasivo por esfera livre (equação de Archard) do aço ferramenta AISI D2. Demonstra que revenimentos rápidos entre 500 °C e 600 °C atingem o pico de endurecimento secundário (até 779 HV) e proporcionam resistência ao desgaste equivalente ou superior ao tratamento convencional, validando a previsibilidade pelo parâmetro de Hollomon-Jaffe.
+: Evaluates the effect of short double-tempering cycles (10 s and 60 s in a salt bath between 500 °C and 750 °C), compared with conventional tempering (2 h), on the Vickers hardness, microstructural evolution (FEG-SEM) and free-ball micro-abrasive wear resistance (Archard equation) of AISI D2 tool steel. It shows that rapid tempering between 500 °C and 600 °C reaches the secondary hardening peak (up to 779 HV) and provides wear resistance equal to or better than the conventional treatment, confirming the predictive value of the Hollomon-Jaffe parameter.
+? Avalia um modelo substituto neural 3D fisicamente condicionado (3D Conditional U-Net com 55,95 milhões de parâmetros treinada via Flow Matching sobre 1,69 milhão de exemplos) para geração rápida de candidatos em otimização topológica tridimensional. O modelo recebe mapas de condição de contorno de Dirichlet, forças aplicadas e campos físicos iniciais de elementos finitos (energia de deformação e tensão equivalente de von Mises calculados em Taichi/CUDA) em um domínio cúbico em balanço 32×32×32 para seis frações de volume (0,10 a 0,30). A inferência neural com integração de Heun em 10 passos requer cerca de 0,38 s por caso em GPU, frente a 22–25 s do solver SIMP de referência em GPU (PyTopo3D/CuPy), alcançando aceleração nominal de 58–63× e alta correlação geométrica (0,900 a 0,938) para triagem inicial seguida de verificação por MEF.
+: Evaluates a physics-conditioned 3D neural surrogate model (a 3D Conditional U-Net with 55.95 million parameters trained via Flow Matching on 1.69 million examples) for rapid candidate generation in three-dimensional topology optimization. The model takes maps of Dirichlet boundary conditions, applied forces and initial finite element physical fields (strain energy and von Mises equivalent stress computed in Taichi/CUDA) on a 32×32×32 cubic cantilever domain for six volume fractions (0.10 to 0.30). Neural inference with 10-step Heun integration takes about 0.38 s per case on GPU, versus 22–25 s for the reference GPU SIMP solver (PyTopo3D/CuPy), achieving a nominal speed-up of 58–63× and high geometric correlation (0.900 to 0.938) for initial screening followed by FEM verification.
+? 'Bocal de Laval: o número de Mach mostra a velocidade do ar em relação à velocidade local do som. Corte longitudinal da simulação axisimétrica em Ansys Fluent.'
+: 'Laval nozzle: the Mach number shows the air velocity relative to the local speed of sound. Longitudinal section of the axisymmetric simulation in Ansys Fluent.'
+Buscar por título, autor ou tema: Search by title, author or topic
+Buscar publicações: Search publications
+CAD paramétrico aberto, integrado a modelos de linguagem para gerar peças automaticamente.: Open parametric CAD, connected to language models to generate parts automatically.
+CC BY 4.0: CC BY 4.0
+CMES – Computer Modeling in Engineering & Sciences, v. 136(2), p. 1371–1397: CMES – Computer Modeling in Engineering & Sciences, v. 136(2), p. 1371–1397
+Capítulo de livro: Book chapter
+Cinco linhas que se cruzam: Five intersecting research areas
+Ciência computacional a serviço da engenharia capixaba: Computational science serving engineering in Espírito Santo
+? Com alumínio, o otimizador precisa de mais volume de material para atender aos mesmos requisitos estruturais; como o alumínio é bem menos denso, a massa estimada fica perto da versão em titânio.
+: With aluminum, the optimizer needs a larger material volume to meet the same structural requirements; since aluminum is much less dense, the estimated mass ends up close to the titanium version.
+Como citar: How to cite
+Como participar: How to join
+Comparar versões do suporte: Compare bracket versions
+Compare peças otimizadas, acompanhe as simulações em vídeo e amplie as figuras para examinar cada resultado.: Compare optimized parts, watch the simulations on video and enlarge the figures to examine each result.
+Compósitos FE²: FE² composites
+? 'Compósitos FE²: só a zona em volta da fibra (laranja) é resolvida a cada passo; o resto da célula é condensado · Pedrini, Conci e Ferro, 2026'
+: 'FE² composites: only the zone around the fibre (orange) is solved at each step; the rest of the cell is condensed · Pedrini, Conci and Ferro, 2026'
+Compósitos e FE²: Composites and FE²
+'Compósitos: condensação da zona de processo (FE²)': 'Composites: process-zone condensation (FE²)'
+Condensação da zona de processo (FE²): Process-zone condensation (FE²)
+Condensação da zona de processo — modelo de célula reduzido para análise FE² de compósitos: Process-zone condensation — reduced cell model for FE² analysis of composites
+Congressos: Conferences
+Conheça a equipe completa: Meet the full team
+Conheça os pesquisadores, estudantes e egressos. Os perfis reúnem vínculos institucionais, temas de pesquisa e contatos.: Meet our researchers, students and alumni. Profiles list institutional affiliations, research topics and contact details.
+Consulte a licença de cada publicação, código ou conjunto de dados.: See the license of each publication, code or dataset.
+? Consulte artigos, trabalhos de congresso e preprints. Use a busca ou filtre por tema e tipo de publicação. Os integrantes do grupo aparecem em negrito.
+: Browse journal articles, conference papers and preprints. Use the search or filter by topic and publication type. Group members are shown in bold.
+Contato: Contact
+Contra o Ansys: Against Ansys
+Cooperação: Collaboration
+Cooperação e fomento: Collaboration and funding
+Coorientação do Prof. Dr. Rafael Marin Ferro: Co-supervised by Prof. Dr. Rafael Marin Ferro
+Coorientação do Prof. Dr. Rafael Marin Ferro (orientado também no TCC): Co-supervised by Prof. Dr. Rafael Marin Ferro (also his undergraduate thesis supervisor)
+Copiar BibTeX: Copy BibTeX
+Currículo Lattes de %s: Lattes CV of %s
+Currículo Lattes de Ernandes Marcos Scopel: Lattes CV of Ernandes Marcos Scopel
+Currículo Lattes de Ivanor Martins da Silva: Lattes CV of Ivanor Martins da Silva
+Currículo Lattes de Josimar Antônio Cusini Grippa: Lattes CV of Josimar Antônio Cusini Grippa
+Currículo Lattes de Maycoln Depianti Conci: Lattes CV of Maycoln Depianti Conci
+Currículo Lattes de Rafael Marin Ferro: Lattes CV of Rafael Marin Ferro
+Currículo Lattes de Renato Pavanello: Lattes CV of Renato Pavanello
+Currículo Lattes de Rodolfo Giacomim Mendes de Andrade: Lattes CV of Rodolfo Giacomim Mendes de Andrade
+Célula periódica de compósito com a zona de processo destacada: Periodic composite cell with the process zone highlighted
+Célula periódica de fibra e matriz com a zona de processo em laranja: Periodic fibre-matrix cell with the process zone in orange
+'Célula periódica: fibra (cinza), zona de processo retida (laranja) e matriz condensada (transparente)': 'Periodic cell: fibre (grey), retained process zone (orange) and condensed matrix (transparent)'
+Código: Code
+Código aberto: Open-source code
+? Código aberto em Python (~2.000 linhas em 6 módulos) para otimização topológica 3D baseada em densidade, em precisão simples, executada em uma única GPU de consumo. Implementa operador de elementos finitos livre de matriz em kernels Taichi, pré-condicionador multigrid (MGCG), filtro de densidade via FFT, otimizador MMA em GPU e quatro problemas clássicos — compliance mínima, restrição de tensão P-norm, mecanismos complacentes e preenchimento poroso (infill) — validados contra o Ansys MAPDL.
+: Open-source Python code (~2,000 lines in 6 modules) for density-based 3D topology optimization in single precision, running on a single consumer GPU. It implements a matrix-free finite element operator in Taichi kernels, a multigrid preconditioner (MGCG), an FFT-based density filter, a GPU MMA optimizer and four classic problems — minimum compliance, P-norm stress constraint, compliant mechanisms and porous infill — validated against Ansys MAPDL.
+? Código e conjunto de dados abertos para análise multiescala FE² de compósitos com descolamento fibra-matriz e plasticidade da matriz, via condensação exata (na discretização) da zona de processo.
+: Open code and dataset for FE² multiscale analysis of composites with fibre-matrix debonding and matrix plasticity, using process-zone condensation that is exact at the discretization level.
+Código e dados no Zenodo: Code and data on Zenodo
+Código no Zenodo: Code on Zenodo
+'Código: MIT · Dados: CC BY 4.0': 'Code: MIT · Data: CC BY 4.0'
+Códigos: Code
+Códigos abertos: Open-source code
+Códigos e conjuntos de dados abertos desenvolvidos pelo LabSC para otimização topológica 3D e simulação multiescala.: Open-source code and datasets developed by LabSC for 3D topology optimization and multiscale simulation.
+Códigos próprios de simulação e otimização topológica executados em GPU.: In-house simulation and topology optimization codes running on the GPU.
+'Desafio GE: compare requisitos e ligas': 'GE challenge: compare requirements and alloys'
+'Desafio GE: peça original maciça de referência (2,05 kg, Ti-6Al-4V)': 'GE challenge: original solid reference part (2.05 kg, Ti-6Al-4V)'
+'Desafio GE: requisito R2, 31,1 % do volume (massa estimada ≈ 0,64 kg)': 'GE challenge: requirement R2, 31.1% of the volume (estimated mass ≈ 0.64 kg)'
+'Desafio GE: requisito R4 em Al 7075-T6, 27,5 % do volume (massa estimada ≈ 0,36 kg)': 'GE challenge: requirement R4 in Al 7075-T6, 27.5% of the volume (estimated mass ≈ 0.36 kg)'
+'Desafio GE: requisito R4, 16,7 % do volume (massa estimada ≈ 0,34 kg)': 'GE challenge: requirement R4, 16.7% of the volume (estimated mass ≈ 0.34 kg)'
+Desde %v: Since %v
+Desempenho tribológico do aço ferramenta AISI D2 em rotas alternativas de tratamento térmico: Tribological performance of AISI D2 tool steel under alternative heat treatment routes
+? Desenvolve um método de otimização topológica 3D para estruturas multicomponentes visando minimizar a compliance dinâmica sob cargas harmônicas no domínio da frequência. Utiliza uma cadeia de ferramentas 100% open-source (Gmsh, Meshio, FEniCS, Dolfin-Adjoint, Ipopt e ParaView) com interpolação SIMP, filtro de Helmholtz e projeção de Heaviside, analisando vigas em balanço simples, dupla e multicomponente com fixação por pinos e evidenciando o desafio da perda de conectividade estrutural em excitações acima da primeira ressonância.
+: Develops a 3D topology optimization method for multi-component structures aimed at minimizing dynamic compliance under harmonic loads in the frequency domain. It uses a fully open-source toolchain (Gmsh, Meshio, FEniCS, Dolfin-Adjoint, Ipopt and ParaView) with SIMP interpolation, a Helmholtz filter and Heaviside projection, analyzing single, double and multi-component pin-connected cantilever beams and highlighting the challenge of loss of structural connectivity under excitation above the first resonance.
+? Desenvolvimento de arquiteturas de aprendizado profundo (como 3D Conditional U-Net treinada via Flow Matching condicionada por campos físicos de elementos finitos para triagem ultrarrápida de topologias 3D em GPU) e fluxos automatizados que integram Modelos de Linguagem de Grande Escala (LLMs) a softwares open-source de modelagem paramétrica e malha (FreeCAD via protocolo MCP, Gmsh e FEniCSx). Engloba ainda ambientes imersivos em Realidade Virtual (Meta Quest 3) para ensino e visualização espacial em engenharia e modelos de gestão digital de projetos (CAD/CAE/CAM/PLM) na indústria metalmecânica.
+: Development of deep learning architectures (such as a 3D Conditional U-Net trained via Flow Matching and conditioned on finite element physical fields for ultrafast GPU screening of 3D topologies) and automated workflows that connect Large Language Models (LLMs) to open-source parametric modeling and meshing software (FreeCAD via the MCP protocol, Gmsh and FEniCSx). It also includes immersive Virtual Reality environments (Meta Quest 3) for engineering teaching and spatial visualization, and digital project management models (CAD/CAE/CAM/PLM) in the metalworking industry.
+Desenvolvimento e validação de estruturas multiescala otimizadas em polímeros de impressão 3D: Development and validation of optimized multiscale structures in 3D-printing polymers
+Destaque: Highlight
+Destaques: Highlights
+Dinâmica Estrutural: Structural Dynamics
+Dinâmica Estrutural, Vibrações Mecânicas e Construção Metálica: Structural Dynamics, Mechanical Vibrations and Steel Construction
+Diretório dos Grupos de Pesquisa: Directory of Research Groups
+Dissertação: Master's dissertation
+? Docente do Departamento de Construção Civil do Ifes Campus Vitória. Pesquisa modelagem por elementos finitos, otimização topológica acelerada por deep learning, estruturas multiescala impressas em 3D, estruturas em situação de incêndio e monitoramento de ensaios mecânicos por visão computacional.
+: Faculty member in the Department of Civil Construction at Ifes Campus Vitória. His research covers finite element modeling, deep-learning-accelerated topology optimization, 3D-printed multiscale structures, structures in fire and computer-vision monitoring of mechanical tests.
+? Docente do curso de Engenharia Mecânica do Ifes Campus Aracruz e pesquisador do Laboratório Integrado de Simulação Computacional e Realidade Virtual (CNPq Universal).
+: Faculty member in the Mechanical Engineering program at Ifes Campus Aracruz and researcher at the Integrated Laboratory of Computational Simulation and Virtual Reality (CNPq Universal).
+Docentes: Faculty
+Docentes do laboratório: Laboratory faculty
+Dolfin-Adjoint: Dolfin-Adjoint
+? 'Domínio de projeto: a peça maciça de referência do desafio (2,05 kg em titânio), discretizada numa grade de 120 × 80 × 48 elementos (h = 1,5 mm).'
+: 'Design domain: the challenge''s solid reference part (2.05 kg in titanium), discretized on a 120 × 80 × 48 element grid (h = 1.5 mm).'
+? Doutor em Engenharia Mecânica (Mecânica dos Sólidos e Projeto Mecânico) pela UNICAMP (2023), Mestre em Engenharia Civil (Estruturas) pela UFES (2014), MBA em Gerenciamento de Projetos pela FGV (2011) e Engenheiro Mecânico pela UFES (2008). Professor EBTT na Coordenação de Engenharia Mecânica do Ifes Campus Aracruz desde 2012 e docente permanente do PROPEMM. Atua em otimização topológica 3D, dinâmica das estruturas, método dos elementos finitos, manufatura aditiva e inteligência artificial aplicada a sistemas mecânicos.
+: PhD in Mechanical Engineering (Solid Mechanics and Mechanical Design) from UNICAMP (2023), MSc in Civil Engineering (Structures) from UFES (2014), MBA in Project Management from FGV (2011) and BEng in Mechanical Engineering from UFES (2008). Faculty member (EBTT) in the Mechanical Engineering program at Ifes Campus Aracruz since 2012 and permanent faculty member of PROPEMM. Works on 3D topology optimization, structural dynamics, the finite element method, additive manufacturing and AI applied to mechanical systems.
+Doutorado: PhD
+Doutorado · PROPEMM/Ifes: PhD · PROPEMM/Ifes
+E-mail de %s: E-mail of %s
+E-mail de Ernandes Marcos Scopel: E-mail Ernandes Marcos Scopel
+E-mail de Ivanor Martins da Silva: E-mail Ivanor Martins da Silva
+E-mail de Josimar Antônio Cusini Grippa: E-mail Josimar Antônio Cusini Grippa
+E-mail de Maycoln Depianti Conci: E-mail Maycoln Depianti Conci
+E-mail de Rafael Marin Ferro: E-mail Rafael Marin Ferro
+E-mail de Renan Campagnaro Soprani: E-mail Renan Campagnaro Soprani
+E-mail de Renato Pavanello: E-mail Renato Pavanello
+E-mail de Rodolfo Giacomim Mendes de Andrade: E-mail Rodolfo Giacomim Mendes de Andrade
+Egressos: Alumni
+Egressos e ex-integrantes: Alumni and former members
+Elementos finitos e inteligência artificial aplicados a estruturas: Finite elements and artificial intelligence applied to structures
+Em desenvolvimento: In development
+? Em oito de nove trajetórias 2D, tensão e rigidez tangente coincidem com a célula completa até 10⁻¹¹. Na nona, a verificação feita a cada passo avisa que a plasticidade saiu da zona, e a zona é ampliada.
+: On eight of nine 2D paths, stress and tangent stiffness match the full cell to within 10⁻¹¹. On the ninth, the check run at every step flags that plasticity has left the zone, and the zone is enlarged.
+Em vídeo: On video
+Encontre os programas do grupo, os trabalhos que os descrevem e os links disponíveis para consultar código e dados.: Find the group's software, the papers that describe it, and links to the available code and data.
+Engenharia Mecânica · Ifes Campus Aracruz: Mechanical Engineering · Ifes Campus Aracruz
+Engenharias · Engenharia Mecânica: Engineering · Mechanical Engineering
+? 'Entre os casos de titânio comparados, esta versão usa menos material: dois braços em V ligam as orelhas de içamento às quatro fixações.'
+: 'Among the titanium cases compared, this version uses the least material: two V-shaped arms connect the lifting lugs to the four mounting points.'
+Equipe: Team
+Equipe do LabSC: LabSC team
+Espelho no CNPq: CNPq directory entry
+? Estrutura automatizada de Otimização Topológica Baseada em Confiabilidade (RBTO) acoplando o solver Ansys MAPDL ao ambiente estocástico optiSLang via Metamodelo de Prognóstico Ótimo (MOP, CoP > 91%) e Performance Measure Approach (PMA, índice de confiabilidade alvo β = 3,0). Compara ligas metálicas isotrópicas (ASTM A36 e AISI 4340) com compósitos anisotrópicos reforçados por fibras (CFRP e GFRP), alcançando redução de massa de até 80,0% com CFRP e demonstrando o espessamento adaptativo de membros estruturais para absorver incertezas de orientação de fibras e cargas multidirecionais.
+: An automated Reliability-Based Topology Optimization (RBTO) framework coupling the Ansys MAPDL solver with the optiSLang stochastic environment via the Metamodel of Optimal Prognosis (MOP, CoP > 91%) and the Performance Measure Approach (PMA, target reliability index β = 3.0). It compares isotropic metallic alloys (ASTM A36 and AISI 4340) with anisotropic fibre-reinforced composites (CFRP and GFRP), achieving mass reductions of up to 80.0% with CFRP and showing adaptive thickening of structural members to absorb uncertainties in fibre orientation and multidirectional loads.
+Estruturas metálicas e modelagem da informação da construção (BIM): Steel structures and building information modeling (BIM)
+Estudantes de graduação: Undergraduate students
+Estudantes de pós-graduação: Graduate students
+? Estudo de caso aplicado em empresa do setor metalmecânico do Sudeste brasileiro estruturado via Design Thinking e metodologia 5W2H para transição de processos tradicionais (AutoCAD 2D e planilhas isoladas) para um modelo de gestão digital integrando modelagem paramétrica 3D (Autodesk Inventor), simulação CAE, automação assistida por Inteligência Artificial e controle de versão em nuvem, projetando redução de até 33% no lead time de desenvolvimento, 30% no tempo de detalhamento e 40% em erros de documentação.
+: A case study at a metalworking company in southeastern Brazil, structured with Design Thinking and the 5W2H method, on the transition from traditional processes (2D AutoCAD and isolated spreadsheets) to a digital management model integrating 3D parametric modeling (Autodesk Inventor), CAE simulation, AI-assisted automation and cloud version control, projecting reductions of up to 33% in development lead time, 30% in detailing time and 40% in documentation errors.
+? Estudo do comportamento dinâmico e vibracional de estruturas metálicas de suporte de máquinas rotativas, vigas I industriais, conjuntos moto-bomba e sistemas dos setores de óleo e gás, mineração e siderurgia. Engloba análise modal e resposta harmônica (FRF), monitoramento de condição de máquina (MCM), análise comparativa entre sistemas treliçados e vigas de alma cheia e ensino aplicado de construção metálica com ferramentas computacionais e metodologia BIM.
+: Study of the dynamic and vibration behavior of steel support structures for rotating machinery, industrial I-beams, motor-pump assemblies and systems in the oil and gas, mining and steel industries. The work covers modal analysis and harmonic response (FRF), machine condition monitoring (MCM), comparative analysis of lattice (truss) systems and solid-web beams, and applied teaching of steel construction with computational tools and BIM methodology.
+Exatidão: Accuracy
+Explore os problemas que o grupo investiga e encontre as ferramentas e publicações de cada linha.: Explore the problems the group investigates and find the tools and publications for each area.
+FEniCS: FEniCS
+FEniCS / FEniCSx: FEniCS / FEniCSx
+FEniCSx: FEniCSx
+FEniCSx (FE²): FEniCSx (FE²)
+FE² adaptativo: adaptive FE²
+FE² reduzido contra placa com 385 fibras resolvidas no Ansys: Reduced FE² versus a plate with 385 fibres resolved in Ansys
+FE² vidro/polipropileno: FE² glass/polypropylene
+'FE²: célula periódica com a zona de processo retida em volta da fibra': 'FE²: periodic cell with the retained process zone around the fibre'
+'FE²: células com 1, 4 e 9 fibras e a zona retida em cada interface': 'FE²: cells with 1, 4 and 9 fibres and the retained zone at each interface'
+'FE²: dano e plasticidade junto ao furo da placa': 'FE²: damage and plasticity near the hole in the plate'
+'FE²: malha da célula, zona de processo e interface coesiva': 'FE²: cell mesh, process zone and cohesive interface'
+Faculdade de Engenharia Mecânica — UNICAMP: Faculdade de Engenharia Mecânica — UNICAMP
+Fechar visualização: Close viewer
+Ferramentas: Tools
+Ferramentas computacionais: Computational tools
+? Figura 1 — Arquitetura da 3D Conditional U-Net treinada por Flow Matching condicionada por mapas de contorno, carga, energia de deformação, tensão de von Mises e escalares globais.
+: Figure 1 — Architecture of the 3D Conditional U-Net trained by Flow Matching, conditioned on maps of boundary conditions, load, strain energy, von Mises stress and global scalars.
+Figura 1 — Condições de contorno do ensaio de flexão em três pontos modeladas no Ansys 2025 R1.: Figure 1 — Boundary conditions of the three-point bending test modeled in Ansys 2025 R1.
+Figura 1 — Domínio de projeto 3D (10 x 20 x 100 mm) engastado e submetido a força de tração axial com incertezas.: Figure 1 — 3D design domain (10 x 20 x 100 mm), clamped and subjected to an axial tensile force with uncertainties.
+Figura 1 — Exemplo conceitual de estrutura multicomponente submetida a carregamento dinâmico.: Figure 1 — Conceptual example of a multi-component structure under dynamic loading.
+? Figura 1 — Fluxograma comparativo entre o método tradicional de projeto mecânico e o modelo avançado digital (CAD 3D paramétrico, CAE automatizado, IA e nuvem).
+: Figure 1 — Flowchart comparing the traditional mechanical design method with the advanced digital model (parametric 3D CAD, automated CAE, AI and cloud).
+? Figura 1 — Fluxos de trabalho no ANSYS Workbench acoplando análise modal, estrutural estática, otimização de estrutura lattice e validação harmônica.
+: Figure 1 — ANSYS Workbench workflows coupling modal analysis, static structural analysis, lattice structure optimization and harmonic validation.
+Figura 1 — Microestruturas do aço AISI D2 (a) recozido (ST, 282 HV) e (b) temperado a 1040 °C (AUST-1040, 829 HV).: Figure 1 — Microstructures of AISI D2 steel (a) annealed (ST, 282 HV) and (b) quenched from 1040 °C (AUST-1040, 829 HV).
+? Figura 1 — Microestruturas do aço AISI D2 (a) recozido (matriz ferrítica) e (b) temperado (matriz martensítica com carbonetos eutéticos e secundários).
+: Figure 1 — Microstructures of AISI D2 steel (a) annealed (ferritic matrix) and (b) quenched (martensitic matrix with eutectic and secondary carbides).
+Figura 16 — Espectro de compliance dinâmica em escala logarítmica antes e após a otimização (25,5 Hz e 35,5 Hz).: Figure 16 — Dynamic compliance spectrum on a logarithmic scale before and after optimization (25.5 Hz and 35.5 Hz).
+Figura 17 — Topologias 3D otimizadas para o sistema multicomponente.: Figure 17 — Optimized 3D topologies for the multi-component system.
+Figura 1a — Geometria inicial e cotas do modelo de suporte de suspensão com dois braços.: Figure 1a — Initial geometry and dimensions of the two-arm suspension bracket model.
+Figura 1b — Geometria inicial e cotas do modelo de suporte de suspensão com três braços.: Figure 1b — Initial geometry and dimensions of the three-arm suspension support model.
+? Figura 2 — Comparação qualitativa entre a referência SIMP em GPU (PyTopo3D) e a amostra gerada pelo modelo neural para baixas frações de volume (V* = 0,10, 0,15 e 0,18).
+: Figure 2 — Qualitative comparison between the GPU SIMP reference (PyTopo3D) and the sample generated by the neural model for low volume fractions (V* = 0.10, 0.15 and 0.18).
+? Figura 2 — Condições de contorno do modelo de elementos finitos da viga I biapoiada com massa concentrada no centro da mesa superior.
+: Figure 2 — Boundary conditions of the finite element model of the simply supported I-beam with a concentrated mass at the center of the top flange.
+Figura 2 — Curva dilatométrica e derivada identificando as temperaturas críticas Ac1 (830 °C), Ac3 (905 °C) e Ms (230 °C).: Figure 2 — Dilatometric curve and its derivative identifying the critical temperatures Ac1 (830 °C), Ac3 (905 °C) and Ms (230 °C).
+Figura 2 — Geometria e condições de contorno da viga em balanço multicomponente com fixação por pinos (2 domínios).: Figure 2 — Geometry and boundary conditions of the multi-component cantilever beam with pin connections (2 domains).
+? 'Figura 2 — Geometrias analisadas: (a) Viga simples contínua, (b) Viga dupla com offset, (c) Viga multicomponente conectada por pinos.'
+: 'Figure 2 — Geometries analyzed: (a) continuous single beam, (b) double beam with offset, (c) multi-component beam connected by pins.'
+Figura 2 — Microestrutura após duplo revenimento de 2 h a (a) 500 °C (704 HV) e (b) 700 °C.: Figure 2 — Microstructure after 2 h double tempering at (a) 500 °C (704 HV) and (b) 700 °C.
+? 'Figura 2 — Validação estocástica no Ansys optiSLang: (a) superfície de resposta 3D MOP (CoP = 100%), (b) amostragem LHS e (c) histograma gaussiano de deslocamento.'
+: 'Figure 2 — Stochastic validation in Ansys optiSLang: (a) 3D MOP response surface (CoP = 100%), (b) LHS sampling and (c) Gaussian displacement histogram.'
+Figura 2 — Viga otimizada multiescala com estrutura lattice tipo Diamante (redução de 30% de massa).: Figure 2 — Optimized multiscale beam with a Diamond-type lattice structure (30% mass reduction).
+? Figura 3 — Acoplamento cinemático por compartilhamento de nós na interface da malha tetraédrica entre componentes e conectores.
+: Figure 3 — Kinematic coupling through shared nodes at the tetrahedral mesh interface between components and connectors.
+? Figura 3 — Comparação qualitativa entre a referência SIMP em GPU (PyTopo3D) e a amostra gerada pelo modelo neural para frações de volume intermediárias e altas (V* = 0,20, 0,25 e 0,30).
+: Figure 3 — Qualitative comparison between the GPU SIMP reference (PyTopo3D) and the sample generated by the neural model for intermediate and high volume fractions (V* = 0.20, 0.25 and 0.30).
+? Figura 3 — Distribuição de deformação total nos suportes otimizados em aço ASTM A36, aço AISI 4340, compósito CFRP e compósito GFRP.
+: Figure 3 — Total deformation in the optimized supports made of ASTM A36 steel, AISI 4340 steel, CFRP composite and GFRP composite.
+Figura 3 — Modos de vibração obtidos no FEniCS e validados contra o Ansys (desvio < 10%).: Figure 3 — Vibration modes obtained in FEniCS and validated against Ansys (deviation < 10%).
+? Figura 3 — Mosaico MEV-FEG das microestruturas de duplo revenido em tempos curtos (10 s e 1 min) a 500 °C, 600 °C e 700 °C.
+: Figure 3 — FEG-SEM mosaic of the microstructures after short double tempering (10 s and 1 min) at 500 °C, 600 °C and 700 °C.
+? Figura 3 — Topologia da célula unitária cúbica periódica (10 mm) empregada para preenchimento do domínio da alma preservando as mesas sólidas.
+: Figure 3 — Topology of the periodic cubic unit cell (10 mm) used to fill the web domain while preserving the solid flanges.
+'Figura 3b — Condições de contorno: regiões fixas (F), aplicação de carga (L) e zonas não otimizáveis (N).': 'Figure 3b — Boundary conditions: fixed regions (F), load application (L) and non-design zones (N).'
+Figura 3b — Visualização do fatiamento para impressão 3D FDM no PrusaSlicer 2.9.2.: Figure 3b — Slicing preview for FDM 3D printing in PrusaSlicer 2.9.2.
+Figura 4 — Comparação da distribuição final de densidade topológica sob restrições probabilísticas RBTO (β = 3,0).: Figure 4 — Comparison of the final topological density distribution under RBTO probabilistic constraints (β = 3.0).
+? Figura 4 — Comparação entre o arranjo celular uniforme (superior) e a estrutura lattice funcionalmente graduada otimizada (inferior) com formação de bielas diagonais.
+: Figure 4 — Comparison between the uniform cellular arrangement (top) and the optimized functionally graded lattice structure (bottom), showing the formation of diagonal struts.
+Figura 4 — Perfil de dureza Vickers (HV) das condições de tratamento térmico estudadas.: Figure 4 — Vickers hardness (HV) profile for the heat treatment conditions studied.
+Figura 4b — Ensaio experimental de flexão em três pontos (ASTM D790) da viga otimizada em máquina universal EMIC.: Figure 4b — Experimental three-point bending test (ASTM D790) of the optimized beam on an EMIC universal testing machine.
+Figura 5 — Coeficiente específico de desgaste microabrasivo (m²/N) para cada rota de revenimento.: Figure 5 — Specific micro-abrasive wear coefficient (m²/N) for each tempering route.
+Figura 5 — Deslocamento da frequência de ressonância para 116 Hz (otimizada em 25,5 Hz) e 122 Hz (otimizada em 35,5 Hz).: Figure 5 — Shift of the resonance frequency to 116 Hz (optimized at 25.5 Hz) and 122 Hz (optimized at 35.5 Hz).
+? Figura 5 — Detalhes em MEV-FEG (50.000x e 100.000x) da dissolução parcial de bordas de carbonetos a 700 °C por 1 min (ST700-1min).
+: Figure 5 — FEG-SEM details (50,000x and 100,000x) of the partial edge dissolution of carbides at 700 °C for 1 min (ST700-1min).
+? Figura 5 — Funções de Resposta em Frequência (FRFs) demonstrando o deslocamento da ressonância de 585 Hz para 676 Hz (+15,61%) e redução de 32,72% na amplitude de vibração.
+: Figure 5 — Frequency Response Functions (FRFs) showing the resonance shift from 585 Hz to 676 Hz (+15.61%) and a 32.72% reduction in vibration amplitude.
+Figura 5b — Campo de deslocamento total simulado na viga otimizada com estrutura lattice.: Figure 5b — Simulated total displacement field in the optimized beam with lattice structure.
+Figura 6 — Campo de densidade SIMP e geometria final otimizada do suporte de dois braços (-50% de massa).: Figure 6 — SIMP density field and final optimized geometry of the two-arm support (-50% mass).
+Figura 6 — Correlação inversa entre o coeficiente específico de desgaste (κ) e a dureza Vickers.: Figure 6 — Inverse correlation between the specific wear coefficient (κ) and Vickers hardness.
+Figura 6 — Curvas Força vs. Deslocamento experimentais e numéricas para as vigas sólida e otimizada.: Figure 6 — Experimental and numerical force vs. displacement curves for the solid and optimized beams.
+? Figura 6 — Difratogramas de raios X (DRX) evidenciando a evolução da austenita retida e ferritização da matriz no super-revenimento.
+: Figure 6 — X-ray diffraction (XRD) patterns showing the evolution of retained austenite and matrix ferritization under over-tempering.
+Figura 6 — Primeiros quatro modos de vibração da viga em balanço multicomponente (Modo 4 de referência em 30,56 Hz).: Figure 6 — First four vibration modes of the multi-component cantilever beam (reference Mode 4 at 30.56 Hz).
+Figura 6 — Resultados 3D e vistas laterais da otimização topológica sob carga estática, 25,5 Hz e 35,5 Hz.: Figure 6 — 3D results and side views of the topology optimization under static load, 25.5 Hz and 35.5 Hz.
+Figura 7 — Campo de densidade SIMP e geometria final otimizada do suporte de três braços (-50% de massa).: Figure 7 — SIMP density field and final optimized geometry of the three-arm support (-50% mass).
+Figura 7 — Volume desgastado (mm³) versus dureza para diferentes temperaturas e tempos de revenimento.: Figure 7 — Worn volume (mm³) versus hardness for different tempering temperatures and times.
+Figura 7a — Estágio inicial da simulação computacional em Python (equação de Avrami) da precipitação de carbonetos.: Figure 7a — Initial stage of the Python computational simulation (Avrami equation) of carbide precipitation.
+Figura 7b — Distribuição de tensões equivalentes de von Mises (MPa) obtida na simulação não linear.: Figure 7b — Von Mises equivalent stress distribution (MPa) from the nonlinear simulation.
+? Figura 7b — Evolução simulada da nucleação de carbonetos secundários finos e dissolução parcial dos carbonetos preexistentes.
+: Figure 7b — Simulated evolution of fine secondary carbide nucleation and partial dissolution of pre-existing carbides.
+Figura 8 — Curvas Tensão de von Mises vs. Deformação comparando os modelos não otimizado e otimizado.: Figure 8 — Von Mises stress vs. strain curves comparing the non-optimized and optimized models.
+? Figura 9 — Fluxograma completo da rotina de implementação numérica open-source (Gmsh, Meshio, FEniCS, Dolfin-Adjoint, Ipopt e ParaView).
+: Figure 9 — Complete flowchart of the open-source numerical implementation (Gmsh, Meshio, FEniCS, Dolfin-Adjoint, Ipopt and ParaView).
+Figura 9 — Histórico de convergência da compliance e fração de volume ao longo das iterações.: Figure 9 — Convergence history of compliance and volume fraction over the iterations.
+Figuras: Figures
+Figuras do artigo FE²: Figures from the FE² paper
+Filtrar galeria: Filter gallery
+Filtrar por linha de pesquisa: Filter by research area
+Filtrar por tipo: Filter by type
+? Fluxo integrado numérico-experimental combinando otimização topológica SIMP, estruturas lattice multiescala com célula unitária tipo Diamante (Octet 1, densidade graduada de 30% a 90%), simulação estática não linear (Large Deflection e plasticidade multilinear no Ansys 2025 R1) e fabricação por impressão 3D FDM em PLA. A validação experimental em flexão de três pontos (ASTM D790) demonstrou redução de 30% de massa, erro inferior a 10% no regime elástico (até 11 mm de deflexão) e caracterização da transição dúctil-frágil induzida pela concentração de tensões nas hastes do lattice.
+: An integrated numerical-experimental workflow combining SIMP topology optimization, multiscale lattice structures with a Diamond-type unit cell (Octet 1, graded density from 30% to 90%), nonlinear static simulation (Large Deflection and multilinear plasticity in Ansys 2025 R1) and FDM 3D printing in PLA. Experimental validation in three-point bending (ASTM D790) showed a 30% mass reduction, an error below 10% in the elastic regime (up to 11 mm deflection) and characterized the ductile-to-brittle transition induced by stress concentration in the lattice struts.
+Fomento: Funding
+? Formulações e algoritmos para distribuir material de forma ótima em sistemas 3D multicomponentes, dinâmicos, multimateriais e sob incertezas.
+: Formulations and algorithms for the optimal distribution of material in 3D multi-component, dynamic and multi-material systems under uncertainty.
+FreeCAD (MCP): FreeCAD (MCP)
+Galeria: Gallery
+Galeria de resultados: Results gallery
+'Galeria de resultados do LabSC: otimização topológica 3D, análise multiescala FE², vídeos e figuras de artigos.': 'LabSC results gallery: 3D topology optimization, FE² multiscale analysis, videos and figures from papers.'
+Geração de malhas 3D, inclusive de sistemas multicomponentes.: 3D mesh generation, including for multi-component systems.
+Global Journal of Researches in Engineering, v. 14, p. 29–33: Global Journal of Researches in Engineering, v. 14, p. 29–33
+Gmsh: Gmsh
+Graduação: Undergraduate
+Graduação (TCC em Engenharia Mecânica): Undergraduate (thesis in Mechanical Engineering)
+Graduação (pesquisador colaborador): Undergraduate (collaborating researcher)
+Graduação|estudantes: Undergraduates
+Graphical Abstract — Otimização topológica 3D da viga multicomponente sob carga estática, 25,5 Hz e 35,5 Hz.: Graphical Abstract — 3D topology optimization of the multi-component beam under static load, 25.5 Hz and 35.5 Hz.
+Grupo CNPq: CNPq research group
+Grupo de pesquisa: Research group
+Grupo lança o TOF3D, código aberto de otimização topológica 3D em GPU: Group releases TOF3D, open-source code for 3D topology optimization on GPU
+IA generativa: Generative AI
+Ifes Aracruz · Coordenação do LabSC: Ifes Aracruz · LabSC Coordinator
+Ifes Aracruz · Engenharia Mecânica: Ifes Aracruz · Mechanical Engineering
+Ifes Campus Aracruz: Ifes Campus Aracruz
+Ifes Campus Aracruz & PROPEMM (Ifes Campus Vitória): Ifes Campus Aracruz & PROPEMM (Ifes Campus Vitória)
+Ifes Campus Aracruz / UNICAMP: Ifes Campus Aracruz / UNICAMP
+Ifes Campus Vitória: Ifes Campus Vitória
+Ifes Vitória · Construção Civil: Ifes Vitória · Civil Construction
+Imagem anterior: Previous image
+? 'Implementação simples, completa e eficiente de otimização topológica estrutural utilizando exclusivamente softwares livres e de código aberto em todas as etapas do algoritmo: geração de malha (Gmsh), modelagem de elementos finitos (FEniCS), análise de sensibilidade adjunta automatizada (Dolfin-Adjoint) e otimização não linear em larga escala (Ipopt).'
+: 'A simple, complete and efficient implementation of structural topology optimization using only free and open-source software in every step of the algorithm: mesh generation (Gmsh), finite element modeling (FEniCS), automated adjoint sensitivity analysis (Dolfin-Adjoint) and large-scale nonlinear optimization (Ipopt).'
+Impressão 3D: 3D printing
+? Influência das propriedades de materiais de vedação metálicos no desempenho sob pressões extremas em sistemas flangeados de manifolds submarinos
+: Influence of metallic sealing material properties on performance under extreme pressures in flanged systems of subsea manifolds
+Infraestrutura: Infrastructure
+Iniciação Científica: Undergraduate research
+Iniciação Científica e TCC: Undergraduate research and thesis
+Iniciação Científica e TCC · FAPES / PIBITI / PIBIC: Undergraduate research and thesis · FAPES / PIBITI / PIBIC
+Iniciação Científica · FAPES: Undergraduate research · FAPES
+Iniciação Científica · FAPES / PIBIC: Undergraduate research · FAPES / PIBIC
+Iniciação Científica · FAPES / PIBITI: Undergraduate research · FAPES / PIBITI
+Iniciação científica, TCC, mestrado e doutorado: Undergraduate research (IC), undergraduate thesis (TCC), master's and PhD
+Instituto Federal do Espírito Santo: Federal Institute of Espírito Santo
+? Integração entre otimização topológica multiescala e manufatura aditiva (FDM e manufatura aditiva metálica) para concepção de componentes leves com células unitárias periódicas (estruturas lattice tipo Diamante/Octet e Cúbica) e metamateriais hierárquicos. Abrange atenuação passiva de vibrações em perfis estruturais metálicos (vigas I com alma celular), modelagem constitutiva elasto-plástica, análise da anisotropia induzida pelo processo de impressão 3D, condensação de zona de processo em análise multiescala FE² de compósitos e validação experimental em ensaios mecânicos e vibracionais.
+: Integration of multiscale topology optimization and additive manufacturing (FDM and metal additive manufacturing) to design lightweight components with periodic unit cells (Diamond/Octet and Cubic lattice structures) and hierarchical metamaterials. The work covers passive vibration attenuation in steel structural sections (I-beams with cellular webs), elasto-plastic constitutive modeling, analysis of the anisotropy induced by the 3D printing process, process-zone condensation in multiscale FE² analysis of composites, and experimental validation through mechanical and vibration tests.
+Inteligência Artificial Generativa: Generative AI
+Inteligência Artificial Generativa, Deep Learning, Automação CAD/CAE 3D e Realidade Virtual: Generative AI, Deep Learning, 3D CAD/CAE Automation and Virtual Reality
+Inteligência artificial: Artificial intelligence
+Interface em realidade virtual e avaliação pedagógica do suporte à visão espacial em engenharia: Virtual reality interface and pedagogical evaluation of support for spatial visualization in engineering
+? Investiga a aplicação de otimização topológica multiescala multiobjetivo restrita ao domínio da alma de vigas metálicas de perfil I (seção W250×44,8 em escala 0,5 com massa concentrada de 2 kg simulando máquina rotativa acoplada) para mitigação passiva de vibrações no ANSYS Workbench. O meio contínuo da alma é substituído por estruturas celulares periódicas de célula unitária cúbica (10 mm) com densidade graduada (0,1 a 0,9) sob restrição de 50% de fração de volume, buscando simultaneamente maximizar a primeira frequência natural de flexão vertical e minimizar a compliance estática. Em relação ao arranjo celular uniforme de mesma massa, a topologia multiescala otimizada formou diagonais tracionadas/comprimidas que reduziram a compliance estática em 57,24% (de 9,135×10⁻³ mJ para 3,907×10⁻³ mJ), elevaram a frequência natural fundamental em 15,61% (de 584,77 Hz para 676,03 Hz) e atenuaram em 32,72% a amplitude de deslocamento no pico de ressonância da Função de Resposta em Frequência (FRF).
+: Investigates multiscale, multi-objective topology optimization restricted to the web domain of steel I-beams (W250×44.8 section at 0.5 scale, with a 2 kg concentrated mass simulating a coupled rotating machine) for passive vibration mitigation in ANSYS Workbench. The continuous web is replaced by periodic cellular structures with a cubic unit cell (10 mm) and graded density (0.1 to 0.9) under a 50% volume fraction constraint, simultaneously maximizing the first vertical bending natural frequency and minimizing static compliance. Compared with a uniform cellular arrangement of the same mass, the optimized multiscale topology formed tension/compression diagonals that reduced static compliance by 57.24% (from 9.135×10⁻³ mJ to 3.907×10⁻³ mJ), raised the fundamental natural frequency by 15.61% (from 584.77 Hz to 676.03 Hz) and reduced the displacement amplitude at the resonance peak of the Frequency Response Function (FRF) by 32.72%.
+? Investiga a evolução microestrutural do aço ferramenta AISI D2 submetido a têmpera a 1040 °C e duplo revenimento convencional (2 h) e ultrarrápido (10 s e 1 min) entre 500 °C e 750 °C via dilatometria, difração de raios X (DRX), MEV-FEG e microdureza Vickers. Implementa uma abordagem computacional em Python assistida por IA para simular bidimensionalmente a cinética de nucleação, crescimento difusional (equação de Johnson-Mehl-Avrami-Kolmogorov) e dissolução parcial de bordas de carbonetos eutéticos e secundários durante o revenimento.
+: Investigates the microstructural evolution of AISI D2 tool steel quenched at 1040 °C and double tempered conventionally (2 h) and ultra-rapidly (10 s and 1 min) between 500 °C and 750 °C, using dilatometry, X-ray diffraction (XRD), FEG-SEM and Vickers microhardness. It implements an AI-assisted computational approach in Python to simulate in 2D the kinetics of nucleation, diffusional growth (Johnson-Mehl-Avrami-Kolmogorov equation) and partial edge dissolution of eutectic and secondary carbides during tempering.
+? Investigação de metodologias de otimização topológica (SIMP, filtros de Helmholtz, projeção de Heaviside e restrições de tensão/conectividade) aplicadas a estruturas tridimensionais e sistemas multicomponentes submetidos a carregamentos estáticos e harmônicos (minimização de compliance dinâmica e controle de autovalores). Inclui formulações de Otimização Topológica Baseada em Confiabilidade (RBTO) via Performance Measure Approach (PMA) e metamodelos (MOP/optiSLang) para ligas metálicas e compósitos anisotrópicos (CFRP/GFRP), bem como códigos abertos de alto desempenho em GPU (Python/Taichi e FEniCS/Dolfin-Adjoint/Ipopt) e modelos substitutos neurais generativos (3D U-Net com Flow Matching).
+: Investigation of topology optimization methods (SIMP, Helmholtz filters, Heaviside projection and stress/connectivity constraints) applied to three-dimensional structures and multi-component systems under static and harmonic loads (dynamic compliance minimization and eigenvalue control). This includes reliability-based topology optimization (RBTO) formulations using the Performance Measure Approach (PMA) and metamodels (MOP/optiSLang) for metallic alloys and anisotropic composites (CFRP/GFRP), as well as high-performance open-source GPU codes (Python/Taichi and FEniCS/Dolfin-Adjoint/Ipopt) and generative neural surrogate models (3D U-Net with Flow Matching).
+Início: Home
+Ipopt: Ipopt
+LabSC apresenta três trabalhos no MECSOL 2026: LabSC presents three papers at MECSOL 2026
+LabSC lança seu site: LabSC launches its website
+LabSC · Laboratório de Simulação Computacional — Ifes Aracruz: LabSC · Computational Simulation Laboratory — Ifes Aracruz
+? 'LabSC — Computational Simulation Laboratory at Ifes Aracruz Campus: topology optimization, finite elements, additive manufacturing and artificial intelligence applied to solid mechanics.'
+: 'LabSC — Computational Simulation Laboratory at Ifes Aracruz Campus: topology optimization, finite elements, additive manufacturing and artificial intelligence applied to solid mechanics.'
+? 'LabSC — Laboratório de Simulação Computacional do Ifes Campus Aracruz: otimização topológica 3D em GPU, elementos finitos, manufatura aditiva e inteligência artificial.'
+: 'LabSC — Computational Simulation Laboratory at Ifes Campus Aracruz: 3D topology optimization on GPU, finite elements, additive manufacturing and artificial intelligence.'
+LabSC — página inicial: LabSC — home page
+Laboratório Integrado de Simulação Computacional e Realidade Virtual: Integrated Laboratory of Computational Simulation and Virtual Reality
+Laboratório de Simulação Computacional: Computational Simulation Laboratory
+Latin American Journal of Solids and Structures (LAJSS), v. 20(6), p. 1–18 (e501): Latin American Journal of Solids and Structures (LAJSS), v. 20(6), p. 1–18 (e501)
+Latin American Journal of Solids and Structures (LAJSS), v. 23(1), p. e8637 (1–18): Latin American Journal of Solids and Structures (LAJSS), v. 23(1), p. e8637 (1–18)
+Liderança: Leadership
+Limpar filtros: Clear filters
+Linhas de pesquisa: Research areas
+Linhas de pesquisa e infraestrutura computacional do LabSC — Ifes Campus Aracruz.: Research areas and computational infrastructure of LabSC — Ifes Campus Aracruz.
+Links: Links
+Livro: Book
+Líder do grupo · Coordenador do LabSC: Group leader · LabSC coordinator
+MECSOL 2026 · inteligência artificial: MECSOL 2026 · artificial intelligence
+MEV-FEG / DRX / Dilatometria: FEG-SEM / XRD / Dilatometry
+MIT: MIT
+Mais %d publicações: '%d more publications'
+Mais 5 publicações: 5 more publications
+Manufatura Aditiva: Additive Manufacturing
+Manufatura Aditiva, Estruturas Lattice e Metamateriais Mecânicos: Additive Manufacturing, Lattice Structures and Mechanical Metamaterials
+Manufatura aditiva e lattices: Additive manufacturing and lattices
+Materiais e outros: Materials and other
+Mecânica computacional e otimização de sistemas multifísicos: Computational mechanics and optimization of multiphysics systems
+Menu: Menu
+? 'Mesmo caso e mesma GPU (RTX 3060): o método SIMP converge em 38,4 s após 919 iterações; a rede neural ajustada propõe o candidato em 0,041 s (sobreposição IoU 0,855, razão de rigidez 0,96). O resultado ainda passa por verificação em elementos finitos.'
+: 'Same case and same GPU (RTX 3060): the SIMP method converges in 38.4 s after 919 iterations; the fine-tuned neural network proposes the candidate in 0.041 s (IoU overlap 0.855, stiffness ratio 0.96). The result is still checked with finite elements.'
+Mestrado: Master's
+Mestrado (PROPEMM/Ifes): Master's (PROPEMM/Ifes)
+Mestrado Profissional: Professional master's
+Mestrado · PROPEMM/Ifes: Master's · PROPEMM/Ifes
+? Mestre em Tecnologias Sustentáveis e Engenheiro Mecânico, coordena o curso de Engenharia Mecânica do Ifes Campus Aracruz e colabora em projetos de estruturas metálicas e metodologia BIM.
+: MSc in Sustainable Technologies and mechanical engineer; coordinates the Mechanical Engineering program at Ifes Campus Aracruz and collaborates on steel structure projects and BIM methodology.
+Meta Quest 3 (VR): Meta Quest 3 (VR)
+? 'Metodologia e rotinas em Python que usam apenas pacotes livres: malhas 3D multicomponentes com subdomínios de conexão congelados (Gmsh/Meshio), solução elástica estática e elastodinâmica no domínio da frequência (FEniCS), sensibilidades por diferenciação automática adjunta (Dolfin-Adjoint) e otimização não linear de grande porte (Ipopt).'
+: 'Methodology and Python routines using only free packages: 3D multi-component meshes with frozen connection subdomains (Gmsh/Meshio), static elastic and frequency-domain elastodynamic solution (FEniCS), sensitivities by adjoint automatic differentiation (Dolfin-Adjoint) and large-scale nonlinear optimization (Ipopt).'
+Metodologia experimental e computacional para calibração DEM aplicada à estimativa de desgaste em chutes de transferência: Experimental and computational methodology for DEM calibration applied to wear estimation in transfer chutes
+? Mitigação de vibrações em vigas de perfil I e sistemas multicomponentes com otimização topológica multiescala e estruturas lattice
+: Vibration mitigation in I-beams and multi-component systems using multiscale topology optimization and lattice structures
+Modelagem paramétrica 3D e análise por elementos finitos integrada ao CAD.: 3D parametric modeling and CAD-integrated finite element analysis.
+? Modelagem termomecânica, cinética de transformação de fases assistida por IA, desgaste tribológico, soldagem, corrosão e visão computacional.
+: Thermomechanical modeling, AI-assisted phase transformation kinetics, tribological wear, welding, corrosion and computer vision.
+Modelo numérico para predição da taxa de corrosão por ácido clorídrico em aço microligado: Numerical model for predicting the hydrochloric acid corrosion rate of microalloyed steel
+? Modelo reduzido exato na discretização por condensação da zona de processo para análise multiescala FE² de materiais compósitos considerando descolamento fibra-matriz e plasticidade da matriz, acompanhado de código e dados abertos.
+: A discretization-exact reduced model based on process-zone condensation for FE² multiscale analysis of composite materials considering fibre-matrix debonding and matrix plasticity, with open code and data.
+Modelos de aprendizado profundo (3D U-Net com Flow Matching) para gerar topologias.: Deep learning models (3D U-Net with Flow Matching) for generating topologies.
+? Modelos neurais generativos 3D, geração automática de projetos mecânicos paramétricos guiada por LLMs, realidade virtual e transformação digital.
+: 3D generative neural models, LLM-guided automatic generation of parametric mechanical designs, virtual reality and digital transformation.
+Monitoramento de elementos de aço por processamento de imagem e hierarquia de modelos numéricos: Monitoring of steel members using image processing and a hierarchy of numerical models
+Máquina Universal de Ensaios EMIC: EMIC universal testing machine
+Método dos Elementos Discretos (DEM) para estimar desgaste em equipamentos.: Discrete element method (DEM) for estimating wear in equipment.
+Métodos Computacionais em Mecânica dos Sólidos: Computational Methods in Solid Mechanics
+? Na mesma RTX 3060, o SIMP converge em 38,4 s; a rede neural ajustada propõe a peça em 0,041 s, depois verificada por elementos finitos.
+: On the same RTX 3060, SIMP converges in 38.4 s; the fine-tuned neural network proposes the part in 0.041 s, which is then verified by finite elements.
+? Na placa com furo, o descolamento começa junto à borda. Na malha de referência, a zona plástica alcança cerca de 13 µm a partir dessa borda; sua extensão varia com a malha e o carregamento. Os pontos que precisam de uma zona maior são promovidos automaticamente.
+: In the plate with a hole, debonding starts near the edge. On the reference mesh, the plastic zone extends about 13 µm from that edge; its extent varies with the mesh and the loading. Points that need a larger zone are promoted automatically.
+Nenhuma publicação corresponde aos filtros escolhidos.: No publications match the selected filters.
+Nesta página: On this page
+No desafio de projeto da GE, a versão em titânio para o requisito R4 usa 16,7 % do volume da peça original.: In the GE design challenge, the titanium version for requirement R4 uses 16.7% of the volume of the original part.
+Notícias: News
+Novidades do grupo: Group news
+O grupo: The group
+O grupo Métodos Computacionais em Mecânica dos Sólidos passa a ter um endereço próprio na web.: The Computational Methods in Solid Mechanics group now has its own web address.
+? 'O mesmo núcleo do TOF3D resolve peças com 33,5 milhões de elementos numa única GPU de 12 GB: no vídeo, seis desenhos do artigo, cada um com 300 iterações. No simulador, é possível definir cargas e restrições de fabricação, gerar um relatório em PDF e exportar a geometria em STL.'
+: 'The same TOF3D core solves parts with 33.5 million elements on a single 12 GB GPU: the video shows six designs from the paper, each with 300 iterations. In the simulator, you can define loads and manufacturing constraints, generate a PDF report and export the geometry as STL.'
+O modelo reduzido dá a mesma resposta da célula completa e foi 3,3 vezes mais rápido nas trajetórias 2D estudadas.: The reduced model gives the same response as the full cell and was 3.3 times faster on the 2D load paths studied.
+? O pacote em Python/Taichi faz otimização topológica 3D em precisão simples em placas de vídeo comuns e está disponível no Zenodo e no arXiv.
+: The Python/Taichi package performs 3D topology optimization in single precision on consumer GPUs and is available on Zenodo and arXiv.
+O que investigamos: What we investigate
+O que o grupo produziu recentemente: Recent work from the group
+ORCID de %s: ORCID of %s
+ORCID de Rafael Marin Ferro: ORCID of Rafael Marin Ferro
+ORCID de Renato Pavanello: ORCID of Renato Pavanello
+Oportunidades: Opportunities
+Orientação do Prof. Dr. Rafael Marin Ferro: Supervised by Prof. Dr. Rafael Marin Ferro
+Otimização 3D: 3D optimization
+Otimização Topológica Estrutural: Structural Topology Optimization
+Otimização Topológica Estrutural, Multicomponente e Baseada em Confiabilidade (RBTO): Structural, Multi-Component and Reliability-Based Topology Optimization (RBTO)
+Otimização de estruturas e dinâmica dos sólidos: Structural optimization and solid dynamics
+Otimização topológica: Topology optimization
+Otimização topológica 3D estática e dinâmica de sistemas multicomponentes (FEniCS): Static and dynamic 3D topology optimization of multi-component systems (FEniCS)
+Otimização topológica baseada em confiabilidade (RBTO) acelerada por inteligência artificial: AI-accelerated reliability-based topology optimization (RBTO)
+Otimização topológica baseada em confiabilidade (RBTO) de suportes em ligas metálicas e compósitos anisotrópicos: Reliability-based topology optimization (RBTO) of brackets in metal alloys and anisotropic composites
+? Otimização topológica concorrente multiescala de estruturas poliméricas monomateriais para desempenho multifuncional em desgaste e impacto
+: Concurrent multiscale topology optimization of single-material polymer structures for multifunctional wear and impact performance
+Otimização topológica de estruturas multicomponentes e metamateriais hierárquicos e montáveis para absorção de vibrações: Topology optimization of multi-component structures and hierarchical, assemblable metamaterials for vibration absorption
+? Otimização topológica multiobjetivo de estrutura-material com apoio de modelos preditivos de inteligência artificial (Flow Matching 3D U-Net) e homogeneização multiescala FE²
+: Multi-objective structure-material topology optimization supported by AI predictive models (Flow Matching 3D U-Net) and FE² multiscale homogenization
+PROPEMM — Ifes Campus Vitória: PROPEMM — Ifes Campus Vitória
+Palavras-chave: Keywords
+Parceiros e fomento: Partners and funding
+Participe: Join us
+Patente: Patent
+Pausar vídeo: Pause video
+Periódicos: Journals
+Pesquisa: Research
+Pesquisador: Researcher
+Pesquisador colaborador sênior · LTM/UNICAMP: Senior collaborating researcher · LTM/UNICAMP
+Pesquisador colaborador · Coordenador do curso de Engenharia Mecânica: Collaborating researcher · Coordinator of the Mechanical Engineering program
+Pesquisador colaborador · Ifes Vitória / PROPEMM: Collaborating researcher · Ifes Vitória / PROPEMM
+Pesquisador · Projeto CNPq Universal: Researcher · CNPq Universal project
+Pesquisador · Tecnologia da Informação e Computação Aplicada: Researcher · Information Technology and Applied Computing
+Pesquisadores: Researchers
+? Pesquisadores do grupo apresentaram três trabalhos completos no 10º Simpósio Internacional de Mecânica dos Sólidos, em São José dos Campos (SP).
+: Researchers from the group presented three full papers at the 10th International Symposium on Solid Mechanics in São José dos Campos (SP).
+Pesquisadores, estudantes de pós-graduação, graduação e egressos do LabSC — Ifes Campus Aracruz.: Researchers, graduate students, undergraduates and alumni of LabSC — Ifes Campus Aracruz.
+? 'Pesquisamos mecânica computacional dos sólidos: otimização topológica, manufatura aditiva e metamateriais, inteligência artificial, elementos finitos e dinâmica estrutural, do modelo numérico à peça impressa e ensaiada.'
+: 'We research computational solid mechanics: topology optimization, additive manufacturing and metamaterials, artificial intelligence, finite elements and structural dynamics, from the numerical model to the printed and tested part.'
+Pessoas: People
+Peça original: Original part
+Placa com furo: Plate with a hole
+? Plataforma aberta para solução de EDPs por elementos finitos, em Python; usada com Dolfin-Adjoint e Ipopt na otimização topológica.
+: Open platform for solving PDEs with finite elements in Python; used with Dolfin-Adjoint and Ipopt for topology optimization.
+'Ponte em tempo real: SIMP em Taichi contra a rede neural': 'Bridge in real time: SIMP in Taichi versus the neural network'
+'Ponte em tempo real: SIMP em Taichi e rede neural ajustada na mesma RTX 3060 · MECSOL 2026': 'Bridge in real time: SIMP in Taichi and fine-tuned neural network on the same RTX 3060 · MECSOL 2026'
+Ponte otimizada pelo SIMP e pela rede neural, lado a lado: Bridge optimized by SIMP and by the neural network, side by side
+Preparação de peças para impressão 3D (manufatura aditiva).: Preparation of parts for 3D printing (additive manufacturing).
+Preprint: Preprint
+Preprint & Repositório de Código/Dados: Preprint & Code/Data Repository
+Preprint no arXiv: Preprint on arXiv
+Preprints: Preprints
+Principal: Main
+? Proceedings of the 10th International Symposium on Solid Mechanics (MECSOL 2026), São José dos Campos – SP (Artigo MEC26-0143)
+: Proceedings of the 10th International Symposium on Solid Mechanics (MECSOL 2026), São José dos Campos – SP (Paper MEC26-0143)
+? Proceedings of the 10th International Symposium on Solid Mechanics (MECSOL 2026), São José dos Campos – SP (Artigo MSL-2026-0001)
+: Proceedings of the 10th International Symposium on Solid Mechanics (MECSOL 2026), São José dos Campos – SP (Paper MSL-2026-0001)
+? Proceedings of the 10th International Symposium on Solid Mechanics (MECSOL 2026), São José dos Campos – SP (Artigo MSL-2026-0138)
+: Proceedings of the 10th International Symposium on Solid Mechanics (MECSOL 2026), São José dos Campos – SP (Paper MSL-2026-0138)
+? Proceedings of the 28th ABCM International Congress of Mechanical Engineering (COBEM 2025), Curitiba – PR (Artigo COB-2025-0090)
+: Proceedings of the 28th ABCM International Congress of Mechanical Engineering (COBEM 2025), Curitiba – PR (Paper COB-2025-0090)
+? Proceedings of the 28th ABCM International Congress of Mechanical Engineering (COBEM 2025), Curitiba – PR (Artigo COB-2025-0757)
+: Proceedings of the 28th ABCM International Congress of Mechanical Engineering (COBEM 2025), Curitiba – PR (Paper COB-2025-0757)
+? Proceedings of the 28th ABCM International Congress of Mechanical Engineering (COBEM 2025), Curitiba – PR (Artigo COB-2025-1826)
+: Proceedings of the 28th ABCM International Congress of Mechanical Engineering (COBEM 2025), Curitiba – PR (Paper COB-2025-1826)
+Proceedings of the 8th International Symposium on Solid Mechanics (MECSOL 2022), Campinas – SP: Proceedings of the 8th International Symposium on Solid Mechanics (MECSOL 2022), Campinas – SP
+Proceedings of the 9th International Symposium on Solid Mechanics (MECSOL 2024), Florianópolis – SC: Proceedings of the 9th International Symposium on Solid Mechanics (MECSOL 2024), Florianópolis – SC
+Proceedings of the XIII Congresso Nacional de Engenharia Mecânica (CONEM 2026): Proceedings of the XIII Congresso Nacional de Engenharia Mecânica (CONEM 2026)
+Proceedings of the XIII Congresso Nacional de Engenharia Mecânica (CONEM 2026), São Luís – MA (Artigo CONEM2026-1257): Proceedings of the XIII Congresso Nacional de Engenharia Mecânica (CONEM 2026), São Luís – MA (Paper CONEM2026-1257)
+Proceedings of the XLVI Ibero-Latin-American Congress on Computational Methods in Engineering (CILAMCE 2025), Vitória – ES: Proceedings of the XLVI Ibero-Latin-American Congress on Computational Methods in Engineering (CILAMCE 2025), Vitória – ES
+Proceedings of the XXVIII Encontro Nacional de Modelagem Computacional (ENMC 2025), Montes Claros – MG: Proceedings of the XXVIII Encontro Nacional de Modelagem Computacional (ENMC 2025), Montes Claros – MG
+? Professor Titular do Departamento de Mecânica Computacional da FEM/UNICAMP e coordenador do Laboratório de Otimização Topológica e Análise Multifísica (LTM). Doutor pelo INSA de Lyon (1991), especialista em mecânica dos sólidos computacional, elementos finitos e otimização topológica de sistemas multifísicos e dinâmicos.
+: Full Professor in the Department of Computational Mechanics at FEM/UNICAMP and coordinator of the Laboratory of Topology Optimization and Multiphysics Analysis (LTM). PhD from INSA Lyon (1991); specialist in computational solid mechanics, finite elements and topology optimization of multiphysics and dynamic systems.
+? Professor de Engenharia Mecânica no Ifes Campus Aracruz e doutorando na UNICAMP. Atua em tratamentos térmicos de aços ferramenta (AISI D2), caracterização microestrutural, tribologia e simulação de transformações de fases com apoio de inteligência artificial.
+: Professor of Mechanical Engineering at Ifes Campus Aracruz and PhD candidate at UNICAMP. Works on heat treatment of tool steels (AISI D2), microstructural characterization, tribology and AI-assisted simulation of phase transformations.
+? Projeto multiescala, simulação não linear e validação experimental de estruturas celulares e metamateriais impressos em 3D para absorver vibrações e reduzir massa.
+: Multiscale design, nonlinear simulation and experimental validation of 3D-printed cellular structures and metamaterials for vibration absorption and mass reduction.
+Projetos: Projects
+Projetos do grupo: Group projects
+? Proposta de fluxo automatizado para geração de modelos mecânicos paramétricos 3D a partir de especificações em linguagem natural utilizando modelos de Inteligência Artificial Generativa (LLMs) integrados a ferramentas open-source de CAD e malha (FreeCAD e Gmsh).
+: Proposes an automated workflow for generating parametric 3D mechanical models from natural-language specifications using generative AI models (LLMs) integrated with open-source CAD and meshing tools (FreeCAD and Gmsh).
+? Propõe um método sequencial inovador para otimização topológica de sistemas estruturais multicomponentes 3D com ferramentas open-source, no qual cada componente é otimizado sequencialmente incorporando a resposta estrutural atualizada dos subdomínios adjacentes e elementos de conexão.
+: Proposes a novel sequential method for topology optimization of 3D multi-component structural systems with open-source tools, in which each component is optimized in turn, incorporating the updated structural response of the adjacent subdomains and connecting elements.
+PrusaSlicer: PrusaSlicer
+Próxima imagem: Next image
+Publicações: Publications
+Publicações desta linha (%d): Publications in this area (%d)
+Publicações desta linha (10): Publications in this area (10)
+Publicações desta linha (3): Publications in this area (3)
+Publicações desta linha (4): Publications in this area (4)
+Publicações desta linha (5): Publications in this area (5)
+Publicações recentes: Recent publications
+Pular para o conteúdo: Skip to content
+PyTorch / 3D U-Net / Flow Matching: PyTorch / 3D U-Net / Flow Matching
+Python (NumPy, Matplotlib): Python (NumPy, Matplotlib)
+Python / Taichi / CuPy (GPU): Python / Taichi / CuPy (GPU)
+Python, NumPy e SciPy, licença MIT, com os modelos de referência do Ansys para conferência.: Python, NumPy and SciPy, MIT license, with the Ansys reference models for verification.
+Página: Page
+Pós-graduação: Graduate program
+Pós-graduação|estudantes: Graduate students
+Realidade virtual para ensino e visualização espacial em engenharia.: Virtual reality for engineering teaching and spatial visualization.
+Requisito R2: Requirement R2
+Requisito R4: Requirement R4
+? Responsável pela Coordenadoria de Tecnologia da Informação do Ifes Campus Aracruz e pesquisador em Computação Aplicada (PPCOMP/Ifes), atua em infraestrutura computacional e desenvolvimento tecnológico de apoio às pesquisas de simulação e inteligência artificial do laboratório.
+: Head of the Information Technology Office at Ifes Campus Aracruz and researcher in Applied Computing (PPCOMP/Ifes); works on computing infrastructure and technology development supporting the lab's simulation and AI research.
+Resultados: Results
+Resultados em destaque: Featured results
+Resultados publicados: Published results
+Resumo: Abstract
+Saiba mais: Learn more
+Seis peças otimizadas pelo TOF3D com 33,5 milhões de elementos, girando em 3D: Six parts optimized by TOF3D with 33.5 million elements, rotating in 3D
+? 'Sem treinamento e sem aproximação: enquanto a matriz fora da zona continua elástica, o modelo reduzido dá a mesma resposta da célula completa. O ganho depende do tamanho da zona; em vidro/epóxi o reduzido levou mais tempo no caso estudado.'
+: 'No training and no approximation: as long as the matrix outside the zone remains elastic, the reduced model gives the same response as the full cell. The speed-up depends on the zone size; for glass/epoxy the reduced model took longer in the case studied.'
+Sensores de Vibração / MCM: Vibration sensors / MCM
+Simular só a zona em volta da fibra: Simulating only the zone around the fibre
+'Simulator TOF3D: suporte de titânio com três casos de carga': 'Simulator TOF3D: titanium bracket with three load cases'
+Simulação e otimização para projetar peças mais leves: Simulation and optimization for designing lighter parts
+Simulação em Python da nucleação e dissolução de carbonetos durante o revenimento do aço AISI D2.: Python simulation of carbide nucleation and dissolution during tempering of AISI D2 steel.
+Simulação estrutural, modal e harmônica, estruturas lattice e otimização baseada em confiabilidade.: Structural, modal and harmonic simulation, lattice structures and reliability-based optimization.
+Site: Website
+Site de %s: Website of %s
+Site de Renato Pavanello: Website of Renato Pavanello
+Sobre: About
+Software: Software
+? Softwares e equipamentos usados nas atividades de pesquisa e desenvolvimento do grupo. Sempre que possível, priorizamos ferramentas abertas — veja nossos <a href="%s">códigos abertos</a>.
+: Software and equipment used in the group's research and development activities. Whenever possible, we favor open tools — see our <a href="%s">open-source code</a>.
+Strap / mCalc3D: Strap / mCalc3D
+Suporte de içamento (%s, %s), vista em perspectiva: Lifting bracket (%s, %s), perspective view
+Suporte de içamento (%s, %s), vista superior oposta: Lifting bracket (%s, %s), opposite top view
+Suporte de içamento de motor a jato (desafio GE) otimizado com o TOF3D · Ti-6Al-4V, 16,7 % do volume original: Jet engine lifting bracket (GE challenge) optimized with TOF3D · Ti-6Al-4V, 16.7% of the original volume
+Suporte de içamento otimizado em titânio: Titanium lifting bracket after optimization
+TCC: Undergraduate thesis
+'TOF3D em grande escala: seis peças com 33,5 milhões de elementos': 'TOF3D at large scale: six parts with 33.5 million elements'
+TOF3D · código aberto: TOF3D · open source
+TOF3D — otimização topológica 3D em GPU com Python/Taichi: TOF3D — 3D topology optimization on the GPU with Python/Taichi
+'TOF3D: viga com preenchimento poroso (infill) em GPU': 'TOF3D: beam with porous infill on the GPU'
+? 'TOF3D: viga em balanço com projeção única (azul) e formulação robusta (laranja). Figura 3 do preprint de Pedrini, Andrade e Ferro (2026), CC BY 4.0.'
+: 'TOF3D: cantilever beam with single projection (blue) and robust formulation (orange). Figure 3 of the preprint by Pedrini, Andrade and Ferro (2026), CC BY 4.0.'
+Taichi / CuPy: Taichi / CuPy
+Tese: PhD thesis
+Ti-6Al-4V: Ti-6Al-4V
+Todas as %d publicações: All %d publications
+Todas as linhas: All research areas
+Todas as notícias: All news
+Todos: All
+Todos os resultados: All results
+Topologias 3D otimizadas de uma viga em balanço multicomponente sob carga estática e excitações de 25,5 Hz e 35,5 Hz.: Optimized 3D topologies of a multi-component cantilever beam under static load and excitations at 25.5 Hz and 35.5 Hz.
+Trabalho em congresso: Conference paper
+Tratamentos térmicos e microestrutura dos aços: Heat treatments and microstructure of steels
+? Um modelo independente no Ansys, com 385 fibras resolvidas e 2,6 milhões de equações, concorda com o FE² reduzido em cerca de 0,6 % na reação da placa.
+: An independent Ansys model, with 385 resolved fibres and 2.6 million equations, agrees with the reduced FE² to within about 0.6% in the plate reaction.
+Um suporte de motor a jato com um sexto do material: A jet engine bracket with one sixth of the material
+Uma ponte proposta em 0,041 s: A bridge proposed in 0.041 s
+Unicamp · Faculdade de Engenharia Mecânica: Unicamp · Faculdade de Engenharia Mecânica
+Veja como entrar em contato para desenvolver uma pesquisa de graduação ou consultar os editais da pós-graduação.: Find out how to get in touch to carry out undergraduate research, or check the graduate program calls for applications.
+Ver com resumos e figuras: View with abstracts and figures
+Ver resultados: See results
+Viga 3D com preenchimento poroso otimizada pelo código aberto TOF3D em GPU.: 3D beam with porous infill optimized on GPU by the open-source code TOF3D.
+Viga 3D otimizada com preenchimento poroso (infill) calculada em GPU pelo TOF3D.: Optimized 3D beam with porous infill computed on GPU by TOF3D.
+? Viga com núcleo lattice otimizado, impressa em 3D e ensaiada em flexão · Bastos Junior, Abreu, Andrade e Ferro, CILAMCE 2025
+: Beam with an optimized lattice core, 3D printed and tested in bending · Bastos Junior, Abreu, Andrade and Ferro, CILAMCE 2025
+? 'Viga em balanço 3D (32³ elementos, 20 % do volume): referência SIMP em GPU e candidato gerado pela rede neural em cerca de 0,38 s · MECSOL 2026'
+: '3D cantilever beam (32³ elements, 20% of the volume): GPU SIMP reference and candidate generated by the neural network in about 0.38 s · MECSOL 2026'
+? 'Viga em balanço 3D com 20 % do volume: referência SIMP em GPU (à esquerda) e candidato gerado pela rede neural (à direita), do artigo do MECSOL 2026.'
+: '3D cantilever beam at 20% volume: SIMP reference on GPU (left) and candidate generated by the neural network (right), from the MECSOL 2026 paper.'
+? Vigas em balanço (com e sem preenchimento poroso) e inversores de deslocamento, cada um numa grade de 512 × 256 × 256 elementos, 300 iterações numa única RTX 3060 de 12 GB, entre 78 e 309 minutos por peça. A curva no canto mostra a convergência de cada otimização.
+: Cantilever beams (with and without porous infill) and displacement inverters, each on a 512 × 256 × 256 element grid, 300 iterations on a single 12 GB RTX 3060, between 78 and 309 minutes per part. The curve in the corner shows the convergence of each optimization.
+Vista em perspectiva: Perspective view
+Vista oposta: Opposite view
+Visualizador de imagem: Image viewer
+Várias fibras: Multiple fibres
+Vídeo de destaque, sem som: Featured video, no sound
+Vídeos: Videos
+arXiv Preprint / Zenodo Open-Source Repository: arXiv Preprint / Zenodo Open-Source Repository
+até 10⁻¹¹: down to 10⁻¹¹
+concluído em 2026: completed in 2026
+códigos abertos: open-source codes
+desafio GE · Ti-6Al-4V: GE challenge · Ti-6Al-4V
+desde %v: since %v
+diferença para o Ansys: difference from Ansys
+doutores: PhDs
+e: and
+estudantes: students
+figura: figure
+figuras: figures
+ganho nas trajetórias 2D, sem preparação e verificações: speed-up on the 2D paths, excluding setup and checks
+'hoje:': 'now:'
+igual à célula completa: equal to the full cell
+massa estimada: estimated mass
+multiescala: multiscale
+no grupo desde %v: in the group since %v
+nove trajetórias: nine paths
+pesquisadores: researchers
+placa com 385 fibras: plate with 385 fibres
+ponte em 0,04 s: bridge in 0.04 s
+publicações: publications
+suporte GE em titânio: GE bracket in titanium
+tempo de cálculo: computation time
+viga lattice ensaiada: tested lattice beam
+volume do domínio: domain volume
+zona de processo: process zone

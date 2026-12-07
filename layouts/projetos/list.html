@@ -1,25 +1,20 @@
 {{ define "main" }}
-{{ partial "page-head.html" . }}
-<section class="section section--top">
-  <div class="wrap">
-    {{ with .Content }}<div class="prose prose--page">{{ . }}</div>{{ end }}
-    {{ with site.Data.projetos }}
-    <ol class="cards">
-      {{ range . }}
-      <li class="card">
-        <p class="card__kicker"><span>{{ .periodo }}</span>{{ with .financiador }}<span>{{ . }}</span>{{ end }}</p>
-        <h2 class="card__title">{{ .titulo }}</h2>
-        <p class="card__text">{{ .resumo }}</p>
-        <dl class="card__meta">
-          {{ with .coordenador }}<div><dt>Coordenação</dt><dd>{{ . }}</dd></div>{{ end }}
-          {{ with .integrantes }}<div><dt>Equipe</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
-        </dl>
-      </li>
-      {{ end }}
-    </ol>
-    {{ else }}
-    <p class="empty">Os projetos do grupo serão listados aqui em breve.</p>
-    {{ end }}
-  </div>
-</section>
+{{- $d := site.Data.projetos -}}
+{{ partial "pagehead.html" . }}
+<section class="secao secao--top"><div class="wrap">
+{{- range $i, $grupo := slice (slice "andamento" "Em andamento" "ativo") (slice "concluido" "Projetos concluídos" "fim") }}
+{{- $lista := where $d.projetos "situacao" (index $grupo 0) }}
+{{- with $lista }}
+<h2 class="sub{{ if eq $i 0 }} sub--primeiro{{ end }}">{{ partial "t.html" (index $grupo 1) }}</h2><ol class="projs">
+{{- range . }}
+<li class="proj proj--{{ index $grupo 2 }}"><p class="proj__kicker"><span class="estado">{{ partial "t.html" (cond (eq .situacao "andamento") "Em andamento" "Concluído") }}</span><span>{{ .periodo }}</span><span>{{ .financiador }}</span></p>
+<h3>{{ .titulo }}</h3><p>{{ .resumo }}</p><dl><div><dt>{{ partial "t.html" "Coordenação" }}</dt><dd>{{ .coordenador }}</dd></div>{{ with .integrantes }}<div><dt>{{ partial "t.html" "Equipe" }}</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}</dl></li>
+{{- end }}</ol>
+{{- end }}
+{{- if and (eq $i 0) $d.planos }}
+<h2 class="sub">{{ $d.planos_titulo }} <small>{{ partial "t.html" "iniciação científica" }}</small></h2><ol class="planos">
+{{- range $d.planos }}<li class="plano"><p class="proj__kicker"><span>{{ .periodo }}</span><span>{{ .financiador }}</span></p><h3>{{ .titulo }}</h3><p class="plano__quem">{{ .estudante }} · {{ partial "t.html" "orientação do" }} {{ .orientacao | default site.Data.grupo.lider }}</p></li>{{ end }}</ol>
+{{- end }}
+{{- end }}
+</div></section>
 {{ end }}

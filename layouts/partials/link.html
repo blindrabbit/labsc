@@ -1,0 +1,5 @@
+{{- /* Link para uma seção ("" = início) no idioma atual; seções sem versão em inglês apontam para o português. */ -}}
+{{- $sec := . -}}
+{{- $base := cond (eq $sec "") "/" (printf "/%s/" $sec) -}}
+{{- if and (eq site.Language.Lang "en") (in site.Params.paginasEN $sec) }}{{ $base = printf "/en%s" $base }}{{ end -}}
+{{- return $base -}}

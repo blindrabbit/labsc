@@ -1,0 +1,4 @@
+{{- $m := partialCached "membros.html" . "membros" -}}
+{{- $out := slice -}}
+{{- range . }}{{ if in $m . }}{{ $out = $out | append (printf "<b>%s</b>" (htmlEscape .)) }}{{ else }}{{ $out = $out | append (htmlEscape .) }}{{ end }}{{ end -}}
+{{- return (delimit $out ", " | safeHTML) -}}

@@ -1,0 +1,6 @@
+{{- /* "Antônio Cusini" → "perfil-antonio-cusini" (sem acentos, como no protótipo) */ -}}
+{{- $s := lower . -}}
+{{- range slice (slice "[áàâãä]" "a") (slice "[éèêë]" "e") (slice "[íìîï]" "i") (slice "[óòôõö]" "o") (slice "[úùûü]" "u") (slice "ç" "c") (slice "ñ" "n") -}}
+{{- $s = replaceRE (index . 0) (index . 1) $s -}}
+{{- end -}}
+{{- return (printf "perfil-%s" (delimit (split (replaceRE `\s+` " " (strings.TrimSpace $s)) " ") "-")) -}}

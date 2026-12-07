@@ -1,0 +1,6 @@
+{{- /* publicações de uma linha, da mais recente para a mais antiga */ -}}
+{{- $lin := . -}}
+{{- $ps := slice -}}
+{{- range site.Data.publicacoes }}{{ if or (in ($lin.publicacoes | default slice) .id) (eq .linha $lin.id) }}{{ $ps = $ps | append . }}{{ end }}{{ end -}}
+{{- $ps = sort (sort $ps "titulo") "ano" "desc" -}}
+{{- return $ps -}}

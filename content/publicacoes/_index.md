@@ -1,5 +1,5 @@
 ---
 title: "Publicações"
-description: "Artigos, trabalhos em congresso, dissertações, teses e TCCs do LabSC."
-lead: "Produção científica e técnica do grupo."
+description: "Artigos em periódicos, trabalhos em congressos e preprints publicados pelo LabSC."
+lead: "Consulte artigos, trabalhos de congresso e preprints. Use a busca ou filtre por tema e tipo de publicação. Os integrantes do grupo aparecem em negrito."
 ---

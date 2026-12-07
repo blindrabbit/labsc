@@ -1,0 +1,8 @@
+{{- $c := .c -}}
+{{- $rel := slice -}}{{ range ($c.publicacoes | default slice) }}{{ $id := . }}{{ range where site.Data.publicacoes "id" $id }}{{ $rel = $rel | append . }}{{ end }}{{ end -}}
+<article class="codigo{{ if .destaque }} codigo--destaque{{ end }}" id="{{ $c.id }}">
+<p class="codigo__meta"><span>{{ partial "t.html" (string $c.licenca) }}</span><span>{{ $c.ano }}</span><span>{{ $c.linguagem }}</span></p>
+<h3>{{ partial "t.html" $c.nome }}</h3><p class="codigo__aut">{{ partial "autores.html" $c.autores }}</p>
+<p class="codigo__desc">{{ partial "t.html" $c.descricao }}</p>
+{{- with $rel }}<p class="codigo__pubs"><b>{{ partial "t.html" (cond (eq (len .) 1) "Artigo" "Artigos") }}:</b> {{ range $i, $p := . }}{{ if $i }}; {{ end }}<a href="{{ partial "link.html" "publicacoes" }}#{{ $p.id }}">{{ $p.titulo }}</a> ({{ $p.ano }}){{ end }}</p>{{ end }}
+<div class="acoes">{{ range $c.links }}<a class="btn btn--ghost" href="{{ .url }}" target="_blank" rel="noopener">{{ partial "t.html" .rotulo }} ↗</a>{{ end }}{{ if eq (len $rel) 1 }}<button type="button" class="btn btn--ghost" data-bib="{{ partial "bibtex.html" (index $rel 0) }}">{{ partial "t.html" "Copiar BibTeX" }}</button>{{ end }}</div></article>

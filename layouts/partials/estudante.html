@@ -1,0 +1,5 @@
+{{- $p := . -}}
+{{- $ini := slice -}}{{ range split $p.nome " " }}{{ if and . (not (in (slice "da" "de" "do" "dos" "das") (lower .))) (eq (substr . 0 1) (upper (substr . 0 1))) }}{{ $ini = $ini | append (substr . 0 1) }}{{ end }}{{ end -}}
+<li class="pessoa"><span class="avatar avatar--sm" aria-hidden="true">{{ if gt (len $ini) 1 }}{{ index $ini 0 }}{{ index $ini (sub (len $ini) 1) }}{{ else }}{{ substr $p.nome 0 2 }}{{ end }}</span><div class="pessoa__body">
+<h3>{{ $p.nome }}</h3><p class="pessoa__papel">{{ partial "t.html" ($p.nivel | default "") }}{{ with $p.desde }} · {{ printf (partial "t.html" "desde %v") . }}{{ end }}</p>
+<p class="pessoa__tema">{{ partial "t.html" ($p.tema | default "") }}</p>{{ with $p.orientacao }}<p class="pessoa__inst">{{ partial "t.html" . }}</p>{{ end }}</div></li>

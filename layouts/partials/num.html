@@ -1,0 +1,4 @@
+{{- /* Na versão em inglês, troca a vírgula decimal por ponto (16,7 → 16.7). */ -}}
+{{- $s := string . -}}
+{{- if eq site.Language.Lang "en" }}{{ $s = replaceRE `(\d),(\d)` "${1}.${2}" $s }}{{ end -}}
+{{- return $s -}}

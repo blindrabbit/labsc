@@ -1,0 +1,3 @@
+{{- $l := .l -}}
+<a class="linha" href="{{ partial "link.html" "pesquisa" }}#{{ $l.id }}"><div class="linha__img"><img src="{{ partial "img.html" $l.imagem }}" alt="{{ partial "t.html" ($l.imagem_alt | default $l.titulo) }}" loading="lazy" decoding="async"></div>
+<div class="linha__body"><span class="linha__n">{{ printf "%02d" .n }}</span><h3>{{ partial "t.html" $l.titulo }}</h3><p>{{ partial "t.html" $l.resumo }}</p></div></a>

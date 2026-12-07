@@ -1,0 +1,6 @@
+{{- /* ids das linhas de uma publicação: o campo "linha" mais as linhas que a listam em data/linhas.yaml */ -}}
+{{- $p := . -}}
+{{- $l := slice -}}
+{{- with $p.linha }}{{ $l = $l | append . }}{{ end -}}
+{{- range site.Data.linhas }}{{ if and (in (.publicacoes | default slice) $p.id) (not (in $l .id)) }}{{ $l = $l | append .id }}{{ end }}{{ end -}}
+{{- return (sort $l) -}}

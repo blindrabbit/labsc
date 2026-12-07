@@ -1,31 +1,11 @@
 {{ define "main" }}
-{{ partial "page-head.html" . }}
-{{ $p := site.Data.pessoas }}
-{{ $pos := slice }}{{ $grad := slice }}
-{{ range $p.estudantes }}{{ if or (hasPrefix .nivel "Doutorado") (hasPrefix .nivel "Mestrado") }}{{ $pos = $pos | append . }}{{ else }}{{ $grad = $grad | append . }}{{ end }}{{ end }}
-<section class="section section--top">
-  <div class="wrap">
-    <nav class="jump" aria-label="Nesta página">
-      <a href="#pesquisadores">Pesquisadores <span>{{ len $p.pesquisadores }}</span></a>
-      {{ with $pos }}<a href="#pos">Pós-graduação <span>{{ len . }}</span></a>{{ end }}
-      {{ with $grad }}<a href="#graduacao">Graduação <span>{{ len . }}</span></a>{{ end }}
-      {{ with $p.egressos }}<a href="#egressos">Egressos <span>{{ len . }}</span></a>{{ end }}
-    </nav>
-    <h2 class="subhead subhead--first" id="pesquisadores">Pesquisadores</h2>
-    <ul class="people">{{ range $p.pesquisadores }}{{ partial "person.html" . }}{{ end }}</ul>
-    {{ with $pos }}
-    <h2 class="subhead" id="pos">Estudantes de pós-graduação</h2>
-    <ul class="people people--students">{{ range . }}{{ partial "student.html" . }}{{ end }}</ul>
-    {{ end }}
-    {{ with $grad }}
-    <h2 class="subhead" id="graduacao">Estudantes de graduação</h2>
-    <p class="muted subnote">Engenharia Mecânica — Ifes Campus Aracruz</p>
-    <ul class="people people--students">{{ range . }}{{ partial "student.html" . }}{{ end }}</ul>
-    {{ end }}
-    {{ with $p.egressos }}
-    <h2 class="subhead" id="egressos">Egressos e ex-integrantes</h2>
-    <ul class="alumni">{{ range . }}<li><strong>{{ .nome }}</strong> — {{ .nivel }}{{ with .periodo }}, {{ . }}{{ end }}{{ with .destino }} · hoje: {{ . }}{{ end }}{{ with .tema }}<br><span class="alumni__tema">{{ . }}</span>{{ end }}</li>{{ end }}</ul>
-    {{ end }}
-  </div>
-</section>
+{{- $p := site.Data.pessoas -}}
+{{- $pos := slice }}{{ $grad := slice }}{{ range $p.estudantes }}{{ if or (hasPrefix (.nivel | default "") "Doutorado") (hasPrefix (.nivel | default "") "Mestrado") }}{{ $pos = $pos | append . }}{{ else }}{{ $grad = $grad | append . }}{{ end }}{{ end -}}
+{{ partial "pagehead.html" . }}
+<section class="secao secao--top"><div class="wrap">
+<nav class="saltos" aria-label="{{ partial "t.html" "Nesta página" }}"><a href="#pesq">{{ partial "t.html" "Pesquisadores" }} <span>{{ len $p.pesquisadores }}</span></a><a href="#pos">{{ partial "t.html" "Pós-graduação|estudantes" }} <span>{{ len $pos }}</span></a><a href="#grad">{{ partial "t.html" "Graduação|estudantes" }} <span>{{ len $grad }}</span></a><a href="#egr">{{ partial "t.html" "Egressos" }} <span>{{ len $p.egressos }}</span></a></nav>
+<h2 class="sub" id="pesq">{{ partial "t.html" "Pesquisadores" }}</h2><ul class="pessoas">{{ range $p.pesquisadores }}{{ partial "pessoa.html" . }}{{ end }}</ul>
+<h2 class="sub" id="pos">{{ partial "t.html" "Estudantes de pós-graduação" }}</h2><ul class="pessoas pessoas--est">{{ range $pos }}{{ partial "estudante.html" . }}{{ end }}</ul>
+<h2 class="sub" id="grad">{{ partial "t.html" "Estudantes de graduação" }} <small>{{ partial "t.html" "Engenharia Mecânica · Ifes Campus Aracruz" }}</small></h2><ul class="pessoas pessoas--est">{{ range $grad }}{{ partial "estudante.html" . }}{{ end }}</ul>
+<h2 class="sub" id="egr">{{ partial "t.html" "Egressos e ex-integrantes" }}</h2><ul class="egressos">{{ range $p.egressos }}<li><b>{{ .nome }}</b> — {{ partial "t.html" (.nivel | default "") }}{{ with .periodo }}, {{ partial "t.html" . }}{{ end }}{{ with .destino }} · {{ partial "t.html" "hoje:" }} {{ partial "t.html" . }}{{ end }}<br><span>{{ partial "t.html" (.tema | default "") }}</span></li>{{ end }}</ul></div></section>
 {{ end }}
