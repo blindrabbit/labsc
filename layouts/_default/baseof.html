@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/estilo.css?v={{ now.Unix }}">
-<script>document.documentElement.dataset.tema=localStorage.getItem('tema')||'';</script>
+<script src="/assets/tema.js"></script>
 {{- if .IsHome }}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "ResearchOrganization" "name" $g.nome "alternateName" $g.sigla "url" ("/" | absURL) "email" $g.email "foundingDate" (string $g.ano_formacao) "parentOrganization" (dict "@type" "EducationalOrganization" "name" (printf "%s — %s" $g.instituicao $g.campus) "url" $g.site_campus) | jsonify | safeJS }}</script>
 {{- end }}
