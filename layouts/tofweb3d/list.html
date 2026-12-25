@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ partial "pagehead.html" . }}
+<section class="secao secao--top"><div class="wrap dois dois--meio"><div><p class="eyebrow">{{ partial "t.html" "Acesso restrito" }}</p><h2>{{ partial "t.html" "Aberto só para convidados até o lançamento" }}</h2>
+<p class="lead">{{ partial "t.html" "O aplicativo abre no navegador e pede uma senha. Quem participa dos testes recebe a senha do grupo." }}</p>
+<div class="acoes"><a class="btn btn--primario" href="https://tofweb3d.vercel.app/" rel="noopener">{{ partial "t.html" "Entrar com senha" }}</a><a class="btn btn--ghost" href="mailto:{{ site.Data.grupo.email }}?subject=TOFWeb3D">{{ partial "t.html" "Pedir acesso" }}</a></div>
+<p class="lead">{{ partial "t.html" "Autores: Leonilson Toffoli Pedrini, Rodolfo G. M. Andrade e Rafael M. Ferro." }}</p></div>
+<img src="/img/tofweb3d.webp" width="960" height="600" alt="{{ partial "t.html" "Ponte otimizada: o tabuleiro apoiado em dois arcos inclinados" }}"></div></section>
+{{ end }}

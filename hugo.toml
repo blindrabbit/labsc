@@ -9,7 +9,7 @@ disableKinds = ["taxonomy", "term"]
   description = "LabSC — Laboratório de Simulação Computacional do Ifes Campus Aracruz: otimização topológica, elementos finitos, manufatura aditiva e inteligência artificial aplicada à mecânica dos sólidos."
   # Seções que também têm versão em inglês (em /en/). Para traduzir outra seção, crie content/<seção>/_index.en.md,
   # acrescente o nome aqui e inclua os textos dela em data/en.yaml. "" é a página inicial.
-  paginasEN = ["", "pesquisa", "resultados", "publicacoes", "codigos", "pessoas"]
+  paginasEN = ["", "pesquisa", "resultados", "publicacoes", "codigos", "pessoas", "tofweb3d"]
 
 [languages]
   [languages.pt-br]

@@ -609,3 +609,14 @@ tempo de cálculo: computation time
 viga lattice ensaiada: tested lattice beam
 volume do domínio: domain volume
 zona de processo: process zone
+"TOFWeb3D": "TOFWeb3D"
+"TOFWeb3D · LabSC": "TOFWeb3D · LabSC"
+"TOFWeb3D: aplicativo de otimização topológica 3D em desenvolvimento no LabSC, com acesso por senha.": "TOFWeb3D: a 3D topology optimization application under development at LabSC, with password access."
+"Um aplicativo que mostra onde uma peça precisa mesmo de material. A pessoa indica onde a peça fica presa e onde a força empurra, e recebe de volta uma peça mais leve.": "An application that shows where a part really needs material. You point out where the part is held and where the force pushes, and get a lighter part back."
+"Acesso restrito": "Restricted access"
+"Aberto só para convidados até o lançamento": "Open to guests only until the launch"
+"O aplicativo abre no navegador e pede uma senha. Quem participa dos testes recebe a senha do grupo.": "The application opens in the browser and asks for a password. Those who take part in the tests receive it from the group."
+"Entrar com senha": "Enter with password"
+"Pedir acesso": "Request access"
+"Autores: Leonilson Toffoli Pedrini, Rodolfo G. M. Andrade e Rafael M. Ferro.": "Authors: Leonilson Toffoli Pedrini, Rodolfo G. M. Andrade and Rafael M. Ferro."
+"Ponte otimizada: o tabuleiro apoiado em dois arcos inclinados": "Optimized bridge: the deck rests on two slanted arches"
