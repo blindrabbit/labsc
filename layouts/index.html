@@ -24,6 +24,12 @@
 <div><dt>{{ partial "t.html" "pesquisadores" }}</dt><dd>{{ len $pes.pesquisadores }}</dd></div><div><dt>{{ partial "t.html" "doutores" }}</dt><dd>{{ $ndr }}</dd></div><div><dt>{{ partial "t.html" "estudantes" }}</dt><dd>{{ len $pes.estudantes }}</dd></div>
 <div><dt>{{ partial "t.html" "publicações" }}</dt><dd>{{ len site.Data.publicacoes }}</dd></div><div><dt>{{ partial "t.html" "códigos abertos" }}</dt><dd>{{ len site.Data.codigos }}</dd></div></dl></div></section>
 
+<section class="secao secao--tint" id="tofweb3d"><div class="wrap dois dois--meio"><div><p class="eyebrow">{{ partial "t.html" "Novo · aberto ao público" }}</p>
+<h2>{{ partial "t.html" "TOFWeb3D: otimize uma peça 3D no navegador" }}</h2>
+<p class="lead">{{ partial "t.html" "Abra um arquivo STL, marque onde a peça fica presa e onde a força empurra, e receba uma versão mais leve. Não é preciso instalar nada: o cálculo roda na placa de vídeo do próprio computador, e a peça não sai dele." }}</p>
+<div class="acoes"><a class="btn btn--primario" href="https://leotoffoli.github.io/TOFWeb3D/" target="_blank" rel="noopener">{{ partial "t.html" "Abrir o aplicativo" }} ↗</a><a class="btn btn--ghost" href="{{ partial "link.html" "tofweb3d" }}">{{ partial "t.html" "Saiba mais" }}</a></div></div>
+{{ partial "tofweb3d-video.html" . }}</div></section>
+
 <section class="secao secao--borda"><div class="wrap">
 <header class="secao__head"><div><p class="eyebrow">{{ partial "t.html" "O grupo" }}</p><h2>{{ partial "t.html" "Ciência computacional a serviço da engenharia capixaba" }}</h2></div><a class="mais" href="{{ partial "link.html" "projetos" }}">{{ partial "t.html" "Projetos do grupo" }} →</a></header>
 <div class="grupo"><div class="prosa">{{ .Content }}</div>

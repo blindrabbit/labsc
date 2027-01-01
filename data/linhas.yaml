@@ -21,7 +21,7 @@
   imagem: /img/img0.webp
   imagem_alt: "Viga 3D otimizada com preenchimento poroso (infill) calculada em GPU pelo TOF3D."
   ferramentas: ["FEniCS / FEniCSx", "Dolfin-Adjoint", "Ipopt", "Gmsh", "Python / Taichi / CuPy (GPU)", "Ansys Mechanical & optiSLang", "Autodesk Inventor Nastran"]
-  publicacoes: [ferro2026lajss, ferro2026arxiv_gpu, medani2026mecsol, pedrini2026mecsol, araujo2026mecsol, ucelli2025cobem, ferro2024mecsol, ferro2023cmes, ferro2023lajss]
+  publicacoes: [ferro2026lajss, pedrini2026tofweb3d, ferro2026arxiv_gpu, medani2026mecsol, pedrini2026mecsol, araujo2026mecsol, ucelli2025cobem, ferro2024mecsol, ferro2023cmes, ferro2023lajss]
 
 - id: manufatura-aditiva-metamateriais
   titulo: Manufatura Aditiva, Estruturas Lattice e Metamateriais Mecânicos

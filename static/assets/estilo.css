@@ -261,6 +261,8 @@ p{margin:0;text-wrap:pretty;overflow-wrap:break-word}
 .video__frame{background:#0c1210;aspect-ratio:16/9;overflow:hidden}
 .video__frame--solo{border-radius:var(--r);border:1px solid var(--dark-line)}
 .video__frame video{width:100%;height:100%;object-fit:contain}
+.tofweb{margin:0}
+.tofweb figcaption{margin-top:10px;font-size:.85rem;line-height:1.45;color:var(--ink-2)}
 .video__body{padding:18px 22px 22px;display:flex;flex-direction:column;flex:1}
 .video h3{font-size:1.12rem;margin-bottom:8px}
 .video p{color:var(--ink-2);font-size:.92rem;margin-bottom:12px}

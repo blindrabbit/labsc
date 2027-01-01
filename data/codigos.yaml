@@ -2,6 +2,25 @@
 # Fonte: docs/INFORMACOES_PARA_O_SITE_LABSC.md (12/11/2026).
 # Campos: id, nome, ano, licenca, linguagem, autores (lista), descricao,
 #         links (lista de {rotulo, url}), publicacoes (opcional: ids de data/publicacoes.yaml)
+- id: tofweb3d
+  nome: TOFWeb3D — otimização topológica 3D no navegador com WebGPU
+  ano: 2026
+  licenca: MIT
+  linguagem: JavaScript · WGSL · WebGPU
+  autores: [Leonilson Toffoli Pedrini, Rodolfo Giacomim Mendes de Andrade, Rafael Marin Ferro]
+  descricao: >-
+    Aplicativo de código aberto que faz otimização topológica 3D dentro de uma página da internet, sem instalação: a pessoa abre um arquivo STL, marca apoios e forças e baixa a peça otimizada. O cálculo usa a placa de vídeo pelo WebGPU, em precisão simples, e a página confere a compliance do resultado em precisão dupla.
+  links:
+    - rotulo: Abrir o aplicativo
+      url: https://leotoffoli.github.io/TOFWeb3D/
+    - rotulo: Código no GitHub
+      url: https://github.com/Leotoffoli/TOFWeb3D
+    - rotulo: Código no Zenodo
+      url: https://doi.org/10.5281/zenodo.25684376
+    - rotulo: Preprint no arXiv
+      url: https://arxiv.org/abs/2612.47596
+  publicacoes: [pedrini2026tofweb3d]
+
 - id: tof3d-gpu
   nome: TOF3D — otimização topológica 3D em GPU com Python/Taichi
   ano: 2026

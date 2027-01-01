@@ -148,6 +148,20 @@
     }
     atualizaPausa();
   };
+  // vídeos com data-auto: tocam só enquanto aparecem na tela (e nunca com movimento reduzido)
+  const autos = $$('video[data-auto]');
+  if (autos.length && !reduz && 'IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting) { if (!v.dataset.parado) v.play().catch(() => {}); }
+      else if (!v.paused) { v.dataset.saiu = '1'; v.pause(); }
+    }), { threshold: .4 });
+    autos.forEach(v => {
+      v.addEventListener('pause', () => { if (v.dataset.saiu) delete v.dataset.saiu; else v.dataset.parado = '1'; });
+      v.addEventListener('play', () => { delete v.dataset.parado; });
+      obs.observe(v);
+    });
+  }
+
   heroTabs.forEach(b => b.addEventListener('click', () => selecionaHero(b)));
   ativaTecladoAbas(heroTabs, selecionaHero);
 

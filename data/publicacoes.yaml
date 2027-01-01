@@ -41,6 +41,20 @@
     - arquivo: /imagens/pesquisa/artigo1_lajss2026_fig17_topologia_otimizada_multicomponent_cantilever.jpg
       legenda: Figura 17 — Topologias 3D otimizadas para o sistema multicomponente.
 
+- id: pedrini2026tofweb3d
+  tipo: preprint
+  ano: 2026
+  titulo: Single-precision three-dimensional topology optimization in a web browser with WebGPU
+  autores: [Leonilson Toffoli Pedrini, Rodolfo Giacomim Mendes de Andrade, Rafael Marin Ferro]
+  veiculo: arXiv Preprint / Zenodo Open-Source Repository
+  doi: 10.48550/arXiv.2612.47596
+  url: https://arxiv.org/abs/2612.47596
+  codigo: https://doi.org/10.5281/zenodo.25684376
+  miniatura: /img/tofweb3d.webp
+  linha: otimizacao-topologica
+  palavras_chave: [Topology Optimization, WebGPU, Web Browser, GPU Computing, Geometric Multigrid, Single Precision, Finite Element Method]
+  resumo: 'Mede a exatidão e o custo de otimizações topológicas 3D completas feitas dentro de uma página da internet, com WebGPU em precisão simples. O código aberto TOFWeb3D transforma uma malha de superfície numa peça otimizada e confere a compliance em precisão dupla: em 27 arquivos de teste, a diferença ficou em até 0,007 %, com tempo mediano de 21 s num notebook com vídeo integrado. Compara ainda o aplicativo com um código de referência em precisão dupla e com outros quatro projetos para navegador.'
+
 - id: ferro2026arxiv_gpu
   tipo: preprint
   ano: 2026

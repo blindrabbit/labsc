@@ -1,0 +1,4 @@
+{{- /* Vídeo curto do TOFWeb3D, no idioma da página. Toca sozinho só quando aparece na tela (site.js, data-auto). */ -}}
+{{- $l := cond (eq site.Language.Lang "en") "en" "pt" -}}
+<figure class="tofweb"><div class="video__frame video__frame--solo"><video src="/video/tofweb3d-suporte-{{ $l }}.mp4" poster="/img/tofweb3d-suporte-{{ $l }}.webp" width="1120" height="630" preload="none" muted loop controls playsinline data-auto aria-label="{{ partial "t.html" "O TOFWeb3D retirando material de um suporte parafusado na parede, sem som" }}"></video></div>
+<figcaption>{{ partial "t.html" "Gravação em tempo real num notebook com chip M4: para essa carga, o suporte fica 55 % mais leve e mantém 84 % da rigidez." }}</figcaption></figure>

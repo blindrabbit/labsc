@@ -1,8 +1,20 @@
 {{ define "main" }}
 {{ partial "pagehead.html" . }}
-<section class="secao secao--top"><div class="wrap dois dois--meio"><div><p class="eyebrow">{{ partial "t.html" "Acesso restrito" }}</p><h2>{{ partial "t.html" "Aberto só para convidados até o lançamento" }}</h2>
-<p class="lead">{{ partial "t.html" "O aplicativo abre no navegador e pede uma senha. Quem participa dos testes recebe a senha do grupo." }}</p>
-<div class="acoes"><a class="btn btn--primario" href="https://tofweb3d.vercel.app/" rel="noopener">{{ partial "t.html" "Entrar com senha" }}</a><a class="btn btn--ghost" href="mailto:{{ site.Data.grupo.email }}?subject=TOFWeb3D">{{ partial "t.html" "Pedir acesso" }}</a></div>
-<p class="lead">{{ partial "t.html" "Autores: Leonilson Toffoli Pedrini, Rodolfo G. M. Andrade e Rafael M. Ferro." }}</p></div>
-<img src="/img/tofweb3d.webp" width="960" height="600" alt="{{ partial "t.html" "Ponte otimizada: o tabuleiro apoiado em dois arcos inclinados" }}"></div></section>
+<section class="secao secao--top"><div class="wrap dois dois--meio"><div><p class="eyebrow">{{ partial "t.html" "Aberto ao público" }}</p><h2>{{ partial "t.html" "Use no navegador, sem instalar e sem cadastro" }}</h2>
+<p class="lead">{{ partial "t.html" "O cálculo roda na placa de vídeo do próprio computador, e a peça não sai dele. O código é aberto, e o método e os testes estão descritos num preprint." }}</p>
+<div class="acoes"><a class="btn btn--primario" href="https://leotoffoli.github.io/TOFWeb3D/" target="_blank" rel="noopener">{{ partial "t.html" "Abrir o aplicativo" }} ↗</a><a class="btn btn--ghost" href="https://arxiv.org/abs/2612.47596" target="_blank" rel="noopener">{{ partial "t.html" "Preprint no arXiv" }} ↗</a><a class="btn btn--ghost" href="https://github.com/Leotoffoli/TOFWeb3D" target="_blank" rel="noopener">{{ partial "t.html" "Código no GitHub" }} ↗</a></div></div>
+{{ partial "tofweb3d-video.html" . }}</div></section>
+<section class="secao secao--borda"><div class="wrap"><header class="secao__head"><div><p class="eyebrow">{{ partial "t.html" "Como funciona" }}</p><h2>{{ partial "t.html" "Três passos, da peça ao STL" }}</h2></div></header>
+<ul class="fatos">
+<li><span>{{ partial "t.html" "Escolha a peça" }}</span><span>{{ partial "t.html" "Abra um arquivo STL ou comece por um dos sete exemplos prontos." }}</span></li>
+<li><span>{{ partial "t.html" "Marque apoios e forças" }}</span><span>{{ partial "t.html" "Toque onde a peça fica presa e onde é empurrada. Também dá para marcar regiões que não podem perder material." }}</span></li>
+<li><span>{{ partial "t.html" "Receba a peça mais leve" }}</span><span>{{ partial "t.html" "Compare com a original, veja quanto da rigidez foi mantido e baixe o resultado em STL." }}</span></li>
+<li><span>{{ partial "t.html" "O que é preciso" }}</span><span>{{ partial "t.html" "Um navegador com WebGPU, como as versões recentes do Chrome e do Safari." }}</span></li>
+<li><span>{{ partial "t.html" "Exatidão" }}</span><span>{{ partial "t.html" "Em 27 arquivos de teste, com até 0,6 milhão de voxels, a compliance final (o quanto a peça cede sob a carga) ficou a até 0,007 % do cálculo em precisão dupla." }}</span></li>
+<li><span>{{ partial "t.html" "Tempo" }}</span><span>{{ partial "t.html" "Mediana de 21 s por arquivo nesses testes, no modo padrão, num notebook com vídeo integrado Intel HD 620." }}</span></li>
+<li><span>{{ partial "t.html" "Limites" }}</span><span>{{ partial "t.html" "O cálculo trata só da rigidez, com material elástico linear e cargas estáticas. Escoamento, fadiga, flambagem e fabricação precisam de verificação à parte." }}</span></li>
+<li><span>{{ partial "t.html" "Licença" }}</span><span>{{ partial "t.html" "MIT: o código é aberto e pode ser usado e modificado." }}</span></li>
+</ul></div></section>
+<section class="secao secao--borda"><div class="wrap"><header class="secao__head"><div><p class="eyebrow">{{ partial "t.html" "Publicação" }}</p><h2>{{ partial "t.html" "Como citar" }}</h2></div></header>
+<ol class="pubs">{{ range where site.Data.publicacoes "id" "pedrini2026tofweb3d" }}{{ partial "pub.html" (dict "p" . "completo" true) }}{{ end }}</ol></div></section>
 {{ end }}

@@ -199,6 +199,6 @@ capa:
   sub: multiescala
   legenda: 'Compósitos FE²: só a zona em volta da fibra (laranja) é resolvida a cada passo; o resto da célula é condensado · Pedrini, Conci e Ferro, 2026'
 # Publicações em destaque na página inicial (ids de data/publicacoes.yaml)
-capa_publicacoes: [ferro2026arxiv_gpu, pedrini2026preprint_fe2, pedrini2026mecsol, ferro2026lajss]
+capa_publicacoes: [pedrini2026tofweb3d, ferro2026arxiv_gpu, pedrini2026preprint_fe2, ferro2026lajss]
 # Parceiros e fomento (faixa no fim da página inicial)
 parceiros: [Ifes Campus Aracruz, PROPEMM/Ifes, LTM/UNICAMP, CNPq, FAPES, CAPES, ESSS / Ansys]
