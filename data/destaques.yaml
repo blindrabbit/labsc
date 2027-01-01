@@ -181,7 +181,7 @@ capa:
   poster: /img/capa-ge-poster.jpg
   titulo: Otimização 3D
   sub: suporte GE em titânio
-  legenda: Suporte de içamento de motor a jato (desafio GE) otimizado com o TOF3D · Ti-6Al-4V, 16,7 % do volume original
+  legenda: 'Suporte de içamento de motor a jato (desafio GE) otimizado com o TOF3D · Ti-6Al-4V, 16,7 % do volume original. Os lados são diferentes porque os parafusos da peça original não são simétricos: 52,1 mm de um lado e 38,1 mm do outro.'
 - tipo: img
   arquivo: /img/site-artigo4_cilamce2025_fig4b_ensaio_flexao_viga_otimizada_lattice.webp
   titulo: Impressão 3D

@@ -537,7 +537,7 @@ Software: Software
 Strap / mCalc3D: Strap / mCalc3D
 Suporte de içamento (%s, %s), vista em perspectiva: Lifting bracket (%s, %s), perspective view
 Suporte de içamento (%s, %s), vista superior oposta: Lifting bracket (%s, %s), opposite top view
-Suporte de içamento de motor a jato (desafio GE) otimizado com o TOF3D · Ti-6Al-4V, 16,7 % do volume original: Jet engine lifting bracket (GE challenge) optimized with TOF3D · Ti-6Al-4V, 16.7% of the original volume
+"Suporte de içamento de motor a jato (desafio GE) otimizado com o TOF3D · Ti-6Al-4V, 16,7 % do volume original. Os lados são diferentes porque os parafusos da peça original não são simétricos: 52,1 mm de um lado e 38,1 mm do outro.": "Jet engine lifting bracket (GE challenge) optimized with TOF3D · Ti-6Al-4V, 16.7% of the original volume. The two sides differ because the bolts of the original part are not symmetric: 52.1 mm apart on one side and 38.1 mm on the other."
 Suporte de içamento otimizado em titânio: Titanium lifting bracket after optimization
 TCC: Undergraduate thesis
 'TOF3D em grande escala: seis peças com 33,5 milhões de elementos': 'TOF3D at large scale: six parts with 33.5 million elements'
